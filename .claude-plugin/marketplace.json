@@ -1,0 +1,14 @@
+{
+  "name": "eri323",
+  "owner": {
+    "name": "eri323"
+  },
+  "plugins": [
+    {
+      "name": "busqueda-empleo",
+      "source": "./plugins/busqueda-empleo",
+      "description": "Perfiles de empleo, contenido y postulaciones."
+    }
+  ],
+  "description": "Plugin de búsqueda de empleo para cualquier persona."
+}

@@ -1,0 +1,66 @@
+# Criterios
+
+Aplican a cualquier portal y persona. Cada `portales/<portal>.md` solo agrega pesos y límites.
+
+## Cómo redacta
+
+Un bloque de texto de perfil tiene esta forma, en este orden:
+
+1. **Contexto:** qué problema resuelve y para quién («resuelvo la derivación de pacientes entre centros de una IPS»).
+2. **Cómo:** las herramientas, dentro de la frase, no como lista suelta.
+3. **Evidencia:** la cifra exacta con su fuente («120 casos por ciclo»).
+
+El resumen (Acerca de, Overview, perfil profesional) tiene estas partes, en este orden:
+
+1. **Una o dos frases:** qué hace hoy y qué la diferencia. Es lo que se ve antes del corte.
+2. **Un párrafo por frente** (por ejemplo desarrollo, QA, IA), cada uno con la forma contexto → cómo → evidencia de arriba. No es una copia de la sección de experiencia: cuenta el problema que resolvió, no el cargo y las fechas.
+3. **Lo que ofrece o busca**, y dónde ver la evidencia (portafolio, repo).
+
+Las palabras clave sueltas van en la sección de aptitudes o skills del portal, no en una línea al final del resumen.
+
+Además:
+- **Solo lo que la persona sostiene en una entrevista.** Un idioma va a su nivel real: con B1, frases cortas y simples.
+- **Localiza, no traduce.** Siglas locales pasan a su equivalente («IPS» → «hospital»). Cargos y aptitudes van con el término estándar que filtran los reclutadores («Software Testing»).
+- **Oferta ≠ experiencia.** Lo que se ofrece pero no se ha vendido o hecho se escribe como oferta («ofrezco…»), nunca como historial.
+- **Lo importante antes del corte** («ver más», primera línea del overview).
+- Cualidades blandas («autónomo», «proactivo», «apasionado», «experto») solo si hay un hecho que las muestre; entonces va el hecho, no el adjetivo.
+
+## Cómo propone
+
+- El texto **completo** y listo para copiar, con el conteo frente al límite del portal.
+- Si hay alternativas: máximo tres, una recomendada y por qué.
+- Por sección: qué cambia, qué se queda, qué se quita y por qué.
+- Lo que falta va entre [corchetes] como pregunta dentro del borrador.
+- Preguntas solo de lo que no está en las fuentes. Las contradicciones, en tabla: dato · fuente A · fuente B · cuál usar.
+- Una estrategia de más de una sección va en un documento aparte (artifact o nota) y se aprueba por sección.
+
+## Cómo valida
+
+En historias (posts, overviews, el bug que encontró) los detalles de la escena también son datos: cómo lo encontró, qué hizo después, a quién se lo reportó, cómo era el flujo. Si la fuente no los dice, van entre [corchetes] o se cuenta solo lo que la fuente dice.
+
+**Antes de proponer**, cada dato del texto pasa estas tres preguntas:
+1. ¿De qué fuente sale? (vault, repo, la persona en esta conversación). Sin fuente → corchetes.
+2. ¿La fuente conecta el resultado con el trabajo de la persona? Si no → contar lo que hizo y preguntar la causa.
+3. ¿Puede ir en público según las reglas de esa persona? (datos de pacientes o clientes, nombres de empresas cliente, números de ticket, NDA). Si no → se generaliza o se quita.
+
+**Después de guardar:** releer la sección en el portal y compararla con el texto aprobado. Si el portal tiene versiones por idioma, verificar cada una.
+
+## Cómo evalúa
+
+| Nota | Significa |
+|---|---|
+| 0 | Vacío |
+| 3 | Tiene algo, pero no ayuda o confunde |
+| 5 | Completo pero genérico: podría ser de cualquiera |
+| 7 | Específico y con las palabras clave correctas |
+| 9 | Además tiene evidencia y se diferencia |
+| 10 | Lo anterior y además lleva a la acción (contactar, visitar el portafolio) |
+
+- Notas intermedias solo con una frase que diga entre qué dos niveles está.
+- Sin haber leído la sección en el portal, no hay nota.
+- La nota global es el promedio ponderado con los pesos de `portales/<portal>.md`, y se dice que es un diagnóstico, no una métrica del portal.
+- Cada sección se lee con los ojos de las audiencias de ese portal:
+  - reclutador: ¿encuentra en segundos el cargo, las palabras clave y la disponibilidad?
+  - líder técnico: ¿ve evidencia de criterio y no solo herramientas?
+  - cliente: ¿entiende qué problema le resuelve y por qué confiar?
+- Resultados de la estrategia, solo con datos del portal (visitas, búsquedas, contactos). Sin datos, no se atribuye una mejora a un cambio.
