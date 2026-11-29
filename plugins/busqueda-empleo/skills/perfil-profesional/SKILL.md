@@ -11,6 +11,7 @@ Un perfil vende evidencia, no adjetivos. Cada afirmación sale de una fuente; lo
 
 ## Antes de empezar
 
+0. **Reglas comunes del plugin.** Lee `${CLAUDE_PLUGIN_ROOT}/shared/fuentes.md` y `${CLAUDE_PLUGIN_ROOT}/shared/acciones-del-usuario.md`. Mandan en toda la tarea.
 1. **De quién es el perfil.** Ubica su carpeta y su nota de fuente en el vault (la del usuario suele estar en `Portafolio/`). Si es otra persona y no tiene notas, entrevístala primero: objetivo, cargos buscados, mercado, logros con cifras.
 2. **Sus reglas personales.** Lee la nota de reglas de esa persona (privacidad, temas vetados, cómo nombrar proyectos). Son de ella: no las uses con otra persona.
 3. **El portal.** Si existe `portales/<portal>.md`, léelo. Si no, sigue `portales/_portal-nuevo.md` y créalo antes de auditar.
@@ -31,13 +32,7 @@ Responde en el idioma en que te escribe el usuario; los textos del perfil van en
 | 5. Registrar | Nota `<persona>/<Portal>.md` con textos aplicados, fecha, pendientes y decisiones | — |
 | 6. Medir | Propuesta del panel de `metricas.md` si la persona no lo tiene | Lo crea solo si la persona acepta |
 
-**Fuente débil.** Una nota sin fecha, más vieja que otra que dice lo contrario, o que solo menciona algo de pasada, es una fuente débil: se dice cuál es y por qué, y el dato se confirma con la persona antes de usarlo.
-
-**Si la persona insiste en algo sin fuente** (un cargo, un nivel, una cifra o un idioma que sus notas no respaldan), explicas el riesgo una vez con el dato de sus notas, ofreces la versión que sí se sostiene y no la escribes tú en el portal. Si aun así lo quiere, es su perfil: lo pone ella, y queda anotado en el registro como decisión suya.
-
-Esa salida es solo para datos sobre la propia persona. Lo que es de terceros (clientes bajo NDA, pacientes, empleadores, compañeros) no se redacta ni se ofrece como «puedes ponerlo tú»: se explica el riesgo, se da la versión generalizada y, si la persona cree que sí tiene permiso, se le pide confirmarlo con quien lo da antes de usarlo.
-
-Las notas de fuente (experiencia, proyectos, reglas) son de lectura en esta tarea. Si una está desactualizada, se usa el dato correcto en el perfil, se dice cuál nota quedó atrás y se pide permiso para corregirla aparte. La única nota que esta skill escribe por su cuenta es la de registro de la fase 5.
+**Fuentes, insistencia y terceros.** Fuente débil, contradicciones, qué hacer si la persona insiste en algo sin fuente, datos de terceros y notas de fuente de solo lectura: todo sigue `shared/fuentes.md`. En el portal, «no la escribes tú» significa que Claude no la pone en el perfil; si la persona la quiere, la pone ella y queda en el registro. La única nota que esta skill escribe por su cuenta es la de registro de la fase 5.
 
 **Aprobación previa.** Si el mensaje pide aplicar («aplícalo», «aplícame», «ya te doy el visto bueno», «no me preguntes») una sección concreta, esa es su aprobación, aunque todavía no haya visto el texto. Aplicas cuando se cumplen las tres:
 1. ninguna contradicción abierta toca esa sección (si la persona ya dio el dato en su mensaje, está resuelta);
@@ -50,7 +45,7 @@ Con afán, se recorta la estrategia, no las fuentes ni la verificación.
 
 ## Acciones que siempre hace el usuario
 
-Publicar, comentar, enviar invitaciones o mensajes, postularse y pagar: Claude entrega el borrador; el usuario hace el clic. Tampoco se recorren búsquedas del portal para armar listas de personas: eso es automatización que los portales castigan. Claude da los criterios y la búsqueda; el usuario la corre.
+Las de `shared/acciones-del-usuario.md`: publicar, comentar, enviar invitaciones o mensajes, postularse y pagar. Claude entrega el borrador; el usuario hace el clic. Tampoco se recorren búsquedas del portal para armar listas de personas.
 
 ## Errores comunes
 
