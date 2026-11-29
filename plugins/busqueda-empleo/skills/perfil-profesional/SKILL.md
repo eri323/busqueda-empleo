@@ -1,6 +1,6 @@
 ---
 name: perfil-profesional
-description: Use when someone wants to review, score, rewrite or improve a professional profile (LinkedIn, Upwork, Ticjob, Torre, Computrabajo, Indeed or any job portal or freelance platform), their own or another person's, or wants post ideas, comments, connection messages or a content calendar to get noticed by recruiters, hiring managers or clients.
+description: Use when someone wants to review, score, rewrite or improve a professional profile (LinkedIn, Upwork, Ticjob, Torre, Computrabajo, Indeed or any job portal or freelance platform), their own or another person's, or wants post ideas, comments, connection messages or a content calendar to get noticed by recruiters, hiring managers or clients. Also use when someone asks about their profile's numbers (profile views, search appearances, impressions, recruiter messages, proposals or invites) or whether a profile change caused a result.
 ---
 
 # Perfil profesional
