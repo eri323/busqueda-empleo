@@ -19,7 +19,9 @@ while ((m = re.exec(texto)) !== null) {
   const fin = texto.indexOf('endstream', ini);
   if (fin < 0) break;
   try { texto += '\n' + inflateSync(buf.subarray(ini, fin)).toString('latin1'); } catch { /* no era flate */ }
-  re.lastIndex = fin;
+  // Saltar la palabra entera: si no, el regex vuelve a encontrar «stream» dentro de «endstream»
+  // y se come el inicio del stream siguiente (solo se descomprimía el primero).
+  re.lastIndex = fin + 'endstream'.length;
 }
 
 const paginas = (texto.match(/\/Type\s*\/Page(?![s\w])/g) || []).length;

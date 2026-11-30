@@ -20,7 +20,7 @@ Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el C
 
    Si no existe, pregunta esas rutas y propón crear la sección; sin guía de evaluación no se califica (no se inventan reglas). Sin generador, el CV se entrega como texto en la nota.
 2. **La oferta completa.** Léela entera, desde el texto pegado o la página. La modalidad, el salario, el inglés y los años salen del detalle de la oferta, no de la etiqueta de una lista. Si solo hay un título o una etiqueta, no se califica: se pide el detalle.
-3. **Notas previas.** Si ya hay una nota de esa empresa, léela: puede ser la misma vacante u otra.
+3. **Notas previas.** Si ya hay una nota de esa empresa, léela: puede ser la misma vacante u otra. Si es **otra vacante**, no se toca `<Empresa>.md` (su frontmatter guarda el estado de otro proceso): la nueva va en la misma carpeta como `<AAAA-MM-DD> <cargo>.md`, con su propio frontmatter, y se enlaza desde `<Empresa>.md` solo si la persona lo aprueba. Si es la misma vacante, se actualiza su nota y se dice qué cambió.
 
 ## Flujo
 
@@ -28,7 +28,7 @@ Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el C
 |---|---|---|
 | 1. Filtro | Cada criterio de la guía con lo que dice la oferta y el resultado (pasa, descarta, en espera, alerta) | La oferta se leyó completa |
 | 2. Puntaje | Puntaje por bloques con la ponderación y los topes de la guía, y el porqué de cada nota | Pasó el filtro o quedó en espera |
-| 3. Nota | `<carpeta>/<Empresa>/<Empresa>.md` con frontmatter de estado, veredicto, filtro, «Qué piden», puntaje, coincidencias, brechas y «Antes de postularte» | — (también se guarda si se descarta, salvo que la guía diga otra cosa) |
+| 3. Nota | `<carpeta>/<Empresa>/<Empresa>.md` (o `<AAAA-MM-DD> <cargo>.md` si la empresa ya tiene otro proceso) con frontmatter de estado, veredicto, filtro, «Qué piden», puntaje, coincidencias, brechas y «Antes de postularte» | — (también se guarda si se descarta, salvo que la guía diga otra cosa) |
 | 4. CV | Texto adaptado en la nota y, si hay generador, `.docx` y `.pdf` | La persona dijo que sí, o su guía dice que se arma sin preguntar desde cierto puntaje. Nunca si el veredicto es descartar o «en espera» |
 | 5. Revisión | CV revisado contra los riesgos de sobreventa; páginas contadas | El PDF cumple el máximo de páginas de la guía |
 | 6. Correo | Borrador en la nota, si la oferta pide aplicar por correo | — |

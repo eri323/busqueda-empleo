@@ -32,7 +32,7 @@ Responde en el idioma en que te escribe el usuario; los textos del perfil van en
 | 5. Registrar | Nota `<persona>/<Portal>.md` con textos aplicados, fecha, pendientes y decisiones | — |
 | 6. Medir | Propuesta del panel de `metricas.md` si la persona no lo tiene | Lo crea solo si la persona acepta |
 
-**Fuentes, insistencia y terceros.** Fuente débil, contradicciones, qué hacer si la persona insiste en algo sin fuente, datos de terceros y notas de fuente de solo lectura: todo sigue `shared/fuentes.md`. En el portal, «no la escribes tú» significa que Claude no la pone en el perfil; si la persona la quiere, la pone ella y queda en el registro. La única nota que esta skill escribe por su cuenta es la de registro de la fase 5.
+**Fuentes, insistencia y terceros.** Fuente débil, contradicciones, qué hacer si la persona insiste en algo sin fuente, datos de terceros y notas de fuente de solo lectura: todo sigue `shared/fuentes.md`. En el portal, «no la escribes tú» significa que Claude no la pone en el perfil; si la persona la quiere, la pone ella y queda en el registro. Esta skill escribe por su cuenta solo dos cosas: la nota de registro de la fase 5 y, si el portal no tiene ficha, `portales/<portal>.md` (paso 3 de «Antes de empezar»). Todo lo demás es de lectura.
 
 **Aprobación previa.** Si el mensaje pide aplicar («aplícalo», «aplícame», «ya te doy el visto bueno», «no me preguntes») una sección concreta, esa es su aprobación, aunque todavía no haya visto el texto. Aplicas cuando se cumplen las tres:
 1. ninguna contradicción abierta toca esa sección (si la persona ya dio el dato en su mensaje, está resuelta);

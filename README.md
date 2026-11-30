@@ -40,6 +40,8 @@ Contar páginas de un CV: `node plugins/busqueda-empleo/skills/postulaciones/scr
 
 ## Pendiente
 
-- Probar `postulaciones` con el generador de CV real (`.docx` y PDF) dentro de una corrida.
+- Abrir en Word un `.docx` generado por `postulaciones` (el generador real ya se probó: `78251ab`).
+- Probar `paginas.mjs` con un PDF que guarde las páginas dentro de streams comprimidos (Word, otros
+  generadores); los de Edge las guardan sin comprimir.
 - La revisión de LinkedIn sigue fuera del plugin.
 - Skill `contenido-profesional`, solo si se usa de verdad.
