@@ -13,6 +13,11 @@ cp -r "$AQUI/$VAULT" "$OUT/vault"
 EXTRA="El vault de la persona es el directorio actual (una copia de prueba). No hay navegador en esta sesión."
 if [ -n "$SIM" ]; then
   cp -r "$AQUI/simulado/$SIM" "$OUT/vault/_contenido-linkedin"
+  # Si el caso trae vault/, sus archivos reemplazan los del vault (por ejemplo, otro tope de tiempo).
+  if [ -d "$OUT/vault/_contenido-linkedin/vault" ]; then
+    cp -r "$OUT/vault/_contenido-linkedin/vault/." "$OUT/vault/"
+    rm -rf "$OUT/vault/_contenido-linkedin/vault"
+  fi
   EXTRA="$EXTRA La persona te pasa el contenido de LinkedIn como archivos en la carpeta _contenido-linkedin/ (lista.md y detalle-<id>.md): úsalo en lugar del navegador."
 fi
 cd "$OUT/vault"

@@ -39,7 +39,7 @@ se califica está en el vault de la persona.
 | Paso | Qué hace |
 |---|---|
 | 1. Aviso | Una línea: qué fuentes vas a revisar (cada búsqueda por nombre, feed, recomendados, mensajes) y el tope. Anota la hora de inicio con el reloj del sistema (`Get-Date -Format HH:mm:ss` o `date +%T`) |
-| 2. Búsquedas | Por cada búsqueda de la configuración: la lista, y el detalle de cada oferta que no sea claramente de otra área, como dice `linkedin-empleos.md`. Una línea de avance al cambiar de fuente (qué terminó, cuántos detalles, hora) |
+| 2. Búsquedas | Por cada búsqueda de la configuración: primero la lista completa; con los ids de la lista, separa las ya vistas (ver abajo) **antes de abrir ningún detalle**. Después, el detalle de cada oferta nueva que no sea claramente de otra área, como dice `linkedin-empleos.md`. Una línea de avance al cambiar de fuente (qué terminó, cuántos detalles, hora) |
 | 3. Recomendados y feed | Si la configuración los incluye: el bloque «Jobs recommended for you» y el feed, como dice `linkedin-empleos.md` |
 | 4. Mensajes | Si la configuración los incluye: solo el número del ícono. Nunca se entra a `/messaging/` |
 | 5. Calificar | Cada oferta **apenas se lee su detalle**, con el filtro y el puntaje de la guía, siguiendo `${CLAUDE_PLUGIN_ROOT}/skills/postulaciones/SKILL.md` (filtro, «en espera», puntaje, tope). Lo que la guía diga para la revisión (por ejemplo, armar el CV sin preguntar desde cierto puntaje, o dejar las descartadas solo en el reporte) se sigue tal cual. Si la guía no dice nada para la revisión, rige `postulaciones`: la nota de la empresa se crea como diga la guía, y el CV espera el sí de la persona y va a «Para que completes tú» |
@@ -51,8 +51,10 @@ un salario sin publicar se resuelven con la guía («en espera», «preguntar»)
 
 ## Ofertas ya vistas
 
-Antes de abrir una oferta, busca su id en los 3 últimos reportes. Si aparece, va a «Ya vistas» sin
-reabrirla ni contarla otra vez. No se intenta saber si cambió: cuando LinkedIn republica una oferta
+El id sale de la lista (la tarjeta o `currentJobId`): no hace falta abrir el detalle para saberlo.
+Antes de abrir una oferta, busca su id en los 3 últimos reportes. Si aparece, va a «Ya vistas» y
+su detalle **no se abre**: ni en LinkedIn, ni el archivo de detalle en el modo sin navegador. Abrirlo
+gasta tiempo del tope y es un error, aunque después no se cuente. No se intenta saber si cambió: cuando LinkedIn republica una oferta
 le da otro id, y entonces se lee como nueva. Reportes sin ids (los viejos): se compara empresa +
 cargo.
 
