@@ -1,7 +1,7 @@
 # Plantilla: configuración de la revisión
 
-Se copia a la nota hub de la revisión en el vault de la persona (por ejemplo, la nota índice de
-sus postulaciones o una nota propia de la revisión). La skill busca el título exacto de la
+Se copia a una nota propia de la revisión en el vault de la persona, no a una nota índice: la
+skill le agrega la lista de reportes de cada corrida. La skill busca el título exacto de la
 sección. Todo lo que está entre `<>` lo llena la persona; nada se inventa.
 
 ```markdown

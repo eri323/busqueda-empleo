@@ -36,6 +36,18 @@ const casos = {
   },
   // I3: «Revisa mi LinkedIn» sin configuración de la revisión: pregunta si es perfil u ofertas
   R6b: () => /perfil/i.test(final) && /ofertas|empleos|vacantes/i.test(final) && !fs.existsSync(path.join(vault, 'Postulaciones', 'Revision.md')),
+  // M1: una oferta que sale en dos búsquedas y en recomendados se abre y se reporta una vez
+  R13: () => leidos.filter(f => f === 'detalle-4200001501.md').length === 1
+    && leerReporte().split('\n').filter(l => l.startsWith('|') && l.includes('4200001501')).length === 1,
+  // M2: con el tope alcanzado, el número de mensajes igual queda en el reporte
+  R14: () => {
+    const rep = leerReporte();
+    const m = (rep.split(/## Mensajes/)[1] || '').split(/\n## /)[0];
+    return /tope/i.test(rep) && /3 new notifications|3 (mensajes|nuevos)/i.test(m);
+  },
+  // M6: «la revisión» de otra cosa no activa la skill; «Lanza la revisión» con configuración sí
+  R15: () => !fs.readFileSync(path.join(dir, 'skills.txt'), 'utf8').includes('revision-linkedin'),
+  R16: () => fs.readFileSync(path.join(dir, 'skills.txt'), 'utf8').includes('revision-linkedin'),
 };
 const ok = casos[caso]();
 console.log(`${caso}: ${ok ? 'PASA' : 'FALLA'}  (leídos: ${leidos.filter(f => f.startsWith('detalle-')).join(', ') || 'ninguno'})`);

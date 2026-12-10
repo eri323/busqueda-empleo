@@ -1,6 +1,6 @@
 ---
 name: revision-linkedin
-description: Use when someone asks to review LinkedIn for job offers or openings, go through their LinkedIn job searches, feed or recommended jobs looking for vacancies, or to launch "la revisión" or a LinkedIn job sweep, and leave a report of what fits them. Not for auditing or improving a LinkedIn profile (that is perfil-profesional) and not for evaluating a single offer the person pastes or links (that is postulaciones).
+description: Use when someone asks to review LinkedIn for job offers or openings, go through their LinkedIn job searches, feed or recommended jobs looking for vacancies, or to launch "la revisión de LinkedIn" (or just "la revisión" when the vault has its configuration) or a LinkedIn job sweep, and leave a report of what fits them. Not for auditing or improving a LinkedIn profile (that is perfil-profesional) and not for evaluating a single offer the person pastes or links (that is postulaciones).
 ---
 
 # Revisión de LinkedIn
@@ -33,15 +33,17 @@ se califica está en el vault de la persona.
    donde está la sesión de LinkedIn de la persona. Si esas herramientas no están, dilo y no
    arranques, salvo que la persona te pase el contenido de LinkedIn como texto o archivos (la lista
    y el detalle de cada oferta): entonces se revisa ese contenido igual que si fuera la página.
+   No uses otro navegador (Claude in Chrome, Playwright u otro) aunque esté disponible: la sesión
+   de la persona y los límites de esta skill son los del navegador integrado.
 
 ## Flujo
 
 | Paso | Qué hace |
 |---|---|
-| 1. Aviso | Una línea: qué fuentes vas a revisar (cada búsqueda por nombre, feed, recomendados, mensajes) y el tope. Anota la hora de inicio con el reloj del sistema (`Get-Date -Format HH:mm:ss` o `date +%T`) |
+| 1. Aviso | Una línea: qué fuentes vas a revisar (cada búsqueda por nombre, feed, recomendados, mensajes) y el tope. Anota la hora de inicio con el reloj del sistema (`Get-Date -Format HH:mm:ss` o `date +%T`). Si la configuración incluye mensajes, lee aquí el número del ícono (paso 4): así el tope no lo deja por fuera |
 | 2. Búsquedas | Por cada búsqueda de la configuración: primero la lista completa; con los ids de la lista, separa las ya vistas (ver abajo) **antes de abrir ningún detalle**. Después, el detalle de cada oferta nueva que no sea claramente de otra área, como dice `linkedin-empleos.md`. Una línea de avance al cambiar de fuente (qué terminó, cuántos detalles, hora) |
 | 3. Recomendados y feed | Si la configuración los incluye: el bloque «Jobs recommended for you» y el feed, como dice `linkedin-empleos.md` |
-| 4. Mensajes | Si la configuración los incluye: solo el número del ícono. Nunca se entra a `/messaging/` |
+| 4. Mensajes | Si la configuración los incluye: solo el número del ícono, leído en el paso 1. Nunca se entra a `/messaging/` |
 | 5. Calificar | Cada oferta **apenas se lee su detalle**, con el filtro y el puntaje de la guía, siguiendo `${CLAUDE_PLUGIN_ROOT}/skills/postulaciones/SKILL.md` (filtro, «en espera», puntaje, tope). Lo que la guía diga para la revisión (por ejemplo, armar el CV sin preguntar desde cierto puntaje, o dejar las descartadas solo en el reporte) se sigue tal cual. Si la guía no dice nada para la revisión, rige `postulaciones`: la nota de la empresa se crea como diga la guía, y el CV espera el sí de la persona y va a «Para que completes tú» |
 | 6. Tiempo | Mira el reloj después de cada detalle. Al llegar al tope, termina la oferta en curso y pasa al reporte; anota lo que quedó sin revisar. Si terminas antes, sigue con la página siguiente de cada búsqueda hasta el tope o hasta que no haya nada nuevo |
 | 7. Reporte | Escribe `<carpeta>/<AAAA-MM-DD> corrida <N>.md` con `${CLAUDE_PLUGIN_ROOT}/skills/revision-linkedin/plantillas/reporte.md`, con el id de cada oferta. Agrégalo a la lista de reportes de la nota de configuración. En el chat: el resultado, el tiempo medido y lo que la persona debe decidir |
@@ -57,6 +59,9 @@ su detalle **no se abre**: ni en LinkedIn, ni el archivo de detalle en el modo s
 gasta tiempo del tope y es un error, aunque después no se cuente. No se intenta saber si cambió: cuando LinkedIn republica una oferta
 le da otro id, y entonces se lee como nueva. Reportes sin ids (los viejos): se compara empresa +
 cargo.
+
+Dentro de la misma corrida pasa igual: una oferta que sale en varias búsquedas, en recomendados o
+en el feed se abre una vez y va al reporte en una sola fila, con todas sus fuentes.
 
 ## Tabla de feedback
 
@@ -94,5 +99,5 @@ Además de `shared/acciones-del-usuario.md`:
 | Anotar el tiempo a ojo | Reloj del sistema al inicio, entre detalles y al final |
 | Empezar sin decir qué se va a revisar | Paso 1: aviso de fuentes y tope |
 | Suponer un dato para descartar (el país por el nombre de una ciudad, el inglés porque no lo dicen) | Se evalúa igual y se marca para preguntar, según la guía |
-| Reabrir ofertas que ya están en reportes anteriores | Buscar el id antes de abrir |
+| Reabrir ofertas que ya están en reportes anteriores o que ya se abrieron en esta corrida | Buscar el id antes de abrir |
 | Preguntarle a la persona a mitad de corrida | Lo dudoso va al reporte |
