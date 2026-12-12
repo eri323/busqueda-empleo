@@ -43,9 +43,15 @@ Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el C
 
 - Sigue las reglas de CV de la guía: formato, colores, ubicación, idioma, máximo de páginas.
 - Sale de la fuente de verdad: keywords de la oferta solo si están respaldadas; cifras solo las de la fuente.
+- **Solo lo que la fuente atribuye a la persona.** La fuente suele describir también los productos, el equipo y el entorno (qué hace cada sistema, con qué se integra, qué usa la empresa). Eso es contexto, no experiencia: al CV va solo lo que la fuente dice que hizo la persona. Si un producto «lee del sistema X» o «notifica por WhatsApp», no se escribe «integré X» ni «integré WhatsApp» salvo que la fuente diga que esa parte fue suya. En la duda, se pregunta o se deja fuera.
+- **Primero se lee lo ya escrito.** Si hay CV o archivos de datos anteriores de la persona (del generador o de otras notas), se parte de ellos: ya traen viñetas revisadas. Escribir desde cero un resumen de un resumen deja el CV pobre.
+- **Cada viñeta cuenta el producto y el problema, no el volumen.** Forma: qué es el producto o el sistema (en pocas palabras), qué problema había, qué hizo la persona y qué cambió para quien lo usa. Las cifras de volumen (commits, PRs, casos de prueba, porcentajes) no hacen una viñeta por sí solas: van como dato de apoyo dentro de otra, o se dejan fuera. El reclutador no puede verificarlas y no dicen qué sabe hacer la persona.
+- **La IA, igual:** qué problema resolvió con ella y con qué criterio la usa (contexto, revisión, límites), no cuánto la usa. Se distingue la IA en el proceso (agentes para desarrollar) de la IA en el producto (un LLM integrado), y lo que la persona construyó de lo que solo usa.
+- **Relevancia antes que largo.** Cada línea tiene que tocar algo que pide la oferta o el perfil que la persona quiere mostrar. Lo que está en la fuente pero no tiene que ver con la oferta se queda fuera aunque sobre espacio. Una página o dos es lo de menos: dos páginas con datos que la oferta pide valen; dos páginas de relleno, no.
 - Con generador: un archivo de datos por empresa, generar, y después contar las páginas del PDF:
   `node "${CLAUDE_PLUGIN_ROOT}/skills/postulaciones/scripts/paginas.mjs" "<pdf>" <máximo>`
-  (sale con 0 si cabe, 1 si se pasa). Si se pasa, se recorta lo menos relevante para esa oferta y se vuelve a generar; no se reduce la letra ni los márgenes.
+  (sale con 0 si cabe, 1 si se pasa). Si se pasa, se recorta lo menos relevante para esa oferta y se vuelve a generar. La letra y los márgenes no se reducen, salvo que la guía dé un mínimo: entonces se puede bajar hasta ese mínimo, y nunca más.
+- Si la guía da un **objetivo** de páginas menor que el máximo (por ejemplo, objetivo 1 y máximo 2), se cuenta primero contra el objetivo. Solo se pasa al máximo si cumplir el objetivo obliga a quitar algo que la oferta pide y que está en la fuente de verdad; la nota dice qué no cupo en el objetivo.
 - Lo que no se pudo revisar se dice (por ejemplo, el `.docx` no se abrió en Word).
 
 ## Lo que escribe esta skill
@@ -62,3 +68,7 @@ Solo la nota de la empresa y, con el sí de la persona, los archivos del CV. La 
 | Inflar el puntaje porque el cargo es atractivo | Cada bloque con su porqué y su fuente |
 | Agregar al CV una herramienta que la oferta pide y la fuente no tiene | Va en «Brechas», no en el CV |
 | Dar el PDF por bueno sin contar páginas | Correr `paginas.mjs` |
+| Poner en el CV lo que hace el producto como si lo hubiera hecho la persona («integré el HIS», «integré WhatsApp») | Solo lo que la fuente le atribuye; el resto es contexto |
+| Viñetas de volumen: «202 commits», «250 casos», «98 %» | Producto, problema, lo que hizo, qué cambió; la cifra va de apoyo o no va |
+| Recortar viñetas para llegar a una página y dejar 3 genéricas por cargo | Quitar primero secciones que la oferta no pide; lo que queda, con detalle |
+| «Uso agentes de IA a diario» sin más | Qué resolvió con ellos, con qué criterio, y qué construyó frente a qué usa |
