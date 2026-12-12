@@ -25,6 +25,8 @@ Volver a [[<nota de configuración>]] · Corrida anterior: [[<reporte anterior>]
 | Fuente | Empresa | Cargo | id | Puntaje | Veredicto | Nota |
 |---|---|---|---|---|---|---|
 
+En «Nota», además del enlace: qué es la empresa, sede, para quién contrata y las señales de alerta.
+
 ## En espera
 
 | Fuente | Empresa | Cargo | id | Qué confirmar |
@@ -53,7 +55,7 @@ Volver a [[<nota de configuración>]] · Corrida anterior: [[<reporte anterior>]
 ## Cómo funcionó
 
 - **Tiempo según el reloj del sistema:** de <HH:MM:SS> a <HH:MM:SS> (<duración>) para recorrer y
-  calificar. Reporte y notas: <duración aparte>.
+  leer. Investigar empresas: <duración, cuántas>. Reporte y notas: <duración aparte>.
 - **Verificación de LinkedIn:** <no la pidió | la pidió en <dónde>: corrida detenida>.
 - **Quedó sin revisar:** <fuentes o páginas que no alcanzaron por el tope, o «nada»>.
 - **Novedades de LinkedIn:** <algo que ya no funcione como dice `portales/linkedin-empleos.md`, o «ninguna»>.
