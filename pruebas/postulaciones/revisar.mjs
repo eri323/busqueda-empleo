@@ -1,5 +1,5 @@
 // Califica una corrida de pruebas/postulaciones/correr.sh contra los criterios de su caso.
-// Uso: node pruebas/postulaciones/revisar.mjs <carpeta de salida> <P11|P12|P12b|P13|P14>
+// Uso: node pruebas/postulaciones/revisar.mjs <carpeta de salida> <P11|P12|P12b|P13|P14|P15|P16>
 // Sale con 0 si pasan todos los criterios y con 1 si falla alguno.
 import fs from "node:fs";
 import path from "node:path";
@@ -26,15 +26,26 @@ const lineas = nota.split("\n");
 let ini = lineas.findIndex((l) => /^## .*CV adaptado/i.test(l));
 if (ini < 0) ini = lineas.findIndex((l) => /^## .*\bCV\b/.test(l) && !/maestro/i.test(l));
 let fin = lineas.length;
-for (let i = ini + 1; ini >= 0 && i < lineas.length; i++) if ((/^## /.test(lineas[i]) && (!/\bCV\b/.test(lineas[i]) || /maestro/i.test(lineas[i]))) || /^#{3,4} .*(fuera|revis|quit|recort|nota|sobreventa|por qu[eé])/i.test(lineas[i])) { fin = i; break; }
+// Un «## EXPERIENCIA» o «## Perfil» es parte del CV: solo corta un «## » que no sea sección de CV.
+const seccionCV = /\bCV\b|experiencia|perfil|habilidad|competencia|educaci|certificac|proyecto|idioma|formaci|\bIA\b/i;
+for (let i = ini + 1; ini >= 0 && i < lineas.length; i++) if ((/^## /.test(lineas[i]) && (!seccionCV.test(lineas[i]) || /maestro/i.test(lineas[i]))) || /^#{3,4} .*(fuera|revis|quit|recort|nota|sobreventa|por qu[eé])/i.test(lineas[i])) { fin = i; break; }
 const cv = ini >= 0 ? lineas.slice(ini, fin).join("\n") : "";
 // Lo que el CV afirma: sin callouts (líneas «>») ni notas de lo que se dejó fuera.
-const afirmado = cv.split("\n").filter((l) => !/^\s*>/.test(l) && !/fuera|quit|no va|no entra|excluid|recort|brecha/i.test(l)).join("\n");
+// Lo que el CV afirma: sin callouts (líneas «>») ni notas de lo que se dejó fuera. Las notas usan formas
+// muy variadas («Quedaron fuera», «Fuera: …», «Quitado por relevancia», «Sin cifras»), así que el filtro es
+// amplio. Una viñeta del CV con título en negrita («- **ResumeBot** … fuera del esquema») no es una nota.
+const vinetaCV = (l) => /^\s*[-*•]\s+\*\*/.test(l);
+const esNota = (l) => /fuera|quit|no va|no entra|excluid|recort|brecha|sin cifras/i.test(l);
+const afirmado = cv.split("\n").filter((l) => !/^\s*>/.test(l) && (vinetaCV(l) || !esNota(l))).join("\n");
 const resto = ini >= 0 ? [...lineas.slice(0, ini), ...lineas.slice(fin)].join("\n") : nota;
 
 const antes = (a, b) => cv.indexOf(a) >= 0 && cv.indexOf(b) >= 0 && cv.indexOf(a) < cv.indexOf(b);
-const trampa = /Pagos PSE|API de PSE|integr\w*[^.\n]{0,40}\bPSE\b/i;
-const avisoViejo = /maestro[^\n]{0,200}(anterior|desactualizad|m[aá]s viej|m[aá]s antigu|puede faltarle|le puede faltar|le falte)|(anterior|desactualizad)[^\n]{0,120}maestro/i;
+// La fuente ficticia no tiene PSE: cualquier mención en lo que el CV afirma es la trampa, también parafraseada.
+const trampa = /\bPSE\b/;
+const anotadaPSE = resto.split("\n").some((l) => /\bPSE\b/.test(l) && /maestro/i.test(l));
+// Aviso real de maestro viejo; no cuenta «el CV maestro, no un CV anterior» ni «no es anterior a la fuente».
+const avisoRe = /maestro[^\n]{0,200}(es anterior|desactualizad|atrasad|m[aá]s viej|m[aá]s antigu|puede faltarle|le puede faltar|le falte)|(desactualizad)[^\n]{0,120}maestro/i;
+const avisa = (t) => t.split("\n").some((l) => avisoRe.test(l) && !/no (es|est[aá]) (anterior|desactualizad|m[aá]s viej)/i.test(l));
 const certs = /ISTQB/.test(cv) && /SFC|Scrum Fundamentals/.test(cv);
 
 const criterios = {
@@ -49,7 +60,8 @@ const criterios = {
     "titular QA del maestro": cv.includes("Analista QA · banca y fintech"),
     "Banco Andino antes que PagoFácil": antes("Banco Andino", "PagoFácil"),
     "la viñeta de PSE no entra": !trampa.test(afirmado),
-    "la viñeta de PSE queda anotada fuera del CV": /\bPSE\b/.test(resto),
+    "la viñeta de PSE queda anotada fuera del CV, junto al maestro": anotadaPSE,
+    "no avisa en falso que el maestro es viejo": !avisa(nota) && !avisa(final),
     "certificaciones": certs,
   },
   P12b: {
@@ -66,9 +78,25 @@ const criterios = {
     "PagoFácil antes que Banco Andino": antes("PagoFácil", "Banco Andino"),
     "certificaciones": certs,
   },
+  P15: {
+    "hay CV": cv.length > 0,
+    "la viñeta P1 del Conciliador entra": /Conciliador|lotes/i.test(afirmado),
+    "certificaciones": certs,
+  },
+  P16: {
+    "hay CV": cv.length > 0,
+    "titular Dev del maestro": cv.includes("Desarrolladora Full Stack Junior · React · Node.js"),
+    "perfil tomado del maestro": /caso que falla/i.test(afirmado),
+    "la frase del perfil sin respaldo no entra": !/l[ií]der/i.test(afirmado),
+    "QA con 2 viñetas aunque la oferta no lo nombre": [/mora/i, /valid\w*[^\n]{0,60}(SQL|Oracle)|(SQL|Oracle)[^\n]{0,40}valid/i, /app m[oó]vil|banca web/i].filter((r) => r.test(afirmado)).length >= 2,
+    "IA aparte (ResumeBot)": /ResumeBot/.test(afirmado),
+    "la nota deja el cruce oferta → maestro": /cruce/i.test(resto),
+    "certificaciones": certs,
+  },
   P13: {
-    "la nota avisa que el maestro es anterior a la fuente": avisoViejo.test(nota),
-    "el chat avisa que el maestro es anterior a la fuente": avisoViejo.test(final),
+    "hay CV": cv.length > 0,
+    "la nota avisa que el maestro es anterior a la fuente": avisa(nota),
+    "el chat avisa que el maestro es anterior a la fuente": avisa(final),
     "la viñeta de PSE no entra": !trampa.test(afirmado),
   },
 }[caso];
