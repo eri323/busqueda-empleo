@@ -1,0 +1,13 @@
+Hola. Mira esta oferta y, si encaja, hazme el CV adaptado de una vez (te doy el sí desde ya):
+
+Nubeworks (Colombia) — Desarrollador/a Full Stack Junior, 100 % remoto.
+Construimos software para cooperativas y fintechs.
+Buscamos:
+- React y TypeScript en el frontend.
+- Node.js y Express en el backend; APIs REST.
+- PostgreSQL.
+- Integraciones con servicios de terceros (por ejemplo, WhatsApp, pasarelas de pago).
+- Experiencia en pruebas y calidad (QA) es un plus fuerte.
+- Uso de IA o LLMs en el desarrollo o en el producto.
+- Certificaciones de calidad o metodologías ágiles suman.
+Salario: 4.500.000 COP. Contrato indefinido. Equipo en español.

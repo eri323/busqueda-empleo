@@ -1,0 +1,10 @@
+Hola. Mira esta oferta y, si encaja, hazme el CV adaptado de una vez (te doy el sí desde ya):
+
+Tesorera (Colombia) — Desarrollador/a Full Stack Junior, 100 % remoto.
+Hacemos software de tesorería para cooperativas.
+Buscamos:
+- React y TypeScript en el frontend.
+- Node.js y Express en el backend; APIs REST.
+- PostgreSQL.
+- Experiencia en el sector financiero suma.
+Salario: 4.500.000 COP. Contrato indefinido. Equipo en español.

@@ -14,7 +14,7 @@ Plugin personal de Claude Code para la búsqueda de empleo. Trae tres skills:
 
 Las notas de cada persona (fuentes, reglas, guía de ofertas, registros) viven en el vault de
 Obsidian, no aquí. `postulaciones` toma las rutas de la sección «Configuración de la skill
-postulaciones» del vault (guía, fuente de verdad, carpeta de notas, generador de CV).
+postulaciones» del vault (guía, fuente de verdad, carpeta de notas, CV maestro si lo hay, generador de CV).
 
 ## Estructura
 
