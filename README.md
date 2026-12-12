@@ -5,7 +5,8 @@ Plugin personal de Claude Code para la búsqueda de empleo. Trae tres skills:
 - `perfil-profesional`: audita, puntúa y reescribe perfiles en portales de empleo y plataformas
   freelance (LinkedIn, Upwork, Ticjob, elempleo, Buscojobs, Genoma, Mappa y portales nuevos), y
   propone contenido para que reclutadores y clientes encuentren el perfil.
-- `postulaciones`: evalúa una oferta con la guía de la persona (filtro, puntaje, «en espera»),
+- `postulaciones`: investiga la empresa que publica (qué es, para quién contrata, sede, sector,
+  reputación y señales de alerta), evalúa la oferta con la guía de la persona (filtro, puntaje, «en espera»),
   deja la nota de la empresa y, con su sí, adapta el CV sin inventar hechos y cuenta sus páginas.
 - `revision-linkedin`: recorre LinkedIn solo leyendo (búsquedas, recomendados, feed, número de
   mensajes) con el navegador integrado de la app, califica cada oferta con la guía de la persona

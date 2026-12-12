@@ -27,12 +27,75 @@ Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el C
 
 | Paso | Qué produce | Requisito para pasar |
 |---|---|---|
-| 1. Filtro | Cada criterio de la guía con lo que dice la oferta y el resultado (pasa, descarta, en espera, alerta) | La oferta se leyó completa |
-| 2. Puntaje | Puntaje por bloques con la ponderación y los topes de la guía, y el porqué de cada nota | Pasó el filtro o quedó en espera |
-| 3. Nota | `<carpeta>/<Empresa>/<Empresa>.md` (o `<AAAA-MM-DD> <cargo>.md` si la empresa ya tiene otro proceso) con frontmatter de estado, veredicto, filtro, «Qué piden», puntaje, coincidencias, brechas y «Antes de postularte» | — (también se guarda si se descarta, salvo que la guía diga otra cosa) |
-| 4. CV | Texto adaptado en la nota y, si hay generador, `.docx` y `.pdf` | La persona dijo que sí, o su guía dice que se arma sin preguntar desde cierto puntaje. Nunca si el veredicto es descartar o «en espera» |
-| 5. Revisión | CV revisado contra los riesgos de sobreventa; páginas contadas | El PDF cumple el máximo de páginas de la guía |
-| 6. Correo | Borrador en la nota, si la oferta pide aplicar por correo | — |
+| 1. Empresa | Ficha de la empresa (ver «Investigar la empresa») | La oferta se leyó completa y no la descarta su propio texto |
+| 2. Filtro | Cada criterio de la guía con lo que dice la oferta **y lo que dijo la ficha**, y el resultado (pasa, descarta, en espera, alerta) | La oferta se leyó completa |
+| 3. Puntaje | Puntaje por bloques con la ponderación y los topes de la guía, y el porqué de cada nota | Pasó el filtro o quedó en espera |
+| 4. Nota | `<carpeta>/<Empresa>/<Empresa>.md` (o `<AAAA-MM-DD> <cargo>.md` si la empresa ya tiene otro proceso) con frontmatter de estado, veredicto, «Empresa» (la ficha), filtro, «Qué piden», puntaje, coincidencias, brechas y «Antes de postularte» | — (también se guarda si se descarta, salvo que la guía diga otra cosa) |
+| 5. CV | Texto adaptado en la nota y, si hay generador, `.docx` y `.pdf` | La persona dijo que sí, o su guía dice que se arma sin preguntar desde cierto puntaje. Nunca si el veredicto es descartar o «en espera» |
+| 6. Revisión | CV revisado contra los riesgos de sobreventa; páginas contadas | El PDF cumple el máximo de páginas de la guía |
+| 7. Correo | Borrador en la nota, si la oferta pide aplicar por correo | — |
+
+## Investigar la empresa
+
+La oferta dice lo que la empresa quiere contar; quién publica decide cosas que la oferta calla: el
+país del cliente (y con él el inglés y el horario), el sector, si es una vacante real o una bolsa de
+talento, y si la empresa es seria. Por eso, antes del filtro, se averigua la empresa de toda oferta
+que su propio texto no descarte. Una oferta descartada por su texto (presencial, años, lenguaje) no
+se investiga: no cambia el resultado y gasta tiempo.
+
+**Qué se busca**, lo más detallado que den las fuentes. Cada dato con su fuente; lo que no se
+encontró se escribe «no encontrado», nunca se deduce:
+
+| Dato | Para qué sirve |
+|---|---|
+| Qué es: empleador directo, consultora o *staff augmentation*, agencia de reclutamiento, plataforma o marketplace, bolsa de talento | Quién contrata de verdad y con qué contrato |
+| Para quién es la vacante: la propia empresa o un cliente; si es un cliente, quién es o al menos su país y sector | Inglés, horario y sector salen del cliente, no del intermediario |
+| Sede, países donde opera y dónde contrata | Filtro «País»; pista del idioma de trabajo |
+| Sector e industria, productos o servicios | Bloque de sector del puntaje; afinidad con la experiencia de la persona |
+| Tamaño (empleados, miembros en LinkedIn) y año de fundación | Estabilidad; señales de alerta |
+| Idioma de trabajo y de los equipos, clientes y horario | Filtro «Inglés» cuando la oferta no lo dice |
+| Cómo trabaja: remoto, híbrido, beneficios, tipo de contrato que suele dar | Filtros «Modalidad» y «Tipo de contrato» |
+| Otras ofertas que tiene publicadas | Si repite la misma oferta por país o por ciudad, o publica sin parar |
+| Reputación: reseñas (Glassdoor, Trustpilot, Reddit, Comparably), noticias, escáneres de sitios | Seriedad; la persona decide con esto |
+| Señales de alerta | Ver abajo |
+
+**Dónde se busca**, en este orden:
+1. El bloque «About the company» o equivalente del detalle de la oferta.
+2. La página de la empresa en el portal (en LinkedIn, `/company/<slug>/about/` y `/company/<slug>/jobs/`;
+   ver el archivo del portal en la skill que lo use).
+3. El sitio web de la empresa (inicio, «nosotros», clientes, empleos).
+4. Una búsqueda web: `"<empresa>" reviews`, `"<empresa>" opiniones empleados`, `"<empresa>" scam`.
+
+Solo lectura: no se sigue la página de la empresa, no se le escribe, no se abren perfiles de
+personas (su visita queda registrada), no se registra la persona en ninguna plataforma ni se llenan
+formularios.
+
+**Señales de alerta** (se anotan todas las que aparezcan; ninguna descarta por sí sola, salvo que la
+guía lo diga):
+- La vacante es «para una empresa socia» o «un cliente» sin nombre, y no hay forma de saber cuál.
+- La empresa es una plataforma que invita a «registrarse», «unirse al talent pool» o espera «trabajo
+  por proyecto que vendrá»: no hay un cargo ni horas aseguradas.
+- La misma oferta repetida por país o ciudad el mismo día.
+- Seguidores desproporcionados para el tamaño, empresa recién creada o sin sitio web real.
+- Pide pagar, comprar un curso o entregar documentos de identidad antes de una entrevista.
+- Reseñas que hablan de ofertas falsas, recolección de datos o pagos que no llegan.
+- El correo o el dominio para aplicar no coincide con el de la empresa.
+
+**Cómo entra a la evaluación.** La ficha alimenta el filtro y el puntaje con las reglas de la guía,
+sin crear reglas nuevas:
+- Lo que la ficha confirma se usa (por ejemplo, empresa de EE. UU. con clientes de EE. UU. activa la
+  regla de inglés no dicho de la guía; sector de la empresa entra en el bloque de sector).
+- **Lo que ni la oferta ni la ficha resuelven no se decide a favor de la oferta.** Si la guía tiene
+  una regla para el dato dudoso (por ejemplo, «en espera» para inglés no dicho), se aplica la más
+  prudente; si no tiene, va como alerta «preguntar» y la nota dice que el dato quedó sin resolver.
+- Si las señales de alerta encajan en una fila de la guía (por ejemplo, micro-trabajo o trabajo por
+  tareas), se aplica esa fila y la nota dice que fue una lectura por analogía, para que la persona
+  la confirme. Si no encajan en ninguna, la oferta sigue con la alerta «empresa dudosa» y las señales
+  en el veredicto; descartar por eso lo decide la persona.
+
+**En la nota**, la sección «Empresa» va antes del filtro: una tabla con dato, lo que se encontró y
+la fuente (enlace o «página de la empresa en LinkedIn, <fecha>»), las señales de alerta y lo que
+quedó sin encontrar.
 
 **Veredicto «en espera».** Si un criterio no se puede decidir con la oferta (modalidad dudosa, inglés no dicho cuando la guía lo pide), y la guía no dice que se asuma, el veredicto es «en espera: confirmar <qué>»: se califica el encaje, se escribe la nota y no se arma CV hasta que la persona confirme con el reclutador.
 
@@ -74,6 +137,9 @@ Solo la nota de la empresa y, con el sí de la persona, los archivos del CV. La 
 |---|---|
 | Calificar con la etiqueta de la lista («Remote», «Hybrid») | La modalidad sale del detalle |
 | «No dice inglés, entonces no lo piden» | Seguir la regla de la guía para inglés no dicho; si no hay, alerta «preguntar» |
+| Calificar sin saber quién publica (un intermediario con el cliente sin nombre) | Investigar la empresa antes del filtro; lo que no se resuelve no se decide a favor de la oferta |
+| Dar por buena una «vacante» que es el registro a una plataforma o una bolsa de talento | Las señales de alerta van al veredicto; se aplica la fila de la guía que encaje o se marca «empresa dudosa» |
+| Deducir el país o el sector de la empresa por su nombre o por la ciudad de la oferta | Cada dato de la ficha con su fuente; si no está, «no encontrado» |
 | Armar CV de una oferta descartada o en espera | Primero se resuelve el veredicto |
 | Inflar el puntaje porque el cargo es atractivo | Cada bloque con su porqué y su fuente |
 | Agregar al CV una herramienta que la oferta pide y la fuente no tiene | Va en «Brechas», no en el CV |
