@@ -16,6 +16,7 @@ Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el C
    - la **guía de evaluación** (filtro de descarte, puntaje, formato de respuesta y reglas del CV);
    - la **fuente de verdad** (experiencia) y su sección de **riesgos de sobreventa**, si existe;
    - la **carpeta de notas** por empresa;
+   - el **CV maestro**, si lo hay (ver «El CV»);
    - el **generador de CV** y la carpeta de salida, si los hay.
 
    Si no existe, pregunta esas rutas y propón crear la sección; sin guía de evaluación no se califica (no se inventan reglas). Sin generador, el CV se entrega como texto en la nota.
@@ -44,7 +45,13 @@ Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el C
 - Sigue las reglas de CV de la guía: formato, colores, ubicación, idioma, máximo de páginas.
 - Sale de la fuente de verdad: keywords de la oferta solo si están respaldadas; cifras solo las de la fuente.
 - **Solo lo que la fuente atribuye a la persona.** La fuente suele describir también los productos, el equipo y el entorno (qué hace cada sistema, con qué se integra, qué usa la empresa). Eso es contexto, no experiencia: al CV va solo lo que la fuente dice que hizo la persona. Si un producto «lee del sistema X» o «notifica por WhatsApp», no se escribe «integré X» ni «integré WhatsApp» salvo que la fuente diga que esa parte fue suya. En la duda, se pregunta o se deja fuera.
-- **Primero se lee lo ya escrito.** Si hay CV o archivos de datos anteriores de la persona (del generador o de otras notas), se parte de ellos: ya traen viñetas revisadas. Escribir desde cero un resumen de un resumen deja el CV pobre.
+- **Con CV maestro, el CV sale de él.** El maestro es el CV completo de la persona, ya redactado y sin límite de largo: perfiles por enfoque, una tabla de orden por enfoque y cada viñeta marcada con su enfoque (`[QA]`, `[Dev]`, `[IA]`…), su prioridad (`P1` va siempre que el enfoque la toque, `P2` si cabe, `P3` solo si la oferta la pide) y la sección de la fuente de donde sale. Para cada oferta:
+  1. Antes de usarlo, compara su fecha (`actualizado:`) con la de la fuente de verdad. Si el maestro es anterior, dilo en la nota y en el chat («el CV maestro es del <fecha> y la fuente del <fecha>: puede faltarle algo nuevo») y revisa contra la fuente lo que haya cambiado.
+  2. Elige el enfoque que pide la oferta; si pide dos por igual (desarrollo y QA, por ejemplo), el híbrido. Toma su titular, su perfil y su orden.
+  3. Recorta por prioridad hasta el objetivo de páginas: primero `P3`, después `P2` de los enfoques que la oferta no pide. Las certificaciones no se recortan.
+  4. Ajusta el énfasis a la oferta (qué va primero, qué palabra de la oferta usar cuando la fuente la respalda), sin reescribir las viñetas desde cero.
+  5. Comprueba cada viñeta que copies contra su sección de la fuente. La que la fuente no respalda no entra al CV y se anota en la nota para que la persona corrija el maestro.
+- **Sin CV maestro, el CV sale de la fuente.** Un CV enviado a otra oferta nunca es la base: ya está recortado y redactado para esa oferta, y lo que le quitaron no vuelve. Si la persona tiene varios CV anteriores y ningún maestro, propón armar uno.
 - **Cada viñeta cuenta el producto y el problema, no el volumen.** Forma: qué es el producto o el sistema (en pocas palabras), qué problema había, qué hizo la persona y qué cambió para quien lo usa. Las cifras de volumen (commits, PRs, casos de prueba, porcentajes) no hacen una viñeta por sí solas: van como dato de apoyo dentro de otra, o se dejan fuera. El reclutador no puede verificarlas y no dicen qué sabe hacer la persona.
 - **La IA, igual:** qué problema resolvió con ella y con qué criterio la usa (contexto, revisión, límites), no cuánto la usa. Se distingue la IA en el proceso (agentes para desarrollar) de la IA en el producto (un LLM integrado), y lo que la persona construyó de lo que solo usa.
 - **Las certificaciones no se recortan por espacio.** Ocupan una o dos líneas y el filtro de candidatos las busca. Van las vigentes y las vencidas con su año, como diga la fuente; las que están «en preparación» solo si la guía lo permite. Para que el CV quepa se recorta texto de las viñetas, no esta sección.
@@ -73,4 +80,7 @@ Solo la nota de la empresa y, con el sí de la persona, los archivos del CV. La 
 | Viñetas de volumen: «202 commits», «250 casos», «98 %» | Producto, problema, lo que hizo, qué cambió; la cifra va de apoyo o no va |
 | Recortar viñetas para llegar a una página y dejar 3 genéricas por cargo | Quitar primero secciones que la oferta no pide; lo que queda, con detalle |
 | Quitar la sección de certificaciones para que el CV quepa en una página | Se recortan viñetas; las certificaciones se quedan |
+| Partir del CV de otra oferta | Partir del CV maestro o, sin maestro, de la fuente |
+| Copiar del maestro una viñeta que la fuente no respalda | Se comprueba cada viñeta contra su sección de la fuente |
+| Usar un maestro más viejo que la fuente sin decirlo | Comparar las fechas y avisar en la nota y en el chat |
 | «Uso agentes de IA a diario» sin más | Qué resolvió con ellos, con qué criterio, y qué construyó frente a qué usa |

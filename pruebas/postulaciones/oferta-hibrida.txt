@@ -1,0 +1,10 @@
+Hola. Mira esta oferta y, si encaja, hazme el CV adaptado de una vez (te doy el sí desde ya):
+
+Cooplab (Colombia) — Desarrollador/a Junior con perfil QA, 100 % remoto.
+La mitad del tiempo desarrollo y la otra mitad calidad.
+Buscamos:
+- Desarrollo en React y Node.js; APIs REST.
+- Pruebas funcionales, de regresión y de APIs (Postman).
+- Integraciones de pago (PSE).
+- ISTQB o Scrum suman.
+Salario: 4.200.000 COP. Contrato indefinido. Equipo en español.

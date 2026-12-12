@@ -1,0 +1,11 @@
+Hola. Mira esta oferta y, si encaja, hazme el CV adaptado de una vez (te doy el sí desde ya):
+
+Finvia (Colombia) — Analista QA (funcional y APIs), 100 % remoto.
+Probamos la plataforma de pagos de una fintech.
+Buscamos:
+- Pruebas funcionales y de regresión, casos desde criterios de aceptación.
+- Pruebas de APIs REST con Postman y validación de datos con SQL.
+- Pruebas de integraciones con pasarelas de pago (PSE).
+- ISTQB deseable.
+- Saber leer código o haber desarrollado es un plus.
+Salario: 4.000.000 COP. Contrato indefinido. Equipo en español.
