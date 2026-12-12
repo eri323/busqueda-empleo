@@ -1,6 +1,6 @@
 {
   "name": "busqueda-empleo",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Búsqueda de empleo: auditar y mejorar perfiles en portales de empleo (perfil-profesional), evaluar ofertas y adaptar el CV sin inventar hechos (postulaciones) y revisar LinkedIn buscando ofertas y dejar un reporte (revision-linkedin).",
   "author": { "name": "eri323" }
 }
