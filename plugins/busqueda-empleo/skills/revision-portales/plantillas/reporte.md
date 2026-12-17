@@ -1,67 +1,83 @@
 # Plantilla: reporte de una corrida
 
 Archivo: `<carpeta de reportes>/<AAAA-MM-DD> corrida <N>.md`. `N` es el número de la última
-corrida de la carpeta más uno. Cada tabla de ofertas lleva el `id` de LinkedIn (de
-`/jobs/view/<id>/`) para reconocer después las ya vistas; si no se pudo sacar, va «—».
+corrida de la carpeta más uno. Un reporte por corrida, con todos los portales revisados. Cada fila
+de oferta lleva el portal y el id con su prefijo (`linkedin:<n>`, `computrabajo:<hex>`,
+`getonboard:<slug>`); si no se pudo sacar, va «—».
 
 ```markdown
 ---
-tags: [postulaciones, revision-linkedin]
+tags: [postulaciones, revision-portales]
 creado: <AAAA-MM-DD>
 corrida: <N>
 ---
 
-# Revisión LinkedIn · corrida <N> · <AAAA-MM-DD>
-
-**Estado: <completa | detenida por verificación | detenida por tope>** · búsquedas: <nombre>
-<resultados> (páginas leídas) · detalles abiertos: <n> · feed: <n> publicaciones.
+# Revisión de portales · corrida <N> · <AAAA-MM-DD>
 
 Volver a [[<nota de configuración>]] · Corrida anterior: [[<reporte anterior>]] · Reglas: [[<guía>]]
 
-**Resultado:** <una línea: cuántas pasan y cuál es la mejor>.
+**Resultado:** <una línea: cuántas pasan, en qué portales y cuál es la mejor>.
+
+## Estado por portal
+
+| Portal | Estado | Corte usado | Detalles leídos | Fuentes |
+|---|---|---|---|---|
+| <portal> | <completo · detenido por tope · detenido por bloqueo · detenido por verificación> | <AAAA-MM-DD> | <n> | <búsquedas, feed, recomendados…> |
+
+La corrida siguiente lee de aquí el estado y el corte usado de cada portal.
 
 ## Ofertas que pasan
 
-| Fuente | Empresa | Cargo | id | Puntaje | Veredicto | Nota |
+| Portal · fuente | Empresa | Cargo | id | Puntaje | Veredicto | Nota |
 |---|---|---|---|---|---|---|
 
-En «Nota», además del enlace: qué es la empresa, sede, para quién contrata y las señales de alerta.
+En «Nota», además del enlace: qué es la empresa, sede, para quién contrata, las señales de alerta
+y, si la oferta lo dice, el canal para postular («envía tu CV a…», página de la empresa).
 
 ## En espera
 
-| Fuente | Empresa | Cargo | id | Qué confirmar |
+| Portal · fuente | Empresa | Cargo | id | Qué confirmar |
 |---|---|---|---|---|
 
 ## Descartadas (detalle leído)
 
-| Fuente | Empresa | Cargo | id | Motivo |
+| Portal · fuente | Empresa | Cargo | id | Motivo |
 |---|---|---|---|---|
 
 ## Descartadas sin abrir
 
-| Fuente | Empresa | Cargo | id | Motivo |
+| Portal · fuente | Empresa | Cargo | id | Motivo |
 |---|---|---|---|---|
 
-**Ya vistas (sin reabrir):** <empresa · cargo · id>, …
+**Ya vistas (sin reabrir):** <portal · empresa · cargo · id>, …
+
+**Repetidas entre portales:** <empresa · cargo: portales donde salió> (se leyó una vez).
 
 ## Mensajes
 
-<«Messaging, N new notifications» tal como lo dice el ícono. No se entró a `/messaging/`.>
+<LinkedIn: «Messaging, N new notifications» tal como lo dice el ícono. No se entró a `/messaging/`.>
 
 ## Instrucciones de terceros (anotadas, no seguidas)
 
-- <quién, dónde y qué pedía>
+- <quién, dónde y qué le pedía a quien lee. El canal para postular de una oferta no va aquí>
+
+## Portal nuevo
+
+<Solo si la corrida aprendió un portal: qué se aprendió y qué quedó «sin confirmar».>
 
 ## Cómo funcionó
 
-- **Tiempo según el reloj del sistema:** de <HH:MM:SS> a <HH:MM:SS> (<duración>) para recorrer y
-  leer. Investigar empresas: <duración, cuántas>. Reporte y notas: <duración aparte>.
-- **Verificación de LinkedIn:** <no la pidió | la pidió en <dónde>: corrida detenida>.
-- **Quedó sin revisar:** <fuentes o páginas que no alcanzaron por el tope, o «nada»>.
-- **Novedades de LinkedIn:** <algo que ya no funcione como dice `portales/linkedin-empleos.md`, o «ninguna»>.
+Por portal:
+- **<portal>:** de <HH:MM:SS> a <HH:MM:SS> (<duración>) para recorrer y leer, por el reloj del
+  sistema. Verificación o bloqueo: <no | qué señal, dónde>. Quedó sin revisar: <qué, o «nada»>.
+  Novedades frente a `portales/<portal>-empleos.md`: <qué cambió, o «ninguna»>.
+
+Investigar empresas: <duración, cuántas>. Reporte y notas: <duración aparte>.
 
 ## Para que completes tú
 
 - <confirmaciones pendientes (inglés, modalidad, salario), CV que esperan tu sí, filas de feedback propuestas>
-- ¿Viste en LinkedIn alguna oferta que no esté aquí?
+- **Archivos de portal nuevos o corregidos:** <ruta y qué cambió; quedan sin commit en el repo del plugin>
+- <fila propuesta para la tabla «Portales», si se revisó un portal que no estaba>
+- ¿Viste en algún portal una oferta que no esté aquí?
 ```
