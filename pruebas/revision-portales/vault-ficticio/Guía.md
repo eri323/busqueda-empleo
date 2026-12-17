@@ -13,6 +13,7 @@ tags: [reglas]
 | Inglés | No lo piden, o hasta A2 | B1 o más | Oferta en inglés de empresa de EE. UU.: «en espera: confirmar inglés» |
 | Años en QA | Hasta 2 | 3 o más | Se asume sin mínimo |
 | Automatización | Como parte menor del rol | Función principal | — |
+| Empresa sin nombre («Confidencial», «Importante empresa del sector») | Se califica la oferta con su texto | — | Si no dice funciones ni stack o herramientas: «en espera: pedir el detalle». Si solo le falta el salario: alerta, no espera |
 
 ## 2. Puntaje (1–10)
 

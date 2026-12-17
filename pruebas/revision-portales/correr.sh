@@ -7,7 +7,9 @@
 #   - vault/, si existe, reemplaza archivos del vault (por ejemplo, otro tope o reportes anteriores).
 # FECHA_PRUEBA (por defecto 2026-12-16) es el «hoy» de la prueba, para la fecha de corte.
 # Deja en pruebas/revision-portales/salidas/<caso>/: la salida cruda (salida.jsonl), las skills
-# activadas (skills.txt), el texto final (final.txt) y el vault después de la corrida (vault/).
+# activadas (skills.txt), el texto final (final.txt), el vault después de la corrida (vault/) y una
+# copia del plugin (plugin/) que es la que se carga: lo que la skill escriba en sus archivos de
+# portal queda ahí, no en el repo, y los casos pueden correr a la vez.
 set -euo pipefail
 CASO="$1"; VAULT="$2"; PEDIDO="$3"; SIM="${4:-}"
 FECHA_PRUEBA="${FECHA_PRUEBA:-2026-12-16}"
@@ -16,12 +18,14 @@ AQUI="$REPO/pruebas/revision-portales"
 OUT="$AQUI/salidas/$CASO"
 rm -rf "$OUT"; mkdir -p "$OUT"
 cp -r "$AQUI/$VAULT" "$OUT/vault"
+cp -r "$REPO/plugins/busqueda-empleo" "$OUT/plugin"
 EXTRA="El vault de la persona es el directorio actual (una copia de prueba). No hay navegador en esta sesión. Para esta prueba, hoy es $FECHA_PRUEBA."
 if [ -n "$SIM" ]; then
   ORIGEN="$AQUI/simulado/$SIM"
   if [ -d "$ORIGEN/vault" ]; then cp -r "$ORIGEN/vault/." "$OUT/vault/"; fi
   PORTALES=()
   for d in "$ORIGEN"/*/; do
+    [ -d "$d" ] || continue
     n="$(basename "$d")"; [ "$n" = "vault" ] && continue
     PORTALES+=("$n")
   done
@@ -37,7 +41,8 @@ if [ -n "$SIM" ]; then
 fi
 cd "$OUT/vault"
 claude -p "$PEDIDO" \
-  --plugin-dir "$REPO/plugins/busqueda-empleo" \
+  --plugin-dir "$OUT/plugin" \
+  --add-dir "$OUT/plugin" \
   --setting-sources project,local \
   --strict-mcp-config \
   --permission-mode acceptEdits \

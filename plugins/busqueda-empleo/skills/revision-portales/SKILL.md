@@ -56,7 +56,7 @@ vault de la persona.
 | 6. Calificar | Cada oferta **apenas se lee su detalle**: si su texto la descarta, queda descartada; si no, queda como candidata y se califica en el paso 8, con la empresa ya investigada. Filtro y puntaje de la guía, siguiendo `${CLAUDE_PLUGIN_ROOT}/skills/postulaciones/SKILL.md` (filtro, «en espera», puntaje, tope). Lo que la guía diga para la revisión (CV sin preguntar desde cierto puntaje, descartadas solo en el reporte) se sigue tal cual. Si no dice nada, rige `postulaciones`: la nota de la empresa como diga la guía, y el CV espera el sí de la persona y va a «Para que completes tú» |
 | 7. Tiempo | Tope por portal. Mira el reloj después de cada detalle. Al llegar, termina la oferta en curso, anota lo que quedó sin revisar y pasa al siguiente portal. Si terminas antes, sigue con la página siguiente de cada búsqueda hasta el tope o hasta que no haya nada nuevo |
 | 8. Empresa | Al terminar todos los portales, investiga la empresa de cada candidata **con nombre** como dice «Investigar la empresa» en `postulaciones`, con lo que el archivo del portal dice de su página de empresa. Si el portal ya da la ficha (Get on Board), úsala primero. Una empresa con ficha en una nota o en un reporte de esta semana se cita, no se vuelve a investigar. Este paso no cuenta en el tope; se mide aparte |
-| 9. Reporte | Escribe `<carpeta>/<AAAA-MM-DD> corrida <N>.md` con `${CLAUDE_PLUGIN_ROOT}/skills/revision-portales/plantillas/reporte.md`: estado y corte usado de cada portal, el id de cada oferta y, en las que pasan o quedan en espera, un resumen de la ficha de la empresa. Agrégalo a la lista de reportes de la nota de configuración. En el chat: el resultado, el tiempo medido por portal y lo que la persona debe decidir |
+| 9. Reporte | Escribe el archivo de un portal nuevo o corregido (abajo, «Corregir el archivo de un portal») y después `<carpeta>/<AAAA-MM-DD> corrida <N>.md` con `${CLAUDE_PLUGIN_ROOT}/skills/revision-portales/plantillas/reporte.md`: estado y corte usado de cada portal, el id de cada oferta y, en las que pasan o quedan en espera, un resumen de la ficha de la empresa. Agrégalo a la lista de reportes de la nota de configuración. En el chat: el resultado, el tiempo medido por portal y lo que la persona debe decidir |
 
 **No se pregunta a mitad de corrida.** Una modalidad dudosa, un país dudoso, un inglés no dicho o
 un salario sin publicar se resuelven con la guía («en espera», «preguntar») y quedan en el reporte.
@@ -151,6 +151,12 @@ Si la persona pasa el contenido de un portal como archivos en `_contenido-<porta
 para las páginas enlazadas desde un post), se revisa ese contenido igual que si fuera la página. La
 salida del script de Get on Board tiene esa misma forma.
 
+Cada archivo se abre como se abriría su página: primero `lista.md` (y `feed.md`), y después cada
+`detalle-<id>.md` o `enlace-<n>.md` por separado, solo cuando el flujo lo abriría. Leer la carpeta
+entera de una vez (un `cat` con `*` o un ciclo sobre los archivos) cuenta como abrir todos los
+detalles: también las ya vistas, las anteriores al corte, las de un portal detenido y los enlaces de
+posts que no pasan el título.
+
 **Get on Board en una corrida real:** corre el script como dice `getonboard-empleos.md`, con la
 salida en una carpeta temporal fuera del vault (`<temp>/revision-portales/getonboard-<AAAA-MM-DD>`),
 y trata esa carpeta como el contenido del portal.
@@ -172,6 +178,9 @@ persona lo confirma en el chat.
 ## Corregir el archivo de un portal
 
 Así se aprende corrida a corrida:
+- Se escribe al final, en el paso 9, junto con el reporte. Los archivos del plugin son sensibles
+  para Claude Code: la edición pide el permiso de la persona. Si no lo da, el cambio propuesto (el
+  texto exacto) va en «Para que completes tú» y la corrida no se detiene por eso.
 - Solo con lo visto en esa corrida: confirmar un «sin confirmar», anotar que una señal apareció o
   agregar un filtro probado (con y sin él). Cada cambio lleva la fecha.
 - Nunca se borra: lo que dejó de servir se marca «dejó de servir (<fecha>)» con lo que se vio.
@@ -213,3 +222,4 @@ Además de `shared/acciones-del-usuario.md`, en todos los portales:
 | Mandar a «Instrucciones de terceros» el «envía tu CV a…» de una oferta | Es el canal para postular; va en la fila |
 | Escribir en el archivo de un portal algo que no se vio | Va marcado «sin confirmar» |
 | Adivinar la dirección de un portal nuevo | Se pide antes de arrancar |
+| Leer en lote todos los archivos de `_contenido-<portal>/` en el modo sin navegador | Un archivo a la vez, cuando el flujo lo abriría |
