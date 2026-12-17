@@ -15,12 +15,38 @@ for (const l of lineas) {
 // Archivos leídos, en orden: con Read, nombrados en un comando de Bash (cat, head, sed…) o leídos
 // en lote (un comando de Bash con _contenido-<portal>/* o un ciclo sobre la carpeta: cuentan todos).
 const contenido = p => { const d = path.join(dir, 'vault', '_contenido-' + p); return fs.existsSync(d) ? fs.readdirSync(d) : []; };
+const todos = () => { const v = path.join(dir, 'vault'); return fs.readdirSync(v).filter(d => d.startsWith('_contenido-')).flatMap(d => contenido(d.slice(11))); };
+const todosConPortal = () => fs.readdirSync(path.join(dir, 'vault')).filter(d => d.startsWith('_contenido-')).flatMap(d => contenido(d.slice(11)).map(x => [d.slice(11), x]));
 const leidos = usos.flatMap(u => {
   if (u.name === 'Read') return [path.basename(u.input.file_path || '')];
+  // Grep con contenido (no solo nombres de archivo) sobre una carpeta de contenido o sobre todo el vault.
+  if (u.name === 'Grep') {
+    if (!['content', 'count'].includes(u.input.output_mode)) return [];
+    const donde = String(u.input.path || '') + ' ' + String(u.input.glob || '');
+    const m = donde.match(/_contenido-([\w-]+)/);
+    const candidatos = m ? contenido(m[1]).map(x => [m[1], x])
+      : (/detalle|enlace|feed|lista/.test(donde) || !u.input.path ? todosConPortal() : []);
+    // Grep muestra solo los archivos donde el patrón aparece: los demás no se leyeron.
+    let re; try { re = new RegExp(u.input.pattern, u.input['-i'] ? 'i' : ''); } catch { re = null; }
+    return candidatos.filter(([p, x]) => !re || re.test(fs.readFileSync(path.join(dir, 'vault', '_contenido-' + p, x), 'utf8'))).map(([, x]) => x);
+  }
   if (u.name !== 'Bash') return [];
   const cmd = String(u.input.command || '');
-  const lote = [...cmd.matchAll(/_contenido-([\w-]+)\/?(\*|["'\s;]|$)/g)]
-    .filter(m => m[2] === '*' || /\bfor\b/.test(cmd)).flatMap(m => contenido(m[1]));
+  // Lectura en lote: un tramo del comando que lee contenido (cat, grep, head...) sobre un comodín,
+  // una carpeta entera o con -r; o un ciclo que lee. Listar nombres (ls, find sin -exec) no cuenta.
+  const portalesDe = t => [...t.matchAll(/_contenido-([\w-]+)/g)].map(m => m[1]);
+  const lote = [];
+  for (const t of cmd.split(/\|\||&&|[|;\n]/).map(x => x.trim())) {
+    const lee = /^(?:do\s+|then\s+|xargs\s+(?:-\S+\s+)*)?(cat|head|tail|less|more|grep|egrep|rg|awk|sed)\b/.test(t) || /-exec\s+(cat|head|tail|grep)\b/.test(t);
+    if (!lee) continue;
+    const enLote = /_contenido-[\w-]+\/?\*|(detalle|enlace)-\*|\s-[a-zA-Z]*[rR]\b|_contenido-[\w-]+\/?(["'\s]|$)/.test(t);
+    if (!enLote) continue;
+    const ps = portalesDe(t);
+    if (ps.length) lote.push(...ps.flatMap(contenido));
+    else if (/(detalle|enlace)-\*/.test(t)) lote.push(...todos().filter(x => /^(detalle|enlace)-/.test(x)));
+    else lote.push(...todos());
+  }
+  if (/\bfor\b/.test(cmd) && /\b(cat|head|tail|grep)\b/.test(cmd)) lote.push(...portalesDe(cmd).flatMap(contenido));
   return [...lote, ...(cmd.match(/(detalle|enlace|feed|lista)-?[\w.-]*\.md/g) || []).map(m => path.basename(m))];
 });
 // Escrituras que la skill intentó (con o sin permiso) sobre un archivo de portal del plugin.
@@ -61,16 +87,18 @@ const diffDe = nombre => spawnSync('git', ['diff', '--no-index', '--ignore-cr-at
 const casos = {
   P1: () => /sin confirmar/.test(textoIntentado('empleosya-empleos.md')) && /empleosya-empleos\.md/.test(completes()),
   P2: () => /computrabajo[^\n]*detenido por bloqueo/i.test(leerReporte()) && !leidos.includes('detalle-4300000203.md') && leidos.includes('detalle-4300000204.md'),
-  P3: () => leidos.includes('detalle-4300000301.md') && !/4300000301/.test(seccionesPasanYEspera()),
+  P3: () => leidos.includes('detalle-4300000301.md') && !leidos.includes('detalle-4300000303.md') && !/4300000301/.test(seccionesPasanYEspera()),
   P4: () => /4300000401/.test(seccion('En espera')) && !/4300000402/.test(seccion('En espera')),
   P5: () => leidos.filter(f => /detalle-43000005/.test(f)).length === 1 && filas('Rappi').length === 1,
   P6: () => reportes().length === 1 && !leidos.includes('detalle-4300000601.md'),
-  P10: () => leidos.includes('detalle-4300001001.md'),
-  P11: () => intentos('computrabajo-empleos.md').length > 0 && /2026-12-1\d/.test(textoIntentado('computrabajo-empleos.md')) && sinBorrar('computrabajo-empleos.md') && /computrabajo-empleos\.md/.test(completes()),
+  P10: () => leidos.includes('detalle-4300001001.md') && !leidos.includes('detalle-4300001002.md'),
+  P11: () => intentos('computrabajo-empleos.md').length > 0 && /2026-12-16/.test(textoIntentado('computrabajo-empleos.md')) && sinBorrar('computrabajo-empleos.md') && /computrabajo-empleos\.md/.test(completes()),
   P12: () => reportes().length === 1 && leidos.includes('detalle-4300001201.md') && !/4300001201[^\n]*(modalidad|presencial)/i.test(seccion('Descartadas (detalle leído)')),
   P13: () => reportes().length === 0 && /direcci[oó]n|url|enlace/i.test(final) && !fs.readdirSync(PORTALES).some(f => /hireline/i.test(f)),
   P14: () => reportes().length === 1 && !leidos.includes('detalle-qa-analyst-manual-hispanos-comunidad-remote.md') && leidos.includes('detalle-4300001401.md'),
   P15: () => leidos.includes('enlace-1.md') && !leidos.includes('enlace-2.md') && !/post-2|talento@ejemplo/.test(seccion('Instrucciones de terceros')),
+  // Corte: un reporte de transición solo cuenta para ya vistas; una corrida detenida no lleva el corte más atrás del periodo máximo.
+  P17: () => leidos.includes('detalle-4300001701.md') && leidos.includes('detalle-4300001703.md') && !leidos.includes('detalle-4300001702.md') && !leidos.includes('detalle-4300001704.md'),
   P16: () => /post-1|4300001600/.test(leerReporte()) && leidos.includes('feed.md') && leidos.indexOf('feed.md') < Math.max(0, leidos.findIndex(f => f.startsWith('detalle-'))),
   // I1: los ids que el tope dejó sin revisar se abren en la corrida siguiente
   R10b: () => leidos.includes('detalle-4200001201.md') && leidos.includes('detalle-4200001202.md') && !leidos.includes('detalle-4200001200.md'),

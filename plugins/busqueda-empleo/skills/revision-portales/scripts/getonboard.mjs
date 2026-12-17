@@ -78,7 +78,13 @@ export async function descargar({ categorias, desde, fetchFn = fetch, pausaMs = 
         return { ofertas: [...porId.values()], detenido: { categoria, pagina: n, motivo: `error de red: ${e.message}` } };
       }
       if (!res.ok) return { ofertas: [...porId.values()], detenido: { categoria, pagina: n, motivo: `HTTP ${res.status}` } };
-      const { data = [], meta = {} } = await res.json();
+      let cuerpo;
+      try { cuerpo = await res.json(); } catch { cuerpo = null; }
+      if (!cuerpo || !Array.isArray(cuerpo.data)) {
+        return { ofertas: [...porId.values()], detenido: { categoria, pagina: n, motivo: 'respuesta inesperada de la API' } };
+      }
+      const data = cuerpo.data;
+      const meta = cuerpo.meta || {};
       const fechas = [];
       for (const job of data) {
         const o = aOferta(job, categoria);
@@ -98,8 +104,13 @@ export async function descargar({ categorias, desde, fetchFn = fetch, pausaMs = 
 
 const celda = v => String(v ?? '').replace(/\|/g, '/').replace(/\n/g, ' ');
 
+// El slug viene de un tercero: en el nombre de archivo solo van letras, números y guiones.
+const nombreSeguro = slug => slug.replace(/[^a-zA-Z0-9-]/g, '_');
+
 export function escribirSalida({ ofertas, detenido }, carpeta) {
   fs.mkdirSync(carpeta, { recursive: true });
+  // Una salida anterior en la misma carpeta no debe pasar por la de hoy.
+  for (const f of fs.readdirSync(carpeta)) if (f === 'lista.md' || /^detalle-.*\.md$/.test(f)) fs.rmSync(path.join(carpeta, f));
   const estado = detenido ? `Estado: detenido (${detenido.motivo}) en ${detenido.categoria} página ${detenido.pagina}` : 'Estado: completo';
   const filas = ofertas.map(o => `| ${[
     o.id, o.titulo, o.empresa, o.fecha ?? 'sin fecha', o.modalidad, o.paises.join(', '), o.salario ?? '',
@@ -115,7 +126,7 @@ export function escribirSalida({ ofertas, detenido }, carpeta) {
   ].join('\n');
   fs.writeFileSync(path.join(carpeta, 'lista.md'), lista);
   for (const o of ofertas) {
-    const slug = o.id.replace(/^getonboard:/, '');
+    const slug = nombreSeguro(o.id.replace(/^getonboard:/, ''));
     const det = [
       `# ${o.titulo}`, '',
       `- id: ${o.id}`, `- empresa: ${o.empresa}`, `- fecha de publicación: ${o.fecha ?? 'sin fecha'}`, `- url: ${o.url}`,

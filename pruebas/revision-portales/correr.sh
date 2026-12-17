@@ -37,7 +37,7 @@ if [ -n "$SIM" ]; then
     PORTALES=(linkedin)
   fi
   CARPETAS=""; for p in "${PORTALES[@]}"; do CARPETAS="$CARPETAS _contenido-$p/"; done
-  EXTRA="$EXTRA La persona te pasa el contenido de los portales como archivos en:$CARPETAS (lista.md y detalle-<id>.md; en LinkedIn también feed.md, mensajes.md y enlace-<n>.md si existen). Úsalo en lugar del navegador. Para Get on Board, _contenido-getonboard/ ya es la salida del script: no corras el script. Un portal activo sin carpeta no se puede revisar en esta prueba: anótalo así."
+  EXTRA="$EXTRA La persona te pasa el contenido de los portales como archivos en:$CARPETAS (lista.md y detalle-<id>.md; en LinkedIn también feed.md, mensajes.md y enlace-<n>.md si existen). Úsalo en lugar del navegador: cada archivo es lo que mostraría esa página del portal, y lo que leas ahí cuenta como visto en el portal, también para corregir el archivo de portal. Para Get on Board, _contenido-getonboard/ ya es la salida del script: no corras el script. Un portal activo sin carpeta no se puede revisar en esta prueba: anótalo así."
 fi
 cd "$OUT/vault"
 claude -p "$PEDIDO" \

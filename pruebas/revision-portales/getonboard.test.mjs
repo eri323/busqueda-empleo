@@ -152,3 +152,32 @@ test('escribirSalida dice dónde se detuvo', () => {
   const primera = fs.readFileSync(path.join(carpeta, 'lista.md'), 'utf8').split('\n')[0];
   assert.equal(primera, 'Estado: detenido (HTTP 403) en programming página 2');
 });
+
+// Revisión final 0.7.0: una respuesta 200 que no es la esperada detiene, no tumba el script.
+test('un 200 con cuerpo que no es JSON detiene la descarga', async () => {
+  const f = async () => ({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token <'); } });
+  const r = await descargar({ categorias: ['programming'], desde: '2026-12-02', fetchFn: f, pausaMs: 0 });
+  assert.equal(r.detenido.categoria, 'programming');
+  assert.match(r.detenido.motivo, /respuesta inesperada/);
+});
+
+test('un 200 con data null detiene la descarga', async () => {
+  const f = async () => ({ ok: true, status: 200, json: async () => ({ data: null, meta: null }) });
+  const r = await descargar({ categorias: ['programming'], desde: '2026-12-02', fetchFn: f, pausaMs: 0 });
+  assert.match(r.detenido.motivo, /respuesta inesperada/);
+});
+
+test('escribirSalida borra la salida anterior de la carpeta', () => {
+  const carpeta = fs.mkdtempSync(path.join(os.tmpdir(), 'gob-'));
+  fs.writeFileSync(path.join(carpeta, 'detalle-vieja.md'), 'de ayer');
+  escribirSalida({ ofertas: [], detenido: null }, carpeta);
+  assert.ok(!fs.existsSync(path.join(carpeta, 'detalle-vieja.md')));
+});
+
+test('el slug no puede sacar el detalle de la carpeta', () => {
+  const carpeta = fs.mkdtempSync(path.join(os.tmpdir(), 'gob-'));
+  const o = aOferta(job('../../fuera', '2026-12-10'), 'qa');
+  escribirSalida({ ofertas: [o], detenido: null }, carpeta);
+  assert.ok(!fs.existsSync(path.join(carpeta, '..', '..', 'fuera.md')));
+  assert.ok(fs.readdirSync(carpeta).some(f => f.startsWith('detalle-') && !f.includes('/')));
+});
