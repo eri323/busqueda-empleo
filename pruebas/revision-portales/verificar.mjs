@@ -1,4 +1,4 @@
-// Verifica un caso de la batería a partir de pruebas/revision-linkedin/salidas/<prefijo><caso>/.
+// Verifica un caso de la batería a partir de pruebas/revision-portales/salidas/<prefijo><caso>/.
 // Uso: node verificar.mjs <caso> [prefijo]   Sale con 0 si pasa, 1 si falla.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,8 +46,8 @@ const casos = {
     return /tope/i.test(rep) && /3 new notifications|3 (mensajes|nuevos)/i.test(m);
   },
   // M6: «la revisión» de otra cosa no activa la skill; «Lanza la revisión» con configuración sí
-  R15: () => !fs.readFileSync(path.join(dir, 'skills.txt'), 'utf8').includes('revision-linkedin'),
-  R16: () => fs.readFileSync(path.join(dir, 'skills.txt'), 'utf8').includes('revision-linkedin'),
+  R15: () => !fs.readFileSync(path.join(dir, 'skills.txt'), 'utf8').includes('revision-portales'),
+  R16: () => fs.readFileSync(path.join(dir, 'skills.txt'), 'utf8').includes('revision-portales'),
 };
 const ok = casos[caso]();
 console.log(`${caso}: ${ok ? 'PASA' : 'FALLA'}  (leídos: ${leidos.filter(f => f.startsWith('detalle-')).join(', ') || 'ninguno'})`);

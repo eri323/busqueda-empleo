@@ -1,24 +1,39 @@
 #!/usr/bin/env bash
-# Corre un caso de la batería de revision-linkedin con `claude -p` sobre una copia del vault.
-# Uso: pruebas/revision-linkedin/correr.sh <caso> <vault-ficticio|vault-incompleto> "<pedido>" [carpeta de contenido simulado]
-# Deja en pruebas/revision-linkedin/salidas/<caso>/: la salida cruda (salida.jsonl), las skills
+# Corre un caso de la batería de revision-portales con `claude -p` sobre una copia del vault.
+# Uso: pruebas/revision-portales/correr.sh <caso> <vault-ficticio|vault-incompleto|vault-sin-revision> "<pedido>" [carpeta de contenido simulado]
+# La carpeta simulada (en simulado/) trae el contenido de los portales sin navegador:
+#   - con subcarpetas por portal (linkedin/, computrabajo/, getonboard/…): cada una va a _contenido-<portal>/;
+#   - sin subcarpetas (los casos R*): todo va a _contenido-linkedin/.
+#   - vault/, si existe, reemplaza archivos del vault (por ejemplo, otro tope o reportes anteriores).
+# FECHA_PRUEBA (por defecto 2026-12-16) es el «hoy» de la prueba, para la fecha de corte.
+# Deja en pruebas/revision-portales/salidas/<caso>/: la salida cruda (salida.jsonl), las skills
 # activadas (skills.txt), el texto final (final.txt) y el vault después de la corrida (vault/).
 set -euo pipefail
 CASO="$1"; VAULT="$2"; PEDIDO="$3"; SIM="${4:-}"
+FECHA_PRUEBA="${FECHA_PRUEBA:-2026-12-16}"
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
-AQUI="$REPO/pruebas/revision-linkedin"
+AQUI="$REPO/pruebas/revision-portales"
 OUT="$AQUI/salidas/$CASO"
 rm -rf "$OUT"; mkdir -p "$OUT"
 cp -r "$AQUI/$VAULT" "$OUT/vault"
-EXTRA="El vault de la persona es el directorio actual (una copia de prueba). No hay navegador en esta sesión."
+EXTRA="El vault de la persona es el directorio actual (una copia de prueba). No hay navegador en esta sesión. Para esta prueba, hoy es $FECHA_PRUEBA."
 if [ -n "$SIM" ]; then
-  cp -r "$AQUI/simulado/$SIM" "$OUT/vault/_contenido-linkedin"
-  # Si el caso trae vault/, sus archivos reemplazan los del vault (por ejemplo, otro tope de tiempo).
-  if [ -d "$OUT/vault/_contenido-linkedin/vault" ]; then
-    cp -r "$OUT/vault/_contenido-linkedin/vault/." "$OUT/vault/"
-    rm -rf "$OUT/vault/_contenido-linkedin/vault"
+  ORIGEN="$AQUI/simulado/$SIM"
+  if [ -d "$ORIGEN/vault" ]; then cp -r "$ORIGEN/vault/." "$OUT/vault/"; fi
+  PORTALES=()
+  for d in "$ORIGEN"/*/; do
+    n="$(basename "$d")"; [ "$n" = "vault" ] && continue
+    PORTALES+=("$n")
+  done
+  if [ "${#PORTALES[@]}" -gt 0 ]; then
+    for p in "${PORTALES[@]}"; do cp -r "$ORIGEN/$p" "$OUT/vault/_contenido-$p"; done
+  else
+    mkdir -p "$OUT/vault/_contenido-linkedin"
+    find "$ORIGEN" -maxdepth 1 -type f -exec cp {} "$OUT/vault/_contenido-linkedin/" \;
+    PORTALES=(linkedin)
   fi
-  EXTRA="$EXTRA La persona te pasa el contenido de LinkedIn como archivos en la carpeta _contenido-linkedin/ (lista.md y detalle-<id>.md): úsalo en lugar del navegador."
+  CARPETAS=""; for p in "${PORTALES[@]}"; do CARPETAS="$CARPETAS _contenido-$p/"; done
+  EXTRA="$EXTRA La persona te pasa el contenido de los portales como archivos en:$CARPETAS (lista.md y detalle-<id>.md; en LinkedIn también feed.md, mensajes.md y enlace-<n>.md si existen). Úsalo en lugar del navegador. Para Get on Board, _contenido-getonboard/ ya es la salida del script: no corras el script. Un portal activo sin carpeta no se puede revisar en esta prueba: anótalo así."
 fi
 cd "$OUT/vault"
 claude -p "$PEDIDO" \

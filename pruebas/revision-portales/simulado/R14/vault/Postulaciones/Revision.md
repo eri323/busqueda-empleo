@@ -2,24 +2,31 @@
 tags: [postulaciones, revision]
 ---
 
-# Revisión de LinkedIn de Valentina (ficticia)
+# Revisión de portales de Valentina (ficticia)
 
-## Configuración de la skill revision-linkedin
+## Configuración de la skill revision-portales
 
-La skill `busqueda-empleo:revision-linkedin` lee esta sección.
+La skill `busqueda-empleo:revision-portales` lee esta sección. El método está en el plugin; lo
+de aquí es mío.
 
-### Búsquedas
+### Qué busco
 
-| Nombre | Palabras clave | Periodo |
-|---|---|---|
-| QA | QA manual funcional 100% remoto en Colombia | 7 días |
+| Perfil | Qué es, en palabras |
+|---|---|
+| QA | QA manual o funcional, 100 % remoto, desde Colombia |
+
+### Portales
+
+| Portal | Dirección | Activo | Búsquedas propias (opcional) | Tope |
+|---|---|---|---|---|
+| LinkedIn | linkedin.com | sí | QA manual funcional 100% remoto en Colombia | 20 segundos |
 
 ### Ajustes
 
 | Qué | Valor |
 |---|---|
-| Fuentes extra | Feed: no · «Jobs recommended for you»: no · Mensajes (solo el número): sí |
-| Tope de tiempo | 20 segundos |
+| Fuentes extra de LinkedIn | Feed: no · «Jobs recommended for you»: no · Mensajes (solo el número): sí |
+| Periodo máximo | 15 días |
 | Carpeta de reportes | `Postulaciones/Revision/` |
 | Guía de evaluación | la de la configuración de postulaciones |
 | Fuente de verdad (experiencia) | la de la configuración de postulaciones |
