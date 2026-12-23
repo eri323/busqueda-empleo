@@ -22,7 +22,7 @@ Volver a [[<nota de configuración>]] · Corrida anterior: [[<reporte anterior>]
 
 | Portal | Estado | Corte usado | Detalles leídos | Fuentes |
 |---|---|---|---|---|
-| <portal> | <completo · detenido por tope · detenido por bloqueo · detenido por verificación> | <AAAA-MM-DD> | <n> | <búsquedas, feed, recomendados…> |
+| <portal> | <completo · detenido por tope · detenido por bloqueo · detenido por verificación · detenido por <otro motivo, dicho>> | <AAAA-MM-DD> | <n> | <búsquedas, feed, recomendados…> |
 
 La corrida siguiente lee de aquí el estado y el corte usado de cada portal.
 
