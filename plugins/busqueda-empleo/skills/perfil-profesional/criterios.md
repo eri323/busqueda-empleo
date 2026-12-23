@@ -33,6 +33,7 @@ Además:
 - Lo que falta va entre [corchetes] como pregunta dentro del borrador.
 - Preguntas solo de lo que no está en las fuentes. Las contradicciones, en tabla: dato · fuente A · fuente B · cuál usar.
 - Una estrategia de más de una sección va en un documento aparte (artifact o nota) y se aprueba por sección.
+- **Un solo paquete.** Tras el barrido del portal, todas las secciones con cambios van juntas en una lista numerada (también campos sueltos: niveles, tipos de empleo, idiomas, enlaces, tech stack). La persona aprueba todo o veta números en un mensaje. «Aprobar por sección» significa que puede vetar una sección, no que se pregunte una por turno. En el mismo paquete van las preguntas de datos que solo ella tiene (salario, acuerdos de confidencialidad). Errores reales: en Himalayas (2026-12-17) se hicieron unas diez rondas de «¿aplico X?» y la persona lo reclamó.
 
 ## Cómo valida
 

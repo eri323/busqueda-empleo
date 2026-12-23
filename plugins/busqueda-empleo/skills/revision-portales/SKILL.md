@@ -25,9 +25,17 @@ vault de la persona.
    - Los campos opcionales que falten toman el valor de la plantilla.
    - Si una ruta dice «la de la configuración de postulaciones», tómala de la sección
      «Configuración de la skill postulaciones». Si esa sección no existe, es un campo faltante.
-2. **Qué portales.** «La revisión» o «revisa los portales»: los activos de la tabla «Portales», en
-   su orden. «La revisión de <portal>» o «revisa <portal>»: solo ese, esté o no en la tabla (si no
-   está, corre con «Qué busco» y el tope por defecto, y al final propones su fila).
+2. **Qué portales.** Se pregunta antes de leer nada más (2026-12-19, decidido por la persona):
+   - **No nombra un portal** («la revisión», «revisa los portales», la skill lanzada sin más):
+     pregunta cuál correr y no sigas hasta que responda. Ofrece los activos de la tabla
+     «Portales», «todos los activos» y «otro (nuevo)».
+   - **«La revisión de <portal>» o «revisa <portal>»:** solo ese, esté o no en la tabla (si no
+     está, corre con «Qué busco» y el tope por defecto, y al final propones su fila). No se
+     pregunta.
+   - **«Revisa todos los portales»** o la respuesta «todos los activos»: los activos de la tabla,
+     en su orden.
+   - **«Otro (nuevo)»:** pregunta cuál y su dirección en la misma pregunta, si no está en la tabla
+     ni en sus notas (paso 5).
 3. **Fuentes de la persona.** Lee la guía de evaluación y la fuente de verdad. Si falta alguna, no
    arranques: sin ellas no se califica y no se inventan reglas. Lee también la tabla de feedback de
    la configuración, si existe.
@@ -43,6 +51,13 @@ vault de la persona.
    (Claude in Chrome, Playwright u otro) aunque esté disponible. Si no está, esos portales no se
    revisan y se dice así, salvo que la persona pase el contenido como archivos (modo sin navegador,
    abajo). Un portal que se lee por script (Get on Board) no necesita el navegador.
+7. **Sesión** (2026-12-19). Antes de arrancar, abre en el navegador integrado la dirección de cada
+   portal que se lee con él (en un portal nuevo, esto va antes de aprenderlo) y lee la página como
+   texto. Si muestra un formulario de inicio de sesión o el botón para entrar en lugar de la
+   cuenta, pide a la persona que inicie sesión en el panel del navegador y espera a que diga que
+   ya está. Nunca escribas sus credenciales. Si responde que ese portal se lee sin sesión, sigue
+   sin ella. Esto se mira una sola vez: si la sesión se cae a mitad de corrida, rige «Ritmo y
+   bloqueo» (el portal se detiene; no se pregunta).
 
 ## Flujo
 
@@ -60,7 +75,8 @@ vault de la persona.
 
 **No se pregunta a mitad de corrida.** Una modalidad dudosa, un país dudoso, un inglés no dicho o
 un salario sin publicar se resuelven con la guía («en espera», «preguntar») y quedan en el reporte.
-La única pregunta permitida es la dirección de un portal nuevo, y va antes de arrancar.
+Las únicas preguntas permitidas van antes de arrancar: qué portal correr (paso 2 de «Antes de
+empezar»), la dirección de un portal nuevo (paso 5) y que la persona inicie sesión (paso 7).
 
 ## Fecha de corte
 
@@ -240,4 +256,6 @@ Además de `shared/acciones-del-usuario.md`, en todos los portales:
 | Mandar a «Instrucciones de terceros» el «envía tu CV a…» de una oferta | Es el canal para postular; va en la fila |
 | Escribir en el archivo de un portal algo que no se vio | Va marcado «sin confirmar» |
 | Adivinar la dirección de un portal nuevo | Se pide antes de arrancar |
+| Correr todos los portales activos porque la persona no nombró ninguno | Se pregunta cuál correr antes de leer nada más |
+| Arrancar un portal del navegador sin mirar si la sesión está iniciada | Paso 7: se abre su dirección y, si pide entrar, se espera a la persona |
 | Leer en lote todos los archivos de `_contenido-<portal>/` en el modo sin navegador | Un archivo a la vez, cuando el flujo lo abriría |
