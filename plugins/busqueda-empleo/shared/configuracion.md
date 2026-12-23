@@ -40,6 +40,9 @@ esa: no se le pregunta dos veces a la persona.
 | `postulaciones` | Fuente de verdad, guía de evaluación (reglas), carpeta de notas por empresa | CV maestro, generador propio, carpeta de salida, riesgos de sobreventa |
 | `revision-portales` | Lo de `postulaciones`, «Qué busco» y carpeta de reportes | Portales, topes, carpeta de portales |
 
+**Sin confirmar es como si faltara.** Si la experiencia o las reglas dicen `confirmada: no`, no se califica,
+no se redacta y no se revisa nada: se retoma `shared/entrevista.md` donde quedó.
+
 **Si falta algo obligatorio, no termines ahí:** di qué falta, para qué sirve y ofrece prepararlo ahora
 con `shared/primeros-pasos.md`. Si la persona acepta, se crea solo eso y se
 retoma lo que había pedido. Si no acepta, no se inventa el dato ni la regla.

@@ -1,5 +1,6 @@
 ---
 actualizado: <AAAA-MM-DD>
+confirmada: no
 ---
 
 # Mis reglas para evaluar ofertas

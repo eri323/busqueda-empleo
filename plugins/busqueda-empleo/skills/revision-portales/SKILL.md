@@ -42,7 +42,8 @@ carpeta de la persona («vault» en esta skill, sea o no de Obsidian).
    - **«Otro (nuevo)»:** pregunta cuál y su dirección en la misma pregunta, si no está en la tabla
      ni en sus notas (paso 5).
 3. **Fuentes de la persona.** Lee la guía de evaluación y la fuente de verdad. Si falta alguna, no
-   arranques: sin ellas no se califica y no se inventan reglas. Lee también la tabla de feedback de
+   arranques: sin ellas no se califica y no se inventan reglas. Si alguna dice `confirmada: no`, tampoco:
+   primero se termina `${CLAUDE_PLUGIN_ROOT}/shared/entrevista.md`. Lee también la tabla de feedback de
    la configuración, si existe.
 4. **Corridas anteriores.** Lee los reportes de los últimos 15 días (o del «Periodo máximo») de la
    carpeta de reportes y de las carpetas de «Reportes anteriores». De ahí salen las ya vistas y, por
@@ -53,16 +54,18 @@ carpeta de la persona («vault» en esta skill, sea o no de Obsidian).
    cada portal»). Si no hay ninguno, ese portal
    empieza por aprenderse: `${CLAUDE_PLUGIN_ROOT}/skills/revision-portales/portales/_portal-nuevo.md`.
    Si para aprenderlo falta la dirección, pídela ahora, antes de arrancar.
-6. **Navegador.** Los portales que se leen con el navegador usan el integrado de la app
-   (`mcp__Claude_Browser__*`), donde la persona dejó sus sesiones iniciadas. No uses otro navegador
-   (Claude in Chrome, Playwright u otro) aunque esté disponible. Si no está, esos portales no se
-   revisan y se dice así, salvo que la persona pase el contenido como archivos (modo sin navegador,
+6. **Navegador.** Los portales que se leen con el navegador usan el de la fila
+   «Navegador» de la configuración: el integrado de la app (`mcp__Claude_Browser__*`, por defecto) o el
+   del computador con la extensión (`mcp__claude-in-chrome__*`). Lee
+   `${CLAUDE_PLUGIN_ROOT}/shared/navegador.md`. No uses otro (Playwright u otro) aunque esté disponible.
+   Si el elegido no está, pregunta antes de arrancar si sigue con el otro; si ninguno está, esos portales
+   no se revisan y se dice así, salvo que la persona pase el contenido como archivos (modo sin navegador,
    abajo). Un portal que se lee por script (Get on Board) no necesita el navegador.
-7. **Sesión** (2026-12-19). Antes de arrancar, abre en el navegador integrado la dirección de cada
+7. **Sesión** (2026-12-19). Antes de arrancar, abre en el navegador elegido la dirección de cada
    portal que se lee con él (en un portal nuevo, esto va antes de aprenderlo) y lee la página como
    texto. Si muestra un formulario de inicio de sesión o el botón para entrar en lugar de la
-   cuenta, pide a la persona que inicie sesión en el panel del navegador y espera a que diga que
-   ya está. Nunca escribas sus credenciales. Si responde que ese portal se lee sin sesión, sigue
+   cuenta, pide a la persona que inicie sesión en ese navegador y espera a que diga que
+   ya está. Si es el integrado, recuérdale cómo conservar la sesión para la próxima (`shared/navegador.md`). Nunca escribas sus credenciales. Si responde que ese portal se lee sin sesión, sigue
    sin ella. Esto se mira una sola vez: si la sesión se cae a mitad de corrida, rige «Ritmo y
    bloqueo» (el portal se detiene; no se pregunta).
 

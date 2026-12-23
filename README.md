@@ -3,8 +3,8 @@
 Plugin de Claude Code para la búsqueda de empleo. Sirve para cualquier persona, país y profesión:
 empieza con `/busqueda-empleo:usar`. Trae cuatro skills:
 
-- `usar`: punto de entrada. Dice qué hace el plugin, prepara lo que falte (carpeta, experiencia y
-  reglas, desde un CV o con una entrevista) y lleva a la skill que corresponde.
+- `usar`: punto de entrada. Dice qué hace el plugin, entrevista a la persona sobre lo que ha hecho,
+  prepara lo que falte (carpeta, experiencia y reglas) y lleva a la skill que corresponde.
 - `perfil-profesional`: audita, puntúa y reescribe perfiles en portales de empleo y plataformas
   freelance (LinkedIn, Upwork, Ticjob, elempleo, Buscojobs, Genoma, Mappa y portales nuevos), y
   propone contenido para que reclutadores y clientes encuentren el perfil.
@@ -12,10 +12,17 @@ empieza con `/busqueda-empleo:usar`. Trae cuatro skills:
   reputación y señales de alerta), evalúa la oferta con la guía de la persona (filtro, puntaje, «en espera»),
   deja la nota de la empresa y, con su sí, adapta el CV sin inventar hechos y cuenta sus páginas.
 - `revision-portales`: recorre portales de empleo solo leyendo (LinkedIn con su feed, Computrabajo,
-  Get on Board por su API pública y cualquier portal nuevo, que aprende en la primera corrida),
+  OCC, Bumeran, InfoJobs, Himalayas, Get on Board por su API pública y cualquier portal nuevo, que aprende en la primera corrida),
   califica cada oferta con la guía de la persona y deja un reporte por corrida. Toma lo que se
   busca de la sección «Configuración de la skill revision-portales» del vault. Cómo se lee cada
   portal vive en `portales/<portal>-empleos.md`, y la skill lo corrige corrida a corrida.
+
+**La parte clave es la entrevista** (`shared/entrevista.md`): de ahí salen el perfil, el CV y el puntaje.
+Se hace aunque la persona traiga un CV, y nada se califica ni se redacta hasta que ella confirma su
+experiencia.
+
+Los portales se leen con el navegador integrado de la app de escritorio (por defecto) o con el del
+computador y la extensión Claude in Chrome (`shared/navegador.md`).
 
 Los datos de cada persona viven en una carpeta suya (normal o de Obsidian), nunca en el plugin. El
 archivo `~/.busqueda-empleo.md` dice dónde está. Si falta algo, la skill lo prepara con la persona.
@@ -37,7 +44,7 @@ commit y le llega a todos en la siguiente versión. Revisa el diff: ahí no van 
 .claude-plugin/marketplace.json        marketplace "eri323"
 plugins/busqueda-empleo/
   .claude-plugin/plugin.json
-  shared/                              reglas comunes, configuración, primeros pasos, puntaje y plantillas/
+  shared/                              reglas comunes, configuración, entrevista, primeros pasos, puntaje y plantillas/
   skills/usar/                         SKILL.md
   skills/perfil-profesional/           SKILL.md, criterios, contenido, métricas, portales/
   skills/postulaciones/                SKILL.md, scripts/cv.mjs, scripts/paginas.mjs

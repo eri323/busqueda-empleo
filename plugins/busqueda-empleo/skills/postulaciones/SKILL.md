@@ -19,7 +19,7 @@ Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el C
    - el **CV maestro**, si lo hay (ver «El CV»);
    - la **carpeta de salida** y el **generador de CV**. Si no nombra uno propio, se usa el del plugin (`scripts/cv.mjs`, ver «El CV»).
 
-   Si no existe o le falta algo obligatorio, prepáralo con la persona siguiendo `${CLAUDE_PLUGIN_ROOT}/shared/primeros-pasos.md` y retoma la oferta. Sin experiencia y reglas confirmadas no se califica (no se inventan).
+   Si no existe o le falta algo obligatorio, prepáralo con la persona siguiendo `${CLAUDE_PLUGIN_ROOT}/shared/primeros-pasos.md` y retoma la oferta. **Sin experiencia y reglas confirmadas no se califica:** ni puntaje, ni «te sirve», ni adelanto, ni nota de la empresa (`${CLAUDE_PLUGIN_ROOT}/shared/entrevista.md`, «El freno»). La oferta espera; contar los datos no es confirmarlos.
 2. **La oferta completa.** Léela entera, desde el texto pegado o la página. La modalidad, el salario, el inglés y los años salen del detalle de la oferta, no de la etiqueta de una lista. Si solo hay un título o una etiqueta, no se califica: se pide el detalle.
 3. **Notas previas.** Si ya hay una nota de esa empresa, léela: puede ser la misma vacante u otra. Si es **otra vacante**, no se toca `<Empresa>.md` (su frontmatter guarda el estado de otro proceso): la nueva va en la misma carpeta como `<AAAA-MM-DD> <cargo>.md`, con su propio frontmatter, y se enlaza desde `<Empresa>.md` solo si la persona lo aprueba. Si es la misma vacante, se actualiza su nota y se dice qué cambió.
 

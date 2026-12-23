@@ -1,10 +1,12 @@
 ---
 actualizado: <AAAA-MM-DD>
+confirmada: no
 ---
 
 # Experiencia de <nombre>: fuente de verdad
 
-Todo perfil y todo CV sale de aquí. Lo que está entre [corchetes] falta confirmarlo y no se usa.
+Todo perfil y todo CV sale de aquí. Lo que está entre [corchetes] falta confirmarlo y no se usa. Con
+`confirmada: no` todavía no se usa nada; pasa a la fecha cuando la persona dice que está bien.
 
 ## Contacto
 
@@ -18,6 +20,8 @@ Todo perfil y todo CV sale de aquí. Lo que está entre [corchetes] falta confir
 
 **Lo que hice yo:**
 - <problema que había → qué hice → qué cambió para quien lo usa>
+
+**Por qué era importante:** <qué se frenaba sin mí>
 
 **Herramientas que usé en este cargo:** <lista>
 
@@ -38,6 +42,16 @@ Todo perfil y todo CV sale de aquí. Lo que está entre [corchetes] falta confir
 ## Idiomas
 
 - <idioma> · <nivel real y para qué lo uso>
+
+## Palabras clave
+
+| Término | Nivel | Dónde lo usé |
+|---|---|---|
+| <herramienta, norma, método o cargo> | <trabajando / solo estudiado> | <cargo o curso> |
+
+## Falta entrevistar
+
+- <trabajo o proyecto del que solo hay cargo y fechas, o «nada»>
 
 ## Riesgos de sobreventa
 

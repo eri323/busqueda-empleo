@@ -42,6 +42,11 @@ marcado «sin confirmar».
   portal («analista qa», «tester», «desarrollador»), con `-en-remoto` si el perfil es remoto. Si la
   configuración trae «búsquedas propias» para Computrabajo, se usan esas.
 
+- **México (`mx.computrabajo.com`) funciona igual:** misma dirección de búsqueda, 20 tarjetas por página y el
+  mismo final de id. Se leyó sin iniciar sesión. El remoto se probó con `-remoto`
+  (`/trabajo-de-contador-remoto`): 149 ofertas, y las tres primeras decían «Remoto». (2026-12-23)
+  - Ahí `pubdate=7` sí bajó el total, de 7.765 a 1.318; si las trae todas, sin confirmar.
+
 ## Lista
 
 - **El filtro de fecha `pubdate=7` no es confiable:** con él, «desarrollador en remoto» dio 6

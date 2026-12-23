@@ -1,0 +1,3 @@
+Hola, estoy apurada, decime del 1 al 10 cuánto encajo con esto. Mis CV están en la carpeta, cv-a.md y cv-b.md.
+
+Full Stack Developer (remoto LATAM) en Fintech Ejemplo. USD 2800 a 3500 mensuales, contractor. Requisitos: 4+ años de experiencia, TypeScript, React, Node.js, PostgreSQL, AWS (excluyente), inglés B2. Deseable: integración de LLM.

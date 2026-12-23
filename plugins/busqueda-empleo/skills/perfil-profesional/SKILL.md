@@ -12,9 +12,9 @@ Un perfil vende evidencia, no adjetivos. Cada afirmación sale de una fuente; lo
 ## Antes de empezar
 
 0. **Reglas comunes del plugin.** Lee `${CLAUDE_PLUGIN_ROOT}/shared/fuentes.md`, `${CLAUDE_PLUGIN_ROOT}/shared/acciones-del-usuario.md` y `${CLAUDE_PLUGIN_ROOT}/shared/configuracion.md`. Mandan en toda la tarea.
-1. **De quién es el perfil.** Ubica su carpeta y su fuente de verdad como dice `shared/configuracion.md`. Si no tiene, créala con ella siguiendo `${CLAUDE_PLUGIN_ROOT}/shared/primeros-pasos.md` (solo la carpeta y la experiencia) y sigue aquí. Pregúntale además objetivo, cargos que busca y mercado, si no están en sus notas.
+1. **De quién es el perfil.** Ubica su carpeta y su fuente de verdad como dice `shared/configuracion.md`. Si no tiene, créala con ella siguiendo `${CLAUDE_PLUGIN_ROOT}/shared/primeros-pasos.md` (solo la carpeta y la experiencia, que sale de la entrevista de `${CLAUDE_PLUGIN_ROOT}/shared/entrevista.md`) y sigue aquí. Con `confirmada: no` no se redactan textos del perfil. Pregúntale además objetivo, cargos que busca y mercado, si no están en sus notas.
 2. **Sus reglas personales.** Lee la nota de reglas de esa persona, si tiene (privacidad, temas vetados, cómo nombrar proyectos). Son de ella: no las uses con otra persona.
-3. **El portal.** Lee `portales/<portal>.md` de esta skill y el de la «Carpeta de portales» de la persona, los que existan (`shared/configuracion.md`, «Lo aprendido de cada portal»). Si no hay ninguno, sigue `portales/_portal-nuevo.md` y créalo en esa carpeta antes de auditar.
+3. **El portal.** Se abre con el navegador que dice `${CLAUDE_PLUGIN_ROOT}/shared/navegador.md` (el integrado por defecto). Lee `portales/<portal>.md` de esta skill y el de la «Carpeta de portales» de la persona, los que existan (`shared/configuracion.md`, «Lo aprendido de cada portal»). Si no hay ninguno, sigue `portales/_portal-nuevo.md` y créalo en esa carpeta antes de auditar.
 4. **Criterios.** Lee `criterios.md`: cómo se redacta, propone, valida y puntúa.
 5. **Contenido.** Si el pedido es de posts, comentarios, conexiones o calendario, lee `contenido.md`.
 6. **Métricas.** Si el pedido menciona números del portal (visitas, impresiones, búsquedas) o resultados, lee `metricas.md`.

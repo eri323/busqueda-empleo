@@ -27,6 +27,7 @@ de aquí es mío.
 | Qué | Valor |
 |---|---|
 | Fuentes extra de LinkedIn | Feed: sí · «Jobs recommended for you»: sí · Mensajes (solo el número): sí |
+| Navegador | integrado (o «el del computador», con la extensión) |
 | Periodo máximo | 15 días |
 | Carpeta de reportes | `<ruta en la carpeta de la persona, por ejemplo reportes/>` |
 | Reportes anteriores (transición) | `<rutas de carpetas de reportes viejos>` o «ninguno» |
@@ -45,7 +46,7 @@ de aquí es mío.
 Campos obligatorios: al menos un perfil en «Qué busco», «Carpeta de reportes», «Guía de
 evaluación» y «Fuente de verdad». Si falta uno, la skill dice cuál y no arranca.
 
-Si faltan, toman el valor de la plantilla: «Tope» (10 minutos por portal), «Periodo máximo»
+Si faltan, toman el valor de la plantilla: «Navegador» (integrado), «Tope» (10 minutos por portal), «Periodo máximo»
 (15 días), «Fuentes extra de LinkedIn» (todas: sí), «Activo» (sí) y «Carpeta de portales» (`portales/` en
 la carpeta de la persona). «Reportes anteriores», «Notas de portal» y la tabla de feedback son opcionales.
 
