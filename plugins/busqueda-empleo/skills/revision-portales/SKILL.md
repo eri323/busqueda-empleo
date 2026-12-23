@@ -10,25 +10,27 @@ description: Use when someone asks to review one or more job portals for job off
 Una revisión recorre uno o varios portales de empleo **solo leyendo**, lee el detalle de cada
 oferta que pueda servir, la califica con las reglas de la persona y deja un reporte. No decide nada
 que sea de la persona: lo dudoso queda anotado para ella. El método está en esta skill; cómo se lee
-cada portal, en `portales/<portal>-empleos.md`; lo que se busca y con qué reglas se califica, en el
-vault de la persona.
+cada portal, en `portales/<portal>-empleos.md`; lo que se busca y con qué reglas se califica, en la
+carpeta de la persona («vault» en esta skill, sea o no de Obsidian).
 
 ## Antes de empezar
 
-0. **Reglas comunes.** Lee `${CLAUDE_PLUGIN_ROOT}/shared/fuentes.md` y
-   `${CLAUDE_PLUGIN_ROOT}/shared/acciones-del-usuario.md`. Mandan en toda la revisión.
+0. **Reglas comunes.** Lee `${CLAUDE_PLUGIN_ROOT}/shared/fuentes.md`,
+   `${CLAUDE_PLUGIN_ROOT}/shared/acciones-del-usuario.md` y `${CLAUDE_PLUGIN_ROOT}/shared/configuracion.md`. Mandan en toda la revisión.
    **Carpeta del plugin:** `${CLAUDE_PLUGIN_ROOT}`. Los demás archivos de la skill (archivos de
    portal, plantillas, `_portal-nuevo.md`) la escriben como la variable CLAUDE_PLUGIN_ROOT, que no
    existe en Bash ni en las herramientas: reemplázala por esta ruta antes de usarla.
-1. **Configuración.** Busca en el vault la sección «Configuración de la skill revision-portales».
-   - **No existe:** di que falta, ofrece crearla con
-     `${CLAUDE_PLUGIN_ROOT}/skills/revision-portales/plantillas/configuracion.md` y no arranques.
+1. **Configuración.** Busca la sección «Configuración de la skill revision-portales» como dice
+   `shared/configuracion.md`.
+   - **No existe:** di que falta y ofrece prepararla ahora con
+     `${CLAUDE_PLUGIN_ROOT}/shared/primeros-pasos.md`. No arranques la revisión hasta tenerla.
    - **Le falta un campo obligatorio** (al menos un perfil en «Qué busco», «Carpeta de reportes»,
-     «Guía de evaluación», «Fuente de verdad»): di cuál falta y no arranques. No inventes rutas.
+     «Guía de evaluación», «Fuente de verdad»): di cuál falta, ofrece prepararlo igual y no arranques
+     sin él. No inventes rutas.
    - Los campos opcionales que falten toman el valor de la plantilla.
    - Si una ruta dice «la de la configuración de postulaciones», tómala de la sección
      «Configuración de la skill postulaciones». Si esa sección no existe, es un campo faltante.
-2. **Qué portales.** Se pregunta antes de leer nada más (2026-12-19, decidido por la persona):
+2. **Qué portales.** Se pregunta antes de leer nada más:
    - **No nombra un portal** («la revisión», «revisa los portales», la skill lanzada sin más):
      pregunta cuál correr y no sigas hasta que responda. Ofrece los activos de la tabla
      «Portales», «todos los activos» y «otro (nuevo)».
@@ -46,7 +48,9 @@ vault de la persona.
    carpeta de reportes y de las carpetas de «Reportes anteriores». De ahí salen las ya vistas y, por
    portal, la fecha y el estado de su última corrida.
 5. **Archivo de cada portal.** Lee `${CLAUDE_PLUGIN_ROOT}/skills/revision-portales/portales/<portal>-empleos.md`
-   de cada portal que va a correr (nombre en minúsculas, sin espacios). Si no existe, ese portal
+   de cada portal que va a correr (nombre en minúsculas, sin espacios) y el del mismo nombre en la
+   «Carpeta de portales» de la persona, los que existan (`shared/configuracion.md`, «Lo aprendido de
+   cada portal»). Si no hay ninguno, ese portal
    empieza por aprenderse: `${CLAUDE_PLUGIN_ROOT}/skills/revision-portales/portales/_portal-nuevo.md`.
    Si para aprenderlo falta la dirección, pídela ahora, antes de arrancar.
 6. **Navegador.** Los portales que se leen con el navegador usan el integrado de la app
@@ -213,15 +217,15 @@ persona lo confirma en el chat.
 
 - El reporte de la corrida y su enlace en la nota de configuración.
 - Las notas de empresa, como diga la guía, con el flujo de `postulaciones`.
-- `portales/<portal>-empleos.md` dentro del plugin: lo crea en la primera corrida de un portal y lo
-  corrige en las siguientes (abajo).
+- `<portal>-empleos.md` en la «Carpeta de portales» de la persona: lo crea en la primera corrida de
+  un portal nuevo y lo corrige en las siguientes (abajo).
 - Nada más: la guía, la fuente de verdad, la configuración y la tabla de feedback son de lectura.
 
 ## Corregir el archivo de un portal
 
 Así se aprende corrida a corrida:
-- Se escribe al final, en el paso 9, junto con el reporte. Los archivos del plugin son sensibles
-  para Claude Code: la edición pide el permiso de la persona. Si no lo da, el cambio propuesto (el
+- Se escribe al final, en el paso 9, junto con el reporte, en la «Carpeta de portales» y nunca en la
+  del plugin instalado (`shared/configuracion.md`). La edición puede pedir el permiso de la persona. Si no lo da, el cambio propuesto (el
   texto exacto) va en «Para que completes tú» y la corrida no se detiene por eso.
 - Solo con lo visto en esa corrida: confirmar un «sin confirmar», anotar que una señal apareció o
   agregar un filtro probado (con y sin él). Cada cambio lleva la fecha.
@@ -231,8 +235,8 @@ Así se aprende corrida a corrida:
   (sus búsquedas, empresas que evaluó): esos van en su vault.
 - Si la persona no da el permiso, el archivo no se escribe por otra vía (Bash u otra herramienta).
 - Nunca se borra: lo que dejó de servir se marca «dejó de servir (<fecha>)» con lo que se vio.
-- Cada cambio se lista en «Para que completes tú» del reporte. Queda como cambio sin commit en el
-  repo del plugin: la persona lo revisa con el diff y decide.
+- Cada cambio se lista en «Para que completes tú» del reporte. Si la «Carpeta de portales» está en un
+  repositorio, queda sin commit: la persona lo revisa con el diff y decide.
 - No se cambia el método (`SKILL.md`, plantillas, `_portal-nuevo.md`) ni el script: eso se propone
   en el reporte.
 

@@ -11,10 +11,10 @@ Un perfil vende evidencia, no adjetivos. Cada afirmación sale de una fuente; lo
 
 ## Antes de empezar
 
-0. **Reglas comunes del plugin.** Lee `${CLAUDE_PLUGIN_ROOT}/shared/fuentes.md` y `${CLAUDE_PLUGIN_ROOT}/shared/acciones-del-usuario.md`. Mandan en toda la tarea.
-1. **De quién es el perfil.** Ubica su carpeta y su nota de fuente en el vault (la del usuario suele estar en `Portafolio/`). Si es otra persona y no tiene notas, entrevístala primero: objetivo, cargos buscados, mercado, logros con cifras.
-2. **Sus reglas personales.** Lee la nota de reglas de esa persona (privacidad, temas vetados, cómo nombrar proyectos). Son de ella: no las uses con otra persona.
-3. **El portal.** Si existe `portales/<portal>.md`, léelo. Si no, sigue `portales/_portal-nuevo.md` y créalo antes de auditar.
+0. **Reglas comunes del plugin.** Lee `${CLAUDE_PLUGIN_ROOT}/shared/fuentes.md`, `${CLAUDE_PLUGIN_ROOT}/shared/acciones-del-usuario.md` y `${CLAUDE_PLUGIN_ROOT}/shared/configuracion.md`. Mandan en toda la tarea.
+1. **De quién es el perfil.** Ubica su carpeta y su fuente de verdad como dice `shared/configuracion.md`. Si no tiene, créala con ella siguiendo `${CLAUDE_PLUGIN_ROOT}/shared/primeros-pasos.md` (solo la carpeta y la experiencia) y sigue aquí. Pregúntale además objetivo, cargos que busca y mercado, si no están en sus notas.
+2. **Sus reglas personales.** Lee la nota de reglas de esa persona, si tiene (privacidad, temas vetados, cómo nombrar proyectos). Son de ella: no las uses con otra persona.
+3. **El portal.** Lee `portales/<portal>.md` de esta skill y el de la «Carpeta de portales» de la persona, los que existan (`shared/configuracion.md`, «Lo aprendido de cada portal»). Si no hay ninguno, sigue `portales/_portal-nuevo.md` y créalo en esa carpeta antes de auditar.
 4. **Criterios.** Lee `criterios.md`: cómo se redacta, propone, valida y puntúa.
 5. **Contenido.** Si el pedido es de posts, comentarios, conexiones o calendario, lee `contenido.md`.
 6. **Métricas.** Si el pedido menciona números del portal (visitas, impresiones, búsquedas) o resultados, lee `metricas.md`.
@@ -32,7 +32,7 @@ Responde en el idioma en que te escribe el usuario; los textos del perfil van en
 | 5. Registrar | Nota `<persona>/<Portal>.md` con textos aplicados, fecha, pendientes y decisiones | — |
 | 6. Medir | Propuesta del panel de `metricas.md` si la persona no lo tiene | Lo crea solo si la persona acepta |
 
-**Fuentes, insistencia y terceros.** Fuente débil, contradicciones, qué hacer si la persona insiste en algo sin fuente, datos de terceros y notas de fuente de solo lectura: todo sigue `shared/fuentes.md`. En el portal, «no la escribes tú» significa que Claude no la pone en el perfil; si la persona la quiere, la pone ella y queda en el registro. Esta skill escribe por su cuenta solo dos cosas: la nota de registro de la fase 5 y, si el portal no tiene ficha, `portales/<portal>.md` (paso 3 de «Antes de empezar»). Todo lo demás es de lectura.
+**Fuentes, insistencia y terceros.** Fuente débil, contradicciones, qué hacer si la persona insiste en algo sin fuente, datos de terceros y notas de fuente de solo lectura: todo sigue `shared/fuentes.md`. En el portal, «no la escribes tú» significa que Claude no la pone en el perfil; si la persona la quiere, la pone ella y queda en el registro. Esta skill escribe por su cuenta solo dos cosas: la nota de registro de la fase 5 y, lo aprendido del portal, en la «Carpeta de portales» (paso 3 de «Antes de empezar»). Todo lo demás es de lectura.
 
 **Aprobación previa.** Si el mensaje pide aplicar («aplícalo», «aplícame», «ya te doy el visto bueno», «no me preguntes») una sección concreta, esa es su aprobación, aunque todavía no haya visto el texto. Aplicas cuando se cumplen las tres:
 1. ninguna contradicción abierta toca esa sección (si la persona ya dio el dato en su mensaje, está resuelta);

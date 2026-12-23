@@ -1,7 +1,10 @@
 # busqueda-empleo
 
-Plugin personal de Claude Code para la búsqueda de empleo. Trae tres skills:
+Plugin de Claude Code para la búsqueda de empleo. Sirve para cualquier persona, país y profesión:
+empieza con `/busqueda-empleo:usar`. Trae cuatro skills:
 
+- `usar`: punto de entrada. Dice qué hace el plugin, prepara lo que falte (carpeta, experiencia y
+  reglas, desde un CV o con una entrevista) y lleva a la skill que corresponde.
 - `perfil-profesional`: audita, puntúa y reescribe perfiles en portales de empleo y plataformas
   freelance (LinkedIn, Upwork, Ticjob, elempleo, Buscojobs, Genoma, Mappa y portales nuevos), y
   propone contenido para que reclutadores y clientes encuentren el perfil.
@@ -14,9 +17,19 @@ Plugin personal de Claude Code para la búsqueda de empleo. Trae tres skills:
   busca de la sección «Configuración de la skill revision-portales» del vault. Cómo se lee cada
   portal vive en `portales/<portal>-empleos.md`, y la skill lo corrige corrida a corrida.
 
-Las notas de cada persona (fuentes, reglas, guía de ofertas, registros) viven en el vault de
-Obsidian, no aquí. `postulaciones` toma las rutas de la sección «Configuración de la skill
-postulaciones» del vault (guía, fuente de verdad, carpeta de notas, CV maestro si lo hay, generador de CV).
+Los datos de cada persona viven en una carpeta suya (normal o de Obsidian), nunca en el plugin. El
+archivo `~/.busqueda-empleo.md` dice dónde está. Si falta algo, la skill lo prepara con la persona.
+
+| En el plugin | En la carpeta de la persona |
+|---|---|
+| Método, puntaje por defecto, plantillas, generador de CV | `experiencia.md`: sus hechos |
+| Archivo base de cada portal | `reglas.md`: qué acepta y qué descarta |
+| | `configuracion.md`: rutas, qué busca |
+| | `portales/`: lo aprendido al usar cada portal, notas por empresa, reportes y CV |
+
+**Para quien mantiene el plugin:** si la «Carpeta de portales» de tu configuración apunta a
+`skills/revision-portales/portales/` de este repo, lo que aprenden tus corridas queda como cambio sin
+commit y le llega a todos en la siguiente versión. Revisa el diff: ahí no van datos de nadie.
 
 ## Estructura
 
@@ -24,11 +37,12 @@ postulaciones» del vault (guía, fuente de verdad, carpeta de notas, CV maestro
 .claude-plugin/marketplace.json        marketplace local "eri323"
 plugins/busqueda-empleo/
   .claude-plugin/plugin.json
-  shared/                              reglas comunes: fuentes.md, acciones-del-usuario.md
-  skills/perfil-profesional/           SKILL.md, criterios, contenido, métricas, pruebas, portales/
-  skills/postulaciones/                SKILL.md, pruebas.md, scripts/paginas.mjs
-  skills/revision-portales/            SKILL.md, pruebas.md, portales/, plantillas/, scripts/getonboard.mjs
-pruebas/revision-portales/             vaults ficticios, contenido simulado, correr.sh y pruebas del script
+  shared/                              reglas comunes, configuración, primeros pasos, puntaje y plantillas/
+  skills/usar/                         SKILL.md
+  skills/perfil-profesional/           SKILL.md, criterios, contenido, métricas, portales/
+  skills/postulaciones/                SKILL.md, scripts/cv.mjs, scripts/paginas.mjs
+  skills/revision-portales/            SKILL.md, portales/, plantillas/, scripts/getonboard.mjs
+pruebas/<skill>/                       casos, vaults ficticios y arneses (no se instalan con el plugin)
 ```
 
 ## Probar e instalar
@@ -43,6 +57,9 @@ claude plugin install busqueda-empleo@eri323
 Con el marketplace local, el plugin se lee desde esta carpeta: los cambios se ven con
 `/reload-plugins`, sin subir la versión.
 
+Generar un CV (Node 22.2 o más nuevo, sin instalar nada): `node plugins/busqueda-empleo/skills/postulaciones/scripts/cv.mjs <datos.json> <carpeta>`.
+Sus pruebas: `node --test pruebas/postulaciones/cv.test.mjs`.
+
 Contar páginas de un CV: `node plugins/busqueda-empleo/skills/postulaciones/scripts/paginas.mjs <pdf> 2`
 (sale con 0 si cabe, 1 si se pasa).
 
@@ -53,8 +70,5 @@ Bajar las ofertas recientes de Get on Board:
 
 ## Pendiente
 
-- Abrir en Word un `.docx` generado por `postulaciones` (el generador real ya se probó: `78251ab`).
-- Probar `paginas.mjs` con un PDF que guarde las páginas dentro de streams comprimidos (Word, otros
-  generadores); los de Edge las guardan sin comprimir.
 - Tarea programada para `revision-portales`, cuando la skill se haya usado a mano.
 - Skill `contenido-profesional`, solo si se usa de verdad.

@@ -40,7 +40,7 @@ Además:
 En historias (posts, overviews, el bug que encontró) los detalles de la escena también son datos: cómo lo encontró, qué hizo después, a quién se lo reportó, cómo era el flujo. Si la fuente no los dice, van entre [corchetes] o se cuenta solo lo que la fuente dice.
 
 **Antes de proponer**, cada dato del texto pasa estas tres preguntas:
-1. ¿De qué fuente sale? (vault, repo, la persona en esta conversación). Sin fuente → corchetes.
+1. ¿De qué fuente sale? (sus notas, un repositorio, la persona en esta conversación). Sin fuente → corchetes.
 2. ¿La fuente conecta el resultado con el trabajo de la persona? Si no → contar lo que hizo y preguntar la causa.
 3. ¿Puede ir en público según las reglas de esa persona? (datos de pacientes o clientes, nombres de empresas cliente, números de ticket, NDA). Si no → se generaliza o se quita.
 
