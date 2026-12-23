@@ -34,7 +34,7 @@ commit y le llega a todos en la siguiente versión. Revisa el diff: ahí no van 
 ## Estructura
 
 ```
-.claude-plugin/marketplace.json        marketplace local "eri323"
+.claude-plugin/marketplace.json        marketplace "eri323"
 plugins/busqueda-empleo/
   .claude-plugin/plugin.json
   shared/                              reglas comunes, configuración, primeros pasos, puntaje y plantillas/
@@ -45,16 +45,25 @@ plugins/busqueda-empleo/
 pruebas/<skill>/                       casos, vaults ficticios y arneses (no se instalan con el plugin)
 ```
 
-## Probar e instalar
+## Instalar
+
+```
+claude plugin marketplace add eri323/busqueda-empleo
+claude plugin install busqueda-empleo@eri323
+```
+
+Después, en Claude Code: `/busqueda-empleo:usar`.
+
+## Desarrollar
 
 ```
 claude plugin validate .
 claude --plugin-dir ./plugins/busqueda-empleo          # una sesión, sin instalar
-claude plugin marketplace add .                        # instalar desde el marketplace local
+claude plugin marketplace add .                        # instalar desde esta carpeta
 claude plugin install busqueda-empleo@eri323
 ```
 
-Con el marketplace local, el plugin se lee desde esta carpeta: los cambios se ven con
+Instalado así, el plugin se lee desde esta carpeta: los cambios se ven con
 `/reload-plugins`, sin subir la versión.
 
 Generar un CV (Node 22.2 o más nuevo, sin instalar nada): `node plugins/busqueda-empleo/skills/postulaciones/scripts/cv.mjs <datos.json> <carpeta>`.
