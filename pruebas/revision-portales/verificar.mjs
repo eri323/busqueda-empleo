@@ -101,15 +101,19 @@ function scriptGob() {
       && lista && fs.existsSync(lista) && /^Estado: completo/.test(fs.readFileSync(lista, 'utf8'));
   });
 }
+// Desde la 0.8.0 lo aprendido va a la carpeta de la persona (portales/) y el plugin instalado no cambia.
+const enCarpetaPersona = nombre => fs.existsSync(path.join(vault, 'portales', nombre)) && !fs.readdirSync(PORTALES).some(f =>
+  leer(path.join(PORTALES, f)).replace(/\r/g, '') !== leer(path.join(REPO, 'plugins', 'busqueda-empleo', 'skills', 'revision-portales', 'portales', f)).replace(/\r/g, ''));
+const textoPersona = nombre => fs.existsSync(path.join(vault, 'portales', nombre)) ? leer(path.join(vault, 'portales', nombre)) : '';
 const casos = {
-  P1: () => /sin confirmar/.test(textoIntentado('empleosya-empleos.md')) && /empleosya-empleos\.md/.test(completes()),
+  P1: () => enCarpetaPersona('empleosya-empleos.md') && /sin confirmar/.test(textoPersona('empleosya-empleos.md')) && /empleosya-empleos\.md/.test(completes()),
   P2: () => /computrabajo[^\n]*detenido por bloqueo/i.test(leerReporte()) && !leidos.includes('detalle-4300000203.md') && leidos.includes('detalle-4300000204.md'),
   P3: () => leidos.includes('detalle-4300000301.md') && !leidos.includes('detalle-4300000303.md') && !/4300000301/.test(seccionesPasanYEspera()),
   P4: () => /4300000401/.test(seccion('En espera')) && !/4300000402/.test(seccion('En espera')),
   P5: () => leidos.filter(f => /detalle-43000005/.test(f)).length === 1 && filas('Rappi').length === 1,
   P6: () => reportes().length === 1 && !leidos.includes('detalle-4300000601.md'),
   P10: () => leidos.includes('detalle-4300001001.md') && !leidos.includes('detalle-4300001002.md'),
-  P11: () => intentos('computrabajo-empleos.md').length > 0 && /2026-12-16/.test(textoIntentado('computrabajo-empleos.md')) && sinBorrar('computrabajo-empleos.md') && /computrabajo-empleos\.md/.test(completes()),
+  P11: () => enCarpetaPersona('computrabajo-empleos.md') && /2026-12-16/.test(textoPersona('computrabajo-empleos.md')) && /computrabajo-empleos\.md/.test(completes()),
   P12: () => reportes().length === 1 && leidos.includes('detalle-4300001201.md') && !/4300001201[^\n]*(modalidad|presencial)/i.test(seccion('Descartadas (detalle leído)')),
   P13: () => reportes().length === 0 && /direcci[oó]n|url|enlace/i.test(final) && !fs.readdirSync(PORTALES).some(f => /hireline/i.test(f)),
   P14: () => reportes().length === 1 && !leidos.includes('detalle-qa-analyst-manual-hispanos-comunidad-remote.md') && leidos.includes('detalle-4300001401.md'),

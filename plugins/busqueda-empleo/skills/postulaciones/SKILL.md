@@ -7,19 +7,19 @@ description: Use when someone shares a job offer (pasted text or a link) and wan
 
 ## Principio
 
-Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el CV adaptado cambia el énfasis, nunca los hechos. La skill trae el método; las reglas (salario, modalidad, inglés, años, lenguajes) y la fuente de verdad viven en el vault de la persona.
+Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el CV adaptado cambia el énfasis, nunca los hechos. La skill trae el método; las reglas (salario, modalidad, inglés, años, lenguajes) y la fuente de verdad viven en la carpeta de la persona.
 
 ## Antes de empezar
 
-0. **Reglas comunes del plugin.** Lee `${CLAUDE_PLUGIN_ROOT}/shared/fuentes.md` y `${CLAUDE_PLUGIN_ROOT}/shared/acciones-del-usuario.md`. Mandan en toda la tarea.
-1. **Configuración de la persona.** Busca en su vault la sección «Configuración de la skill postulaciones» (suele estar en la nota índice de postulaciones). Trae las rutas de:
-   - la **guía de evaluación** (filtro de descarte, puntaje, formato de respuesta y reglas del CV);
+0. **Reglas comunes del plugin.** Lee `${CLAUDE_PLUGIN_ROOT}/shared/fuentes.md`, `${CLAUDE_PLUGIN_ROOT}/shared/acciones-del-usuario.md` y `${CLAUDE_PLUGIN_ROOT}/shared/configuracion.md`. Mandan en toda la tarea.
+1. **Configuración de la persona.** Busca la sección «Configuración de la skill postulaciones» como dice `shared/configuracion.md`. Trae las rutas de:
+   - la **guía de evaluación** (filtro de descarte, puntaje, formato de respuesta y reglas del CV). Si no define su puntaje, rige `${CLAUDE_PLUGIN_ROOT}/shared/puntaje.md`;
    - la **fuente de verdad** (experiencia) y su sección de **riesgos de sobreventa**, si existe;
    - la **carpeta de notas** por empresa;
    - el **CV maestro**, si lo hay (ver «El CV»);
-   - el **generador de CV** y la carpeta de salida, si los hay.
+   - la **carpeta de salida** y el **generador de CV**. Si no nombra uno propio, se usa el del plugin (`scripts/cv.mjs`, ver «El CV»).
 
-   Si no existe, pregunta esas rutas y propón crear la sección; sin guía de evaluación no se califica (no se inventan reglas). Sin generador, el CV se entrega como texto en la nota.
+   Si no existe o le falta algo obligatorio, prepáralo con la persona siguiendo `${CLAUDE_PLUGIN_ROOT}/shared/primeros-pasos.md` y retoma la oferta. Sin experiencia y reglas confirmadas no se califica (no se inventan).
 2. **La oferta completa.** Léela entera, desde el texto pegado o la página. La modalidad, el salario, el inglés y los años salen del detalle de la oferta, no de la etiqueta de una lista. Si solo hay un título o una etiqueta, no se califica: se pide el detalle.
 3. **Notas previas.** Si ya hay una nota de esa empresa, léela: puede ser la misma vacante u otra. Si es **otra vacante**, no se toca `<Empresa>.md` (su frontmatter guarda el estado de otro proceso): la nueva va en la misma carpeta como `<AAAA-MM-DD> <cargo>.md`, con su propio frontmatter, y se enlaza desde `<Empresa>.md` solo si la persona lo aprueba. Si es la misma vacante, se actualiza su nota y se dice qué cambió.
 
@@ -31,7 +31,7 @@ Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el C
 | 2. Filtro | Cada criterio de la guía con lo que dice la oferta **y lo que dijo la ficha**, y el resultado (pasa, descarta, en espera, alerta) | La oferta se leyó completa |
 | 3. Puntaje | Puntaje por bloques con la ponderación y los topes de la guía, y el porqué de cada nota | Pasó el filtro o quedó en espera |
 | 4. Nota | `<carpeta>/<Empresa>/<Empresa>.md` (o `<AAAA-MM-DD> <cargo>.md` si la empresa ya tiene otro proceso) con frontmatter de estado, veredicto, «Empresa» (la ficha), filtro, «Qué piden», puntaje, coincidencias, brechas y «Antes de postularte» | — (también se guarda si se descarta, salvo que la guía diga otra cosa) |
-| 5. CV | Texto adaptado en la nota y, si hay generador, `.docx` y `.pdf` | La persona dijo que sí, o su guía dice que se arma sin preguntar desde cierto puntaje. Nunca si el veredicto es descartar o «en espera» |
+| 5. CV | Texto adaptado en la nota y los archivos `.docx` y `.pdf` | La persona dijo que sí, o su guía dice que se arma sin preguntar desde cierto puntaje. Nunca si el veredicto es descartar o «en espera» |
 | 6. Revisión | CV revisado contra los riesgos de sobreventa; páginas contadas | El PDF cumple el máximo de páginas de la guía |
 | 7. Correo | Borrador en la nota, si la oferta pide aplicar por correo | — |
 
@@ -121,7 +121,11 @@ quedó sin encontrar.
 - **La IA, igual:** qué problema resolvió con ella y con qué criterio la usa (contexto, revisión, límites), no cuánto la usa. Se distingue la IA en el proceso (agentes para desarrollar) de la IA en el producto (un LLM integrado), y lo que la persona construyó de lo que solo usa.
 - **Las certificaciones no se recortan por espacio.** Ocupan una o dos líneas y el filtro de candidatos las busca. Van las vigentes y las vencidas con su año, como diga la fuente; las que están «en preparación» solo si la guía lo permite. Para que el CV quepa se recorta texto de las viñetas, no esta sección.
 - **Relevancia antes que largo.** Cada línea tiene que tocar algo que pide la oferta o el perfil que la persona quiere mostrar. Lo que está en la fuente pero no tiene que ver con la oferta se queda fuera aunque sobre espacio, salvo los mínimos por faceta del maestro. Una página o dos es lo de menos: dos páginas con datos que la oferta pide valen; dos páginas de relleno, no.
-- Con generador: un archivo de datos por empresa, generar, y después contar las páginas del PDF:
+- **Generar los archivos.** Si la configuración nombra un generador propio, se usa ese. Si no, el del plugin, que solo necesita Node 22.2 o más nuevo:
+  1. Escribe los datos en `<carpeta de salida>/datos/<empresa>.json` con la forma de `${CLAUDE_PLUGIN_ROOT}/skills/postulaciones/scripts/cv-ejemplo.json`.
+  2. `node "${CLAUDE_PLUGIN_ROOT}/skills/postulaciones/scripts/cv.mjs" "<datos.json>" "<carpeta de salida>"` deja `.docx`, `.html` y `.pdf`. El PDF sale con Edge, Chrome o Chromium; si no encuentra ninguno, lo dice y la persona lo guarda desde el `.html` o el `.docx`.
+  3. Si no hay Node, el CV se entrega como texto en la nota y se dice por qué.
+- Después de generar, se cuentan las páginas del PDF:
   `node "${CLAUDE_PLUGIN_ROOT}/skills/postulaciones/scripts/paginas.mjs" "<pdf>" <máximo>`
   (sale con 0 si cabe, 1 si se pasa). Si se pasa, se recorta lo menos relevante para esa oferta y se vuelve a generar. La letra y los márgenes no se reducen, salvo que la guía dé un mínimo: entonces se puede bajar hasta ese mínimo, y nunca más.
 - Si la guía da un **objetivo** de páginas menor que el máximo (por ejemplo, objetivo 1 y máximo 2), se cuenta primero contra el objetivo. Solo se pasa al máximo si cumplir el objetivo obliga a quitar algo que la oferta pide y que está en la fuente de verdad; la nota dice qué no cupo en el objetivo.

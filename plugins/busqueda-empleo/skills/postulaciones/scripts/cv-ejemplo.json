@@ -1,0 +1,26 @@
+{
+  "archivo": "CV_Ana_Ejemplo_Empresa",
+  "cv": {
+    "lang": "es",
+    "papel": "A4",
+    "pt": 10.5,
+    "nombre": "Ana Ejemplo",
+    "titular": "Cargo que respalda la experiencia",
+    "contacto": "Ciudad, País  ·  ana@example.com  ·  linkedin.com/in/ana-ejemplo",
+    "perfil": "Dos o tres frases con lo que pide la oferta y la experiencia respalda.",
+    "competencias": [["Grupo", "competencia, competencia, competencia"]],
+    "experiencia": [
+      {
+        "cargo": "Cargo — Empresa",
+        "fecha": "Ciudad · Ene 2024 – Actualidad",
+        "bloques": [{ "titulo": "Producto o frente (opcional)", "vinetas": ["Qué problema había, qué hizo y qué cambió."] }]
+      }
+    ],
+    "proyectos": [["Proyecto", "qué es y qué hizo"]],
+    "educacion": [["Título — Institución", "2020 – 2023"]],
+    "formacion": [],
+    "certificaciones": [["Certificación — Entidad", "2025"]],
+    "idiomas": "Español nativo · Inglés B1",
+    "labels": {}
+  }
+}

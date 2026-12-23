@@ -1,7 +1,7 @@
 # Plantilla: configuración de la revisión
 
-Se copia a una nota propia de la revisión en el vault de la persona, no a una nota índice: la
-skill le agrega la lista de reportes de cada corrida. La skill busca el título exacto de la
+Se agrega al `configuracion.md` de la persona o a una nota propia de la revisión, no a una nota
+índice: la skill le agrega la lista de reportes de cada corrida. La skill busca el título exacto de la
 sección. Todo lo que está entre `<>` lo llena la persona; nada se inventa.
 
 ```markdown
@@ -28,9 +28,10 @@ de aquí es mío.
 |---|---|
 | Fuentes extra de LinkedIn | Feed: sí · «Jobs recommended for you»: sí · Mensajes (solo el número): sí |
 | Periodo máximo | 15 días |
-| Carpeta de reportes | `<ruta en el vault>` |
+| Carpeta de reportes | `<ruta en la carpeta de la persona, por ejemplo reportes/>` |
 | Reportes anteriores (transición) | `<rutas de carpetas de reportes viejos>` o «ninguno» |
 | Notas de portal (perfil) | `<ruta>` o «ninguna» |
+| Carpeta de portales (lo aprendido) | `portales/` |
 | Guía de evaluación | `<ruta>` o «la de la configuración de postulaciones» |
 | Fuente de verdad (experiencia) | `<ruta>` o «la de la configuración de postulaciones» |
 | Notas por empresa | `<ruta>/<Empresa>/<Empresa>.md` o «las de la configuración de postulaciones» |
@@ -45,8 +46,8 @@ Campos obligatorios: al menos un perfil en «Qué busco», «Carpeta de reportes
 evaluación» y «Fuente de verdad». Si falta uno, la skill dice cuál y no arranca.
 
 Si faltan, toman el valor de la plantilla: «Tope» (10 minutos por portal), «Periodo máximo»
-(15 días), «Fuentes extra de LinkedIn» (todas: sí), «Activo» (sí). «Reportes anteriores», «Notas de
-portal» y la tabla de feedback son opcionales.
+(15 días), «Fuentes extra de LinkedIn» (todas: sí), «Activo» (sí) y «Carpeta de portales» (`portales/` en
+la carpeta de la persona). «Reportes anteriores», «Notas de portal» y la tabla de feedback son opcionales.
 
 «Búsquedas propias» se escriben en la forma del portal: palabras para LinkedIn o Computrabajo,
 categorías para Get on Board. Si se dejan vacías, la skill traduce «Qué busco» con las reglas de

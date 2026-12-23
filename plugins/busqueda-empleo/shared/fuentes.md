@@ -28,7 +28,8 @@ pide confirmarlo con quien lo da antes de usarlo.
 
 Las notas de fuente (experiencia, proyectos, reglas, guías personales) se leen, no se editan en la
 tarea. Si una está desactualizada, se usa el dato correcto, se dice cuál nota quedó atrás y se pide
-permiso para corregirla aparte. Cada skill dice qué nota sí escribe por su cuenta.
+permiso para corregirla aparte. Cada skill dice qué nota sí escribe por su cuenta. La excepción es
+crearlas la primera vez con la persona (`shared/primeros-pasos.md`): ella confirma antes de usarlas.
 
 ## Lo que diga el usuario en el chat también es fuente
 

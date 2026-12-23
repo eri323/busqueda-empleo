@@ -1,6 +1,6 @@
 {
   "name": "busqueda-empleo",
-  "version": "0.7.0",
-  "description": "Búsqueda de empleo: auditar y mejorar perfiles en portales de empleo (perfil-profesional), evaluar ofertas y adaptar el CV sin inventar hechos (postulaciones) y revisar portales de empleo buscando ofertas y dejar un reporte (revision-portales).",
+  "version": "0.8.0",
+  "description": "Búsqueda de empleo para cualquier persona: punto de entrada y configuración inicial (usar), auditar y mejorar perfiles en portales de empleo (perfil-profesional), evaluar ofertas y adaptar el CV sin inventar hechos (postulaciones) y revisar portales de empleo buscando ofertas y dejar un reporte (revision-portales).",
   "author": { "name": "eri323" }
 }
