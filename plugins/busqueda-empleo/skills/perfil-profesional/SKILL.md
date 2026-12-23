@@ -53,6 +53,7 @@ Las de `shared/acciones-del-usuario.md`: publicar, comentar, enviar invitaciones
 |---|---|
 | Rellenar con cualidades sin fuente («autónoma», «sin hallazgos», «Excel avanzado») | Va entre [corchetes] como pregunta, igual que las cifras |
 | Atribuirse un resultado que la nota no conecta con su trabajo | Contar lo que hizo y preguntar qué causó el resultado |
+| Unir dos hechos ciertos en una frase que nadie dijo | Revisar frase por frase contra la experiencia confirmada (`shared/entrevista.md`, «Después de confirmar») |
 | Usar los datos de un ticket o un cliente | Solo lo que la persona puede contar en público |
 | Calificar sin haber visto el perfil | «No puedo calificar lo que no he leído» |
 | Escribir la rúbrica de un portal de memoria | Levantarla del portal real (`_portal-nuevo.md`) |

@@ -121,12 +121,18 @@ Va en un mensaje propio, cuando ya contestó las preguntas y las palabras clave.
 que puedan traer hechos nuevos, tampoco en la versión mínima.
 
 1. Escribe `experiencia.md` con `confirmada: no`. Se puede ir guardando desde la ronda 1.
-2. Muestra en el chat el resumen con **todo** lo que va a quedar como confirmado: qué busca ahora, cada trabajo con sus fechas, dos a cuatro logros por trabajo como
-   quedaron redactados, y las palabras clave. Lo dudoso, entre [corchetes].
+2. Vuelve a leer `experiencia.md` y saca de ahí el resumen, **línea por línea**: qué busca ahora, cada trabajo
+   con sus fechas y todo lo que hizo, proyectos, estudios, idiomas y palabras clave. Se puede acortar la
+   redacción, no los hechos: «servicios de inventario y despachos» no muestra que también eran devoluciones y
+   conteo, y «remedió vulnerabilidades» no muestra de qué tipo. Si queda largo, va largo: es lo que va a firmar.
+   Lo que salió de su CV o su perfil y no contó en la entrevista se marca «de tu perfil». Lo dudoso, entre
+   [corchetes].
 3. Pregunta qué está mal, qué falta y qué no podría defender en una entrevista (va a «Riesgos de
    sobreventa»).
-4. **Termina ahí el mensaje y espera.** Cuando responda que está bien, corrige lo que diga y cambia a
-   `confirmada: <AAAA-MM-DD>`.
+4. **Termina ahí el mensaje y espera.**
+5. Cuando responda que está bien, corrige lo que diga y **compara el archivo con el resumen que vio**. Cada hecho
+   del archivo que no estaba en ese mensaje se quita o se pone entre [corchetes], y se le dice cuál fue. Lo que
+   contó y dejaste por fuera del resumen también se le dice. Solo entonces cambia a `confirmada: <AAAA-MM-DD>`.
 
 **Qué es confirmar:** que la persona responda que sí *después* de ver el resumen. Haber contado los datos,
 haber pasado un CV o decir «sí, prepáralo» no es confirmar. **Confirma solo lo que vio:** si en esa misma
@@ -136,6 +142,13 @@ corrección simple (una fecha, quitar algo) no necesita otra vuelta.
 **Después de confirmar,** los textos (perfil, CV, correo) salen solo de lo confirmado. Lo que Claude agregue
 por su cuenta —un cargo que no nombró, una modalidad, una aptitud traducida que dice más que la original— va
 aparte, como propuesta y con su pregunta, nunca mezclado como si ella lo hubiera dicho.
+Avisar después no alcanza: el texto para copiar va sin esa frase. El caso más común es el cargo que busca: si no
+lo ha dicho, el texto no lleva «busco puestos de…», y la frase propuesta va debajo, para que la agregue si quiere.
+
+**Antes de entregar un texto, revísalo frase por frase:** cada una tiene su línea confirmada en `experiencia.md`,
+del mismo trabajo y sin corchetes. Dos hechos ciertos unidos pueden dar uno falso: si hizo un sistema en una
+empresa y daba soporte de redes en ella, «di soporte a quienes usan el sistema» no lo dijo nadie. Las frases que
+resumen toda la carrera son donde más pasa. La que no tenga su línea se quita o se pregunta.
 
 **Si un logro cuenta una falla de su empleador actual** («las entregas llegaban tarde», «los turnos se
 cruzaban»), dilo antes de que lo publique y ofrece la versión que cuenta lo que hizo sin exponer a la empresa.
