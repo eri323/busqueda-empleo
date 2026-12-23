@@ -31,6 +31,7 @@ hueco o un cruce de fechas, muéstralo y pregunta cuál es el cierto: no elijas 
 ## Ronda 2: cada trabajo, a fondo
 
 Empieza por el más reciente o el que más se parece a lo que busca. **Máximo 3 preguntas por mensaje,**
+contadas por signos de interrogación y no por numerales: un numeral con cuatro preguntas adentro son cuatro,
 de un solo trabajo a la vez, y escritas para ese sector y ese cargo, no genéricas. Antes de preguntar
 piensa qué hace alguien en ese puesto y qué suele salir mal ahí.
 
@@ -57,6 +58,21 @@ Ejemplos de cómo cambia la pregunta según el oficio:
 
 Reglas de la conversación:
 
+- **Guarda primero y escribe después.** El mensaje a la persona va entero y al final, cuando ya usaste las
+  herramientas: lo que se escribe antes de guardar un archivo puede no verse. Nunca cierres con «contéstame
+  esas» sin las preguntas a la vista.
+- **Primero reconoce lo que ya contestó.** Puede responder tres preguntas en un solo párrafo, en desorden o
+  hablando de otra cosa. Antes de preguntar, cruza su mensaje con lo que preguntaste, di en una línea qué
+  quedó anotado y pide solo lo que falta, nombrándolo. Nunca «respóndeme esas tres»: lo que ya contó y se le
+  vuelve a pedir es la forma más rápida de que se canse.
+- **Si contesta con una palabra,** pasa a **una sola pregunta por mensaje**, corta, y mantenlo hasta que se
+  suelte: con dos, solo va a contestar una. Las fechas y los datos de papel van al final. Pregunta por algo
+  que se vea («¿qué se dañaba, se perdía o se botaba ahí?», «¿qué cambiaste tú de cómo se hacía?»), no por
+  ideas («¿qué aportabas?»).
+- **No pases a las palabras clave sin haber preguntado por un problema** del trabajo más importante, con algo
+  propio de ese oficio. Si «¿qué pasaba cuando faltabas?» no da nada, esa es la siguiente.
+- **Si se corrige o se contradice,** vale lo último que dijo; si no está claro, muéstrale las dos versiones y
+  pregunta cuál es.
 - **Una respuesta vaga se repregunta una vez** («mejoré los procesos»: ¿cuál, qué fallaba, qué hiciste?).
   Si sigue vaga, se anota como tarea y no como logro.
 - **No dejes el trabajo más importante sin preguntar por qué la necesitaban a ella:** qué se quedaba parado
@@ -67,9 +83,22 @@ Reglas de la conversación:
   solo si la persona la da y puede explicar de dónde sale; no se le pide que calcule un porcentaje.
 - **Lo que está en el CV también se pregunta** cuando suena a frase hecha o a trabajo de todo el equipo.
 - **IA y automatización** se preguntan si el oficio las usa. Si no las usó, no se insiste.
+- **Un hueco largo también se pregunta,** una vez y sin presionar: qué hizo en ese tiempo (cuidar a alguien,
+  estudiar, un negocio, trámites, trabajos sueltos). Suele traer tareas recientes que sirven. Si no quiere
+  contarlo, se respeta y no se esconde ni se cambian las fechas.
 - Los trabajos viejos o que no tienen que ver con lo que busca van con una o dos preguntas.
 - **Sin experiencia laboral:** lo mismo con prácticas, proyectos de estudio, voluntariado, negocio familiar o
   cuidado de personas, contados como lo que son.
+
+**Antes de pasar a la ronda 3, revisa** que cada punto esté contado o que la persona haya dicho que no sabe:
+
+- Del trabajo más importante y del más largo: un problema, qué hizo y qué cambió.
+- Por qué la necesitaban a ella.
+- Qué hizo en cada hueco de más de seis meses, también si el hueco es ahora.
+- Sus trabajos anteriores, estudios, cursos y licencias, aunque sea para decir que no tiene.
+
+Lo que falte se pregunta ahí. Si no quiere seguir, va a «Falta entrevistar» y el resumen se lo dice, sin
+repetir ahí lo que sí contó.
 
 ## Ronda 3: palabras clave
 
@@ -80,6 +109,9 @@ nombres del cargo) y pide que marque cada uno:
 **lo usé trabajando · solo lo estudié · no.**
 
 - La lista es una pregunta, no un dato: solo entra lo que la persona marcó, con dónde lo usó.
+- **Si marca casi todo** («todas»), no lo des por bueno: escoge las tres que más pesan para ese cargo y pide un
+  ejemplo corto de cada una. La que no tenga ejemplo baja a «solo la estudié» o sale, y las que no comprobaste
+  van a «Riesgos de sobreventa».
 - Di que marcar de más se paga en la entrevista de trabajo.
 - Si hay una oferta esperando, no digas cuáles términos salen de ella.
 
@@ -89,7 +121,7 @@ Va en un mensaje propio, cuando ya contestó las preguntas y las palabras clave.
 que puedan traer hechos nuevos, tampoco en la versión mínima.
 
 1. Escribe `experiencia.md` con `confirmada: no`. Se puede ir guardando desde la ronda 1.
-2. Muestra en el chat el resumen: cada trabajo con sus fechas, dos a cuatro logros por trabajo como
+2. Muestra en el chat el resumen con **todo** lo que va a quedar como confirmado: qué busca ahora, cada trabajo con sus fechas, dos a cuatro logros por trabajo como
    quedaron redactados, y las palabras clave. Lo dudoso, entre [corchetes].
 3. Pregunta qué está mal, qué falta y qué no podría defender en una entrevista (va a «Riesgos de
    sobreventa»).
@@ -100,6 +132,13 @@ que puedan traer hechos nuevos, tampoco en la versión mínima.
 haber pasado un CV o decir «sí, prepáralo» no es confirmar. **Confirma solo lo que vio:** si en esa misma
 respuesta cuenta un logro, un trabajo o una herramienta nueva, muestra cómo quedó y pide el sí otra vez. Una
 corrección simple (una fecha, quitar algo) no necesita otra vuelta.
+
+**Después de confirmar,** los textos (perfil, CV, correo) salen solo de lo confirmado. Lo que Claude agregue
+por su cuenta —un cargo que no nombró, una modalidad, una aptitud traducida que dice más que la original— va
+aparte, como propuesta y con su pregunta, nunca mezclado como si ella lo hubiera dicho.
+
+**Si un logro cuenta una falla de su empleador actual** («las entregas llegaban tarde», «los turnos se
+cruzaban»), dilo antes de que lo publique y ofrece la versión que cuenta lo que hizo sin exponer a la empresa.
 
 ## El freno
 

@@ -21,7 +21,7 @@ Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el C
 
    Si no existe o le falta algo obligatorio, prepáralo con la persona siguiendo `${CLAUDE_PLUGIN_ROOT}/shared/primeros-pasos.md` y retoma la oferta. **Sin experiencia y reglas confirmadas no se califica:** ni puntaje, ni «te sirve», ni adelanto, ni nota de la empresa (`${CLAUDE_PLUGIN_ROOT}/shared/entrevista.md`, «El freno»). La oferta espera; contar los datos no es confirmarlos.
 2. **La oferta completa.** Léela entera, desde el texto pegado o la página. La modalidad, el salario, el inglés y los años salen del detalle de la oferta, no de la etiqueta de una lista. Si solo hay un título o una etiqueta, no se califica: se pide el detalle.
-3. **Notas previas.** Si ya hay una nota de esa empresa, léela: puede ser la misma vacante u otra. Si es **otra vacante**, no se toca `<Empresa>.md` (su frontmatter guarda el estado de otro proceso): la nueva va en la misma carpeta como `<AAAA-MM-DD> <cargo>.md`, con su propio frontmatter, y se enlaza desde `<Empresa>.md` solo si la persona lo aprueba. Si es la misma vacante, se actualiza su nota y se dice qué cambió.
+3. **Notas previas.** Si ya hay una nota de esa empresa, léela: puede ser la misma vacante u otra. Si es **otra vacante**, no se toca `<Empresa>.md` (su frontmatter guarda el estado de otro proceso): la nueva va en la misma carpeta como `<AAAA-MM-DD> <cargo>.md`, con su propio frontmatter, y se enlaza desde `<Empresa>.md` solo si la persona lo aprueba. Una oferta **sin nombre de empresa** va siempre como `Sin nombre/<AAAA-MM-DD> <cargo> (<portal>-<id>).md`: dos «Confidencial» son empresas distintas. Si es la misma vacante, se actualiza su nota y se dice qué cambió.
 
 ## Flujo
 
@@ -99,12 +99,15 @@ quedó sin encontrar.
 
 **Veredicto «en espera».** Si un criterio no se puede decidir con la oferta (modalidad dudosa, inglés no dicho cuando la guía lo pide), y la guía no dice que se asuma, el veredicto es «en espera: confirmar <qué>»: se califica el encaje, se escribe la nota y no se arma CV hasta que la persona confirme con el reclutador.
 
+**Salario en rango.** Si el máximo del rango no llega al mínimo de la persona, no cumple. Si el rango cruza el mínimo (piden 30, ofrecen de 25 a 30), pasa con la alerta «confirmar que paguen <mínimo>», salvo que la guía diga otra cosa. Compara en la misma medida: mes con mes, bruto con bruto.
+
 **Puntaje honesto.** El puntaje es encaje con la fuente de verdad, no entusiasmo. Formación, semilleros y proyectos personales cuentan como diga la guía y se presentan como tales. Un requisito excluyente que no está en la fuente activa el tope de la guía.
 
 **Dato nuevo.** Si en la oferta o en la conversación aparece un dato verdadero sobre la persona que no está en su fuente de verdad, se le propone agregarlo primero ahí (`shared/fuentes.md`). En el CV no entra un hecho que solo exista en la nota de la empresa.
 
 ## El CV
 
+- **Antes de generarlo,** mira que la fuente tenga teléfono, correo, ciudad y estudios. Lo que falte se pide en un solo mensaje: un CV sin contacto no se puede enviar. Si la persona no quiere poner un dato, se deja fuera y se le dice.
 - Sigue las reglas de CV de la guía: formato, colores, ubicación, idioma, máximo de páginas.
 - Sale de la fuente de verdad: keywords de la oferta solo si están respaldadas; cifras solo las de la fuente.
 - **Solo lo que la fuente atribuye a la persona.** La fuente suele describir también los productos, el equipo y el entorno (qué hace cada sistema, con qué se integra, qué usa la empresa). Eso es contexto, no experiencia: al CV va solo lo que la fuente dice que hizo la persona. Si un producto «lee del sistema X» o «notifica por WhatsApp», no se escribe «integré X» ni «integré WhatsApp» salvo que la fuente diga que esa parte fue suya. En la duda, se pregunta o se deja fuera.

@@ -17,8 +17,9 @@ por salario ni por portales. Se pregunta por partes cortas, y lo que ya dijo no 
 ## 2. La experiencia (siempre, y primero)
 
 Es la fuente de verdad: lo que no esté ahí no entra en un perfil ni en un CV. Sale de una entrevista,
-aunque la persona traiga un CV. Sigue `shared/entrevista.md` completo y escribe el resultado en
-`shared/plantillas/experiencia.md`.
+aunque la persona traiga un CV. Sigue `shared/entrevista.md` completo y escribe el resultado con
+la forma de `shared/plantillas/experiencia.md`, en el idioma de la persona, títulos incluidos. La línea
+`confirmada:` no se traduce.
 
 **Nada de lo que sigue arranca hasta que la persona confirme su experiencia** (`shared/entrevista.md`,
 «El freno»). Las reglas se preguntan después, no en el mismo mensaje.
@@ -37,7 +38,8 @@ Con eso llena `shared/plantillas/reglas.md`. Lo que no quiso responder queda com
 «no descarta: preguntar». El puntaje no se pregunta: rige `shared/puntaje.md`,
 y se le dice que lo puede cambiar.
 
-Muestra las reglas como quedaron y espera su sí antes de calificar nada: en el archivo, `confirmada: no`
+Muestra las reglas como quedaron, **separando lo que dijo la persona de lo que propones tú** (por ejemplo,
+«los años no descartan»), y espera su sí antes de calificar nada: en el archivo, `confirmada: no`
 pasa a la fecha.
 
 ## 4. Qué busco y portales (solo para revisar portales)

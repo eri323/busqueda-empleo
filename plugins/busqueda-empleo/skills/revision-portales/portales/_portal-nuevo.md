@@ -25,20 +25,27 @@ integrado. Aprenderlo no cuenta en el tope: se mide aparte. Después se revisa c
    anuncie). Si lo hay, anótalo en el archivo como opción para un script futuro; esta corrida se
    hace con el navegador. No pruebes direcciones internas al azar.
 
-4. **Aprende la búsqueda en el portal real.**
+**Desde aquí, una página a la vez y con calma:** abre, lee, mira si hay señal de bloqueo y espera unos 5
+segundos antes de la siguiente. Un portal que no conoces puede bloquear tras pocas cargas seguidas (Vagas lo
+hizo con unas 5). Si bloquea, para: rige «Ritmo y bloqueo» de `SKILL.md`.
+
+4. **Aprende la búsqueda en el portal real.** Empieza por una sola búsqueda que le sirva a la persona y
+   salta al paso 5; los filtros se prueban después. Así, si bloquea, ya hay ofertas leídas.
    - Cómo se arma la URL de una búsqueda con palabras, categorías o filtros.
    - Qué filtros hay (remoto, fecha, categoría, país). Un filtro se da por bueno solo comparando lo
      que trae con y sin él: en Computrabajo, `pubdate=7` dio 6 ofertas donde había 26.
    - Cómo se pasa de página.
 
 5. **Lee 1 o 2 detalles** para saber dónde están el id, la fecha con año (o relativa), la
-   modalidad, la empresa y cómo se ve una oferta sin nombre de empresa.
+   modalidad, la empresa y cómo se ve una oferta sin nombre de empresa. Escoge ofertas que le sirvan a la
+   persona: se califican como las demás y sí cuentan en el tope.
 
 6. **Arma el contenido de `<portal>-empleos.md`, en la «Carpeta de portales» de la persona,** con
    las secciones de los demás archivos de portal: «Cómo se lee», «Búsquedas», «Lista», «Detalle»,
    «Empresa» y «Ritmo y bloqueo». Cada dato con la fecha en que se vio y, si aplica, la señal de
    que dejó de servir. Lo que no viste va marcado «sin confirmar»: no completes el archivo con lo
-   que crees saber del portal. El archivo se escribe al final, con el reporte: la edición pide el
+   que crees saber del portal. **Si no alcanzaste a ver ninguna oferta,** la primera línea del archivo es
+   «Estado: sin aprender», con lo que pasó: la próxima corrida lo vuelve a intentar. El archivo se escribe al final, con el reporte: la edición pide el
    permiso de la persona; si no lo da, el texto completo va en el reporte.
 
 7. **Revisa el portal** con ese contenido y la fecha de corte de primera corrida (hoy menos el

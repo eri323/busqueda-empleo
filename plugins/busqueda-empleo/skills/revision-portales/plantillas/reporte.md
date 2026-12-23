@@ -36,8 +36,8 @@ y, si la oferta lo dice, el canal para postular («envía tu CV a…», página 
 
 ## En espera
 
-| Portal · fuente | Empresa | Cargo | id | Qué confirmar |
-|---|---|---|---|---|
+| Portal · fuente | Empresa | Cargo | id | Puntaje | Qué confirmar |
+|---|---|---|---|---|---|
 
 ## Descartadas (detalle leído)
 
@@ -47,6 +47,13 @@ y, si la oferta lo dice, el canal para postular («envía tu CV a…», página 
 ## Descartadas sin abrir
 
 | Portal · fuente | Empresa | Cargo | id | Motivo |
+|---|---|---|---|---|
+
+## Listadas y sin leer
+
+<Solo si un portal se detuvo por tope, bloqueo o verificación: las que parecían servir y no se abrieron.>
+
+| Portal · fuente | Empresa | Cargo | id | Fecha |
 |---|---|---|---|---|
 
 **Ya vistas (sin reabrir):** <portal · empresa · cargo · id>, …

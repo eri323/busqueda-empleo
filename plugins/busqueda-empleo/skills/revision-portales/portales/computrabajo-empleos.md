@@ -43,9 +43,15 @@ marcado «sin confirmar».
   configuración trae «búsquedas propias» para Computrabajo, se usan esas.
 
 - **México (`mx.computrabajo.com`) funciona igual:** misma dirección de búsqueda, 20 tarjetas por página y el
-  mismo final de id. Se leyó sin iniciar sesión. El remoto se probó con `-remoto`
-  (`/trabajo-de-contador-remoto`): 149 ofertas, y las tres primeras decían «Remoto». (2026-12-23)
-  - Ahí `pubdate=7` sí bajó el total, de 7.765 a 1.318; si las trae todas, sin confirmar.
+  mismo final de id. Se leyó sin iniciar sesión. (2026-12-23)
+  - `-remoto` (sin «en») trajo 149 ofertas y las tres primeras decían «Remoto», pero en Perú ese sufijo **no
+    filtra**: usa `-en-remoto`. En México, `-en-remoto`: sin confirmar.
+- **Perú (`pe.computrabajo.com`) funciona igual,** sin iniciar sesión. (2026-12-23)
+  - Remoto: `-en-remoto` filtra (8 ofertas). `-remoto` solo busca la palabra (24, presenciales).
+  - Lugar: sufijo `-en-<departamento>`. `-en-lima` es todo el departamento y `-en-callao` va aparte. Por
+    distrito, `-en-lima-en-<distrito>`: sin confirmar.
+  - `pubdate` se queda corto igual que en Colombia: en Callao dio 14 y solo la primera página ya tenía 19.
+- En México, `pubdate=7` sí bajó el total, de 7.765 a 1.318; si las trae todas, sin confirmar.
 
 ## Lista
 
@@ -94,7 +100,9 @@ marcado «sin confirmar».
     «Postulado» y sin «Aplicar». (2026-12-21, visto en 2 ofertas)
   - La tarjeta de la lista también lo muestra, con la etiqueta «Postulado». Está en todas las
     tarjetas, oculta con la clase `hide` en las no postuladas. (2026-12-22, visto en 4 ofertas)
-- La fecha de publicación exacta, con año, en el detalle: sin confirmar. El 2026-12-17 el detalle
+- **La fecha original, con año, está en los datos de la página** (`script[type="application/ld+json"]`,
+  `JobPosting.datePosted`). Una oferta con «Hace 2 días (actualizada)» era del 2026-11-11. Para el corte
+  sirve la visible; la original va en la fila. Visto en Perú; otros países, sin confirmar. (2026-12-23) El 2026-12-17 el detalle
   la daba en relativo («Ayer», «Hace 2 días») o con día y mes sin año («9 de diciembre»), siempre
   con «(actualizada)».
 

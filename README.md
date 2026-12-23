@@ -12,7 +12,8 @@ empieza con `/busqueda-empleo:usar`. Trae cuatro skills:
   reputación y señales de alerta), evalúa la oferta con la guía de la persona (filtro, puntaje, «en espera»),
   deja la nota de la empresa y, con su sí, adapta el CV sin inventar hechos y cuenta sus páginas.
 - `revision-portales`: recorre portales de empleo solo leyendo (LinkedIn con su feed, Computrabajo,
-  OCC, Bumeran, InfoJobs, Himalayas, Get on Board por su API pública y cualquier portal nuevo, que aprende en la primera corrida),
+  OCC, Bumeran, InfoJobs, Jobberman, Trabajando, Himalayas, Get on Board por su API pública y cualquier portal
+  nuevo, que aprende en la primera corrida; Vagas está a medias y Reed pide una verificación al entrar),
   califica cada oferta con la guía de la persona y deja un reporte por corrida. Toma lo que se
   busca de la sección «Configuración de la skill revision-portales» del vault. Cómo se lee cada
   portal vive en `portales/<portal>-empleos.md`, y la skill lo corrige corrida a corrida.

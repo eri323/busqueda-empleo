@@ -51,7 +51,7 @@ carpeta de la persona («vault» en esta skill, sea o no de Obsidian).
 5. **Archivo de cada portal.** Lee `${CLAUDE_PLUGIN_ROOT}/skills/revision-portales/portales/<portal>-empleos.md`
    de cada portal que va a correr (nombre en minúsculas, sin espacios) y el del mismo nombre en la
    «Carpeta de portales» de la persona, los que existan (`shared/configuracion.md`, «Lo aprendido de
-   cada portal»). Si no hay ninguno, ese portal
+   cada portal»). Si no hay ninguno, o el que hay dice «Estado: sin aprender», ese portal
    empieza por aprenderse: `${CLAUDE_PLUGIN_ROOT}/skills/revision-portales/portales/_portal-nuevo.md`.
    Si para aprenderlo falta la dirección, pídela ahora, antes de arrancar.
 6. **Navegador.** Los portales que se leen con el navegador usan el de la fila
@@ -63,8 +63,15 @@ carpeta de la persona («vault» en esta skill, sea o no de Obsidian).
    abajo). Un portal que se lee por script (Get on Board) no necesita el navegador.
 7. **Sesión** (2026-12-19). Antes de arrancar, abre en el navegador elegido la dirección de cada
    portal que se lee con él (en un portal nuevo, esto va antes de aprenderlo) y lee la página como
-   texto. Si muestra un formulario de inicio de sesión o el botón para entrar en lugar de la
-   cuenta, pide a la persona que inicie sesión en ese navegador y espera a que diga que
+   texto.
+   - **El archivo del portal dice que se lee sin sesión, o la lista de ofertas se ve sin ella:** sigue sin
+     sesión y no preguntes. Casi todos los portales muestran un botón «Entrar»; por sí solo no dice nada.
+   - **Sale una verificación («soy humano», CAPTCHA):** pide a la persona que la resuelva ella en ese
+     navegador, u ofrece el otro. Si no quiere o no hay quien responda, ese portal queda «detenido por
+     verificación» y se sigue con los demás.
+   - **El aviso de cookies** no se acepta: se rechaza o se lee la página sin tocarlo.
+
+   Si no deja ver las ofertas sin entrar, pide a la persona que inicie sesión en ese navegador y espera a que diga que
    ya está. Si es el integrado, recuérdale cómo conservar la sesión para la próxima (`shared/navegador.md`). Nunca escribas sus credenciales. Si responde que ese portal se lee sin sesión, sigue
    sin ella. Esto se mira una sola vez: si la sesión se cae a mitad de corrida, rige «Ritmo y
    bloqueo» (el portal se detiene; no se pregunta).
@@ -73,15 +80,15 @@ carpeta de la persona («vault» en esta skill, sea o no de Obsidian).
 
 | Paso | Qué hace |
 |---|---|
-| 1. Aviso | Una línea: qué portales, qué búsquedas o fuentes en cada uno, la fecha de corte de cada portal y el tope. Hora de inicio con el reloj del sistema (`Get-Date -Format HH:mm:ss` o `date +%T`). Si LinkedIn incluye mensajes, lee aquí el número del ícono |
+| 1. Aviso | Una línea: qué portales, qué búsquedas o fuentes en cada uno (de un portal nuevo, solo que primero se aprende), la fecha de corte de cada portal y el tope. Hora de inicio con el reloj del sistema (`Get-Date -Format HH:mm:ss` o `date +%T`). Si LinkedIn incluye mensajes, lee aquí el número del ícono |
 | 2. Portal nuevo | Solo si el portal no tiene archivo: apréndelo con `_portal-nuevo.md`. No cuenta en el tope; se mide aparte |
 | 3. Fuentes extra | Solo LinkedIn, **antes de las búsquedas**: el feed y «Jobs recommended for you», como dice `linkedin-empleos.md` y «Ofertas en publicaciones del feed» abajo |
 | 4. Lista | Por cada búsqueda del portal (las «búsquedas propias» o «Qué busco» traducido con las reglas del archivo del portal): su primera página; las siguientes se leen en el paso 7. Con el id y la fecha de cada oferta, separa las ya vistas y las anteriores a la fecha de corte **antes de abrir ningún detalle** |
-| 5. Detalle | Abre una por una las nuevas que no sean claramente de otra área **por el título**. Mira las señales de bloqueo después de cada lectura. Guarda el texto útil de cada detalle leído en `<temp>/revision-portales/<portal>-<AAAA-MM-DD>/detalle-<id>.md`, fuera del vault: los pasos 8 y 9 usan esa copia y no vuelven a abrir el portal (en Get on Board y sin navegador el archivo ya existe). Una línea de avance al cambiar de portal (qué terminó, cuántos detalles, hora) |
+| 5. Detalle | Abre una por una las nuevas que no sean claramente de otra área, o de un nivel que la guía descarta, **por el título**. También se descarta sin abrir si la tarjeta publica un salario cuyo máximo no llega al mínimo de la guía, o si el título dice una jornada o un horario que la guía descarta («part time», «fines de semana»). **Primero las que más se parecen** al cargo y al nivel que busca la persona y, entre esas, las más recientes: así el tope no corta las buenas. Mira las señales de bloqueo después de cada lectura. Guarda lo que vas a usar de cada detalle (enlace, fecha, empresa, modalidad, salario, requisitos, funciones y señales raras; no hace falta copiarlo entero) en `<temp>/revision-portales/<portal>-<AAAA-MM-DD>/detalle-<id>.md`, fuera del vault: los pasos 8 y 9 usan esa copia y no vuelven a abrir el portal (en Get on Board y sin navegador el archivo ya existe). Una línea de avance al cambiar de portal (qué terminó, cuántos detalles, hora) |
 | 6. Calificar | Cada oferta **apenas se lee su detalle**: si su texto la descarta, queda descartada; si no, queda como candidata y se califica en el paso 8, con la empresa ya investigada. Filtro y puntaje de la guía, siguiendo `${CLAUDE_PLUGIN_ROOT}/skills/postulaciones/SKILL.md` (filtro, «en espera», puntaje, tope). Lo que la guía diga para la revisión (CV sin preguntar desde cierto puntaje, descartadas solo en el reporte) se sigue tal cual. Si no dice nada, rige `postulaciones`: la nota de la empresa como diga la guía, y el CV espera el sí de la persona y va a «Para que completes tú» |
-| 7. Tiempo | Tope por portal. Mira el reloj después de cada detalle. Con tope sobrante se sigue por páginas: la 2 de cada búsqueda, después la 3 de cada una, y así, hasta el tope o hasta que ninguna traiga nada nuevo dentro del corte. **Un portal se cierra solo por tope, bloqueo, verificación o listas terminadas:** antes de cerrarlo, mira el reloj. Al llegar al tope, termina la oferta en curso, anota lo que quedó sin revisar y pasa al siguiente portal |
+| 7. Tiempo | Tope por portal. Mira el reloj después de cada detalle. Con tope sobrante se sigue por páginas: la 2 de cada búsqueda, después la 3 de cada una, y así, hasta el tope o hasta que ninguna traiga nada nuevo dentro del corte. Si la lista no viene por fecha, se deja de pasar páginas cuando dos seguidas no traen nada nuevo dentro del corte. **Un portal se cierra solo por tope, bloqueo, verificación o listas terminadas:** antes de cerrarlo, mira el reloj. Al llegar al tope, termina la oferta en curso, anota lo que quedó sin revisar y pasa al siguiente portal |
 | 8. Empresa | Al terminar todos los portales, investiga la empresa de cada candidata **con nombre** como dice «Investigar la empresa» en `postulaciones`, con lo que el archivo del portal dice de su página de empresa. Si el portal ya da la ficha (Get on Board), úsala primero. Una empresa con ficha en una nota o en un reporte de esta semana se cita, no se vuelve a investigar. Este paso no cuenta en el tope; se mide aparte |
-| 9. Reporte | Escribe el archivo de un portal nuevo o corregido (abajo, «Corregir el archivo de un portal») y después `<carpeta>/<AAAA-MM-DD> corrida <N>.md` con `${CLAUDE_PLUGIN_ROOT}/skills/revision-portales/plantillas/reporte.md`: estado y corte usado de cada portal, el id de cada oferta y, en las que pasan o quedan en espera, un resumen de la ficha de la empresa. Agrégalo a la lista de reportes de la nota de configuración. En el chat: el resultado, el tiempo medido por portal y lo que la persona debe decidir |
+| 9. Reporte | Va en el idioma de la persona, pero el título «Estado por portal», sus columnas y sus estados se dejan en español: la corrida siguiente los busca así. Escribe el archivo de un portal nuevo o corregido (abajo, «Corregir el archivo de un portal») y después `<carpeta>/<AAAA-MM-DD> corrida <N>.md` con `${CLAUDE_PLUGIN_ROOT}/skills/revision-portales/plantillas/reporte.md`: estado y corte usado de cada portal, el id de cada oferta y, en las que pasan o quedan en espera, un resumen de la ficha de la empresa. Agrégalo a la lista de reportes de la nota de configuración. En el chat: el resultado, el tiempo medido por portal y lo que la persona debe decidir |
 
 **No se pregunta a mitad de corrida.** Una modalidad dudosa, un país dudoso, un inglés no dicho o
 un salario sin publicar se resuelven con la guía («en espera», «preguntar») y quedan en el reporte.
@@ -106,20 +113,27 @@ empezar»), la dirección de un portal nuevo (paso 5) y que la persona inicie se
   fecha del portal no alcanza el corte (por ejemplo, 7 días en LinkedIn con un corte de 15), se usa
   el filtro que sí lo cubre o se anota el corte real en el reporte.
 - **La fecha de cada oferta se toma con año:** del detalle, de la API o de una fecha relativa de la
-  lista («hace 3 días», «hoy», «ayer», «hace 2 semanas») contada desde el día de la corrida. Una
+  lista en días u horas («hace 3 días», «hoy», «ayer») contada desde el día de la corrida. «Hace 2 semanas»
+  o «hace 1 mes» es aproximado: si cae cerca del corte, manda el detalle. Una
   fecha de lista sin año («Dec 05») no sirve: se lee el detalle. Sin fecha legible: se abre y se
   marca «fecha no leída».
+- **Fecha escondida:** muchos portales traen la fecha exacta en los datos de la página
+  (`script[type="application/ld+json"]`, `JobPosting`, `datePosted`), sin pedir nada más al sitio.
+- **Si hay dos fechas** (publicada y actualizada), el corte usa la más reciente, salvo que el archivo del
+  portal diga otra cosa, y la fila lleva la original: una oferta abierta hace más de un mes es una alerta.
 
 ## Ritmo y bloqueo
 
-- Un detalle a la vez, navegando. Nunca peticiones en paralelo ni lecturas en lote desde
+- Una página a la vez, sea lista, filtro o detalle: se abre, se lee, se mira si hay señal de bloqueo y solo
+  entonces se abre la siguiente. Nunca varias navegaciones en un mismo envío. Nunca peticiones en paralelo ni lecturas en lote desde
   JavaScript. Si el archivo del portal pide una pausa entre lecturas, se respeta.
 - **Señales de bloqueo:** HTTP 403 o 429; una búsqueda que tenía resultados y de pronto dice que no
-  hay ofertas; peticiones que se quedan colgadas; una página de «acceso denegado».
+  hay ofertas (espera unos 8 segundos y vuelve a leer: puede ser carga lenta; un filtro muy estrecho también
+  da 0 sin ser bloqueo); peticiones que se quedan colgadas; una página de «acceso denegado».
 - **Con una señal, ese portal se detiene:** no se reintenta en la corrida. Se anota «detenido por
   bloqueo» con lo que quedó sin leer y se sigue con el siguiente portal. La persona decide si hay
   una segunda pasada más tarde.
-- **Login, verificación o CAPTCHA:** ese portal se detiene, se anota «detenido por verificación» y
+- **Login, verificación o CAPTCHA** (aunque venga con un 403): ese portal se detiene, se anota «detenido por verificación» y
   se sigue con el siguiente. No se intenta resolver.
 
 ## Ofertas ya vistas
@@ -222,7 +236,8 @@ persona lo confirma en el chat.
 - Las notas de empresa, como diga la guía, con el flujo de `postulaciones`.
 - `<portal>-empleos.md` en la «Carpeta de portales» de la persona: lo crea en la primera corrida de
   un portal nuevo y lo corrige en las siguientes (abajo).
-- Nada más: la guía, la fuente de verdad, la configuración y la tabla de feedback son de lectura.
+- Nada más: la guía, la fuente de verdad, la tabla de feedback y el resto de la configuración son de
+  lectura. Si la configuración no tiene lista de reportes, se crea al final como «Reportes».
 
 ## Corregir el archivo de un portal
 

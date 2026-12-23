@@ -8,8 +8,7 @@ Solo se calcula si la oferta pasa el filtro o queda «en espera».
 
 | Bloque | Peso |
 |---|---|
-| Requisitos obligatorios | 50 % |
-| Herramientas y conocimientos técnicos | 25 % |
+| Requisitos y conocimientos | 75 % |
 | Años y sector | 15 % |
 | Idiomas y certificaciones | 10 % |
 
@@ -17,27 +16,52 @@ La nota sale de contar, no de opinar. La tabla de ítems con su valor va en la n
 
 | Valor del ítem | Cuándo |
 |---|---|
-| 1 | Está en la experiencia como trabajo real, en el mismo tipo de cargo |
-| 0,5 | Solo como estudio, práctica o proyecto personal, desde otro tipo de cargo, o sin decir en cuál |
+| 1 | Está en la experiencia como trabajo real, en el mismo cargo o en uno afín |
+| 0,5 | Solo como estudio, práctica o proyecto personal, en un cargo sin relación, o sin decir en cuál |
 | 0 | No está escrito, aunque sea probable |
 
+- **Cargo afín:** comparte la mayor parte de las tareas (vendedor con caja y cajero). Se decide una vez por
+  oferta y vale igual en todos los bloques; la nota lo dice.
 - Se busca en toda la experiencia antes de poner 0. Cuenta lo nombrado o un sinónimo directo; no se
   deduce de otra cosa.
-- **Requisitos:** cada requisito obligatorio es un ítem. Si nombra varias cosas, vale su promedio. Lo
-  deseable, los años, el sector, los idiomas y las certificaciones no van aquí.
-- **Herramientas:** un ítem por cada herramienta, técnica o norma que nombra la oferta, de cualquier
-  profesión. Si no nombra ninguna, la nota es 10.
-- **Años (sobre 5):** alcanza o no piden, 5; falta 1 año o menos, 3; falta más, 1.
-  **Sector (sobre 5):** el mismo, 5; afín o no lo piden, 3; otro que sí exigen, 1. La nota es la suma.
-- **Idiomas y certificaciones:** solo lo obligatorio. Cumplido, 1; en preparación, 0,5; no, 0. Si no
-  piden nada, la nota es 10.
+- **Requisitos y conocimientos:** un ítem por cada cosa que la oferta exige saber, haber hecho o tener:
+  estudios, tareas del oficio, herramientas, técnicas y normas, de cualquier profesión. Si un requisito
+  nombra varias, cada una es un ítem. Cada cosa cuenta una sola vez. Lo deseable no va; los años, el sector,
+  los idiomas, las licencias y las certificaciones van en su bloque.
+- **Funciones:** lo que la oferta dice que se va a hacer en el cargo, sin exigirlo, no es ítem, salvo en una oferta con poco texto (abajo).
+- **No son ítems** y no suben ni bajan la nota:
+  - Las cualidades personales («proactivo», «trabajo en equipo», «puntual», «interés por la IA»): casi nadie
+    las escribe y no se pueden comprobar.
+  - La disponibilidad, el turno, la sede, el vehículo propio o la edad: van al filtro o a «preguntar».
+- **Estudios:** el título o nivel que exige la oferta es un ítem. Si la persona lo tiene
+  terminado vale 1; si está en curso, 0,5. El 0,5 de «solo como estudio» es para habilidades que se
+  aprendieron sin usarlas en un trabajo, no para el título.
+- **«X o similar»** se cumple con una herramienta del mismo tipo que la persona usó; la nota dice cuál.
+- **Si un campo del portal y el texto de la oferta se contradicen** (años, estudios, modalidad), manda el
+  texto y la nota lo dice.
+- **Años:** se cuentan los que la persona lleva en ese cargo o uno afín. Alcanza, 1; falta 1 año o menos, 0,6; falta más, 0,2. **Sector o tipo de cargo en que piden la
+  experiencia:** el mismo, 1; afín, 0,6; otro, 0,2. Lo que la oferta no pide de estos dos no es ítem; «sin
+  experiencia» o «de 0 a 1 años» es no pedir años.
+- **Idiomas y certificaciones:** solo lo obligatorio. Cumplido, 1; en preparación, 0,5; no, 0.
+
+**Un bloque del que la oferta no pide nada no cuenta:** ni 10 ni 0. Su peso se reparte entre los demás en
+proporción (total = suma de nota × peso, dividida entre la suma de los pesos que sí cuentan).
+
+**Oferta con poco texto:** si entre todos los bloques hay menos de 3 ítems, entran como requisitos las
+funciones que la oferta escribe, hasta 5, con la misma tabla de valores. Si ni así se llega a 3, **no se da
+número**: va «sin puntaje, poca información» y qué preguntar. Un 10 porque solo piden bachillerato engaña.
 
 Nota de cada bloque = 10 × promedio de sus ítems. Total = suma ponderada con dos decimales; el puntaje
-es el entero más cercano. Se muestran los dos.
+es el entero más cercano, y un ,50 exacto baja. Se muestran los dos.
 
-**Tope:** si falta un requisito excluyente que no está en la experiencia, el máximo es 5. Los años, el
+**Tope:** si falta un requisito excluyente que no está en la experiencia, el máximo es 5. Es excluyente el que
+la oferta llama así («excluyente», «indispensable», «imprescindible»), no cualquier requisito. Los años, el
 sector y el título no activan el tope, salvo que un título o una licencia sea obligatorio por ley para
 ejercer (medicina, derecho, conducción).
+
+**Tope por años:** si la oferta pide años y la persona tiene menos de la mitad, el máximo es 7: el filtro de
+candidatos suele mirar eso primero, aunque sepa hacer el trabajo. Cubrir un puesto unas semanas al año cuenta
+como haberlo hecho, no como años.
 
 | Puntaje | Lectura |
 |---|---|
