@@ -77,6 +77,13 @@ Bajar las ofertas recientes de Get on Board:
 (sale con 0 si completó, 2 si se detuvo por bloqueo o error de red). Sus pruebas:
 `node --test pruebas/revision-portales/getonboard.test.mjs`.
 
+## Aportar
+
+Manda un pull request. El repo es público y un pull request se ve desde que lo abres: no incluyas
+nombres, correos, teléfonos, empresas donde alguien se postula ni CV reales. En las fichas de portal
+va solo cómo funciona el portal. Una revisión automática busca correos, teléfonos, rutas, claves y
+archivos binarios; los nombres de personas y empresas se revisan a mano.
+
 ## Pendiente
 
 - Tarea programada para `revision-portales`, cuando la skill se haya usado a mano.
