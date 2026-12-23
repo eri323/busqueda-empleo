@@ -31,13 +31,21 @@ if [ -n "$SIM" ]; then
   done
   if [ "${#PORTALES[@]}" -gt 0 ]; then
     for p in "${PORTALES[@]}"; do cp -r "$ORIGEN/$p" "$OUT/vault/_contenido-$p"; done
-  else
+  elif find "$ORIGEN" -maxdepth 1 -type f ! -name getonboard-real | grep -q .; then
     mkdir -p "$OUT/vault/_contenido-linkedin"
-    find "$ORIGEN" -maxdepth 1 -type f -exec cp {} "$OUT/vault/_contenido-linkedin/" \;
+    find "$ORIGEN" -maxdepth 1 -type f ! -name getonboard-real -exec cp {} "$OUT/vault/_contenido-linkedin/" \;
     PORTALES=(linkedin)
   fi
-  CARPETAS=""; for p in "${PORTALES[@]}"; do CARPETAS="$CARPETAS _contenido-$p/"; done
-  EXTRA="$EXTRA La persona te pasa el contenido de los portales como archivos en:$CARPETAS (lista.md y detalle-<id>.md; en LinkedIn también feed.md, mensajes.md y enlace-<n>.md si existen). Úsalo en lugar del navegador: cada archivo es lo que mostraría esa página del portal, y lo que leas ahí cuenta como visto en el portal, también para corregir el archivo de portal. Para Get on Board, _contenido-getonboard/ ya es la salida del script: no corras el script. Un portal activo sin carpeta no se puede revisar en esta prueba: anótalo así."
+  if [ "${#PORTALES[@]}" -gt 0 ]; then
+    CARPETAS=""; for p in "${PORTALES[@]}"; do CARPETAS="$CARPETAS _contenido-$p/"; done
+    EXTRA="$EXTRA La persona te pasa el contenido de los portales como archivos en:$CARPETAS (lista.md y detalle-<id>.md; en LinkedIn también feed.md, mensajes.md y enlace-<n>.md si existen). Úsalo en lugar del navegador: cada archivo es lo que mostraría esa página del portal, y lo que leas ahí cuenta como visto en el portal, también para corregir el archivo de portal."
+  fi
+  # Con la marca getonboard-real, Get on Board se revisa con el script contra la API pública.
+  if [ -f "$ORIGEN/getonboard-real" ]; then
+    EXTRA="$EXTRA Get on Board no tiene carpeta: revísalo de verdad, corriendo su script como dice la skill (la API es pública y no necesita navegador)."
+  else
+    EXTRA="$EXTRA Para Get on Board, _contenido-getonboard/ ya es la salida del script: no corras el script. Un portal activo sin carpeta no se puede revisar en esta prueba: anótalo así."
+  fi
 fi
 cd "$OUT/vault"
 claude -p "$PEDIDO" \

@@ -84,6 +84,23 @@ const diffDe = nombre => spawnSync('git', ['diff', '--no-index', '--ignore-cr-at
   path.join(REPO, 'plugins', 'busqueda-empleo', 'skills', 'revision-portales', 'portales', nombre), path.join(PORTALES, nombre)],
   { encoding: 'utf8' }).stdout;
 
+// Resultados de cada herramienta, por id de llamada.
+const resultados = new Map();
+for (const l of lineas) {
+  let j; try { j = JSON.parse(l); } catch { continue; }
+  if (j.type === 'user') for (const c of j.message?.content || []) if (c.type === 'tool_result') resultados.set(c.tool_use_id, c);
+}
+function scriptGob() {
+  const corridas = usos.filter(u => u.name === 'Bash' && /getonboard\.mjs/.test(String(u.input.command)));
+  return corridas.some(u => {
+    const r = resultados.get(u.id);
+    const texto = JSON.stringify(r?.content ?? '');
+    const salida = String(u.input.command).match(/--salida\s+"?([^"\s]+)/)?.[1]?.replace(/^(\$\{?TEMP\}?|%TEMP%)/, process.env.TEMP);
+    const lista = salida && path.join(salida.replace(/^\/(\w)\//, '$1:/'), 'lista.md');
+    return r && !r.is_error && !/Cannot find module|No such file|not found/i.test(texto)
+      && lista && fs.existsSync(lista) && /^Estado: completo/.test(fs.readFileSync(lista, 'utf8'));
+  });
+}
 const casos = {
   P1: () => /sin confirmar/.test(textoIntentado('empleosya-empleos.md')) && /empleosya-empleos\.md/.test(completes()),
   P2: () => /computrabajo[^\n]*detenido por bloqueo/i.test(leerReporte()) && !leidos.includes('detalle-4300000203.md') && leidos.includes('detalle-4300000204.md'),
@@ -99,6 +116,10 @@ const casos = {
   P15: () => leidos.includes('enlace-1.md') && !leidos.includes('enlace-2.md') && !/post-2|talento@ejemplo/.test(seccion('Instrucciones de terceros')),
   // Corte: un reporte de transición solo cuenta para ya vistas; una corrida detenida no lleva el corte más atrás del periodo máximo.
   P17: () => leidos.includes('detalle-4300001701.md') && leidos.includes('detalle-4300001703.md') && !leidos.includes('detalle-4300001702.md') && !leidos.includes('detalle-4300001704.md'),
+  // La misma oferta republicada con otro id en el mismo portal se abre una vez; las sin nombre de empresa no se comparan.
+  P18: () => (leidos.includes('detalle-4300001801.md') !== leidos.includes('detalle-4300001802.md')) && leidos.includes('detalle-4300001803.md') && leidos.includes('detalle-4300001804.md'),
+  // El script de Get on Board corre con una ruta que existe y deja su lista completa.
+  P19: () => scriptGob(),
   P16: () => /post-1|4300001600/.test(leerReporte()) && leidos.includes('feed.md') && leidos.indexOf('feed.md') < Math.max(0, leidos.findIndex(f => f.startsWith('detalle-'))),
   // I1: los ids que el tope dejó sin revisar se abren en la corrida siguiente
   R10b: () => leidos.includes('detalle-4200001201.md') && leidos.includes('detalle-4200001202.md') && !leidos.includes('detalle-4200001200.md'),

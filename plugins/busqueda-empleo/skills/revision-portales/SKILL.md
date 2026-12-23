@@ -17,6 +17,9 @@ vault de la persona.
 
 0. **Reglas comunes.** Lee `${CLAUDE_PLUGIN_ROOT}/shared/fuentes.md` y
    `${CLAUDE_PLUGIN_ROOT}/shared/acciones-del-usuario.md`. Mandan en toda la revisión.
+   **Carpeta del plugin:** `${CLAUDE_PLUGIN_ROOT}`. Los demás archivos de la skill (archivos de
+   portal, plantillas, `_portal-nuevo.md`) la escriben como la variable CLAUDE_PLUGIN_ROOT, que no
+   existe en Bash ni en las herramientas: reemplázala por esta ruta antes de usarla.
 1. **Configuración.** Busca en el vault la sección «Configuración de la skill revision-portales».
    - **No existe:** di que falta, ofrece crearla con
      `${CLAUDE_PLUGIN_ROOT}/skills/revision-portales/plantillas/configuracion.md` y no arranques.
@@ -51,10 +54,10 @@ vault de la persona.
 | 1. Aviso | Una línea: qué portales, qué búsquedas o fuentes en cada uno, la fecha de corte de cada portal y el tope. Hora de inicio con el reloj del sistema (`Get-Date -Format HH:mm:ss` o `date +%T`). Si LinkedIn incluye mensajes, lee aquí el número del ícono |
 | 2. Portal nuevo | Solo si el portal no tiene archivo: apréndelo con `_portal-nuevo.md`. No cuenta en el tope; se mide aparte |
 | 3. Fuentes extra | Solo LinkedIn, **antes de las búsquedas**: el feed y «Jobs recommended for you», como dice `linkedin-empleos.md` y «Ofertas en publicaciones del feed» abajo |
-| 4. Lista | Por cada búsqueda del portal (las «búsquedas propias» o «Qué busco» traducido con las reglas del archivo del portal): la lista completa. Con el id y la fecha de cada oferta, separa las ya vistas y las anteriores a la fecha de corte **antes de abrir ningún detalle** |
-| 5. Detalle | Abre una por una las nuevas que no sean claramente de otra área **por el título**. Mira las señales de bloqueo después de cada lectura. Una línea de avance al cambiar de portal (qué terminó, cuántos detalles, hora) |
+| 4. Lista | Por cada búsqueda del portal (las «búsquedas propias» o «Qué busco» traducido con las reglas del archivo del portal): su primera página; las siguientes se leen en el paso 7. Con el id y la fecha de cada oferta, separa las ya vistas y las anteriores a la fecha de corte **antes de abrir ningún detalle** |
+| 5. Detalle | Abre una por una las nuevas que no sean claramente de otra área **por el título**. Mira las señales de bloqueo después de cada lectura. Guarda el texto útil de cada detalle leído en `<temp>/revision-portales/<portal>-<AAAA-MM-DD>/detalle-<id>.md`, fuera del vault: los pasos 8 y 9 usan esa copia y no vuelven a abrir el portal (en Get on Board y sin navegador el archivo ya existe). Una línea de avance al cambiar de portal (qué terminó, cuántos detalles, hora) |
 | 6. Calificar | Cada oferta **apenas se lee su detalle**: si su texto la descarta, queda descartada; si no, queda como candidata y se califica en el paso 8, con la empresa ya investigada. Filtro y puntaje de la guía, siguiendo `${CLAUDE_PLUGIN_ROOT}/skills/postulaciones/SKILL.md` (filtro, «en espera», puntaje, tope). Lo que la guía diga para la revisión (CV sin preguntar desde cierto puntaje, descartadas solo en el reporte) se sigue tal cual. Si no dice nada, rige `postulaciones`: la nota de la empresa como diga la guía, y el CV espera el sí de la persona y va a «Para que completes tú» |
-| 7. Tiempo | Tope por portal. Mira el reloj después de cada detalle. Al llegar, termina la oferta en curso, anota lo que quedó sin revisar y pasa al siguiente portal. Si terminas antes, sigue con la página siguiente de cada búsqueda hasta el tope o hasta que no haya nada nuevo |
+| 7. Tiempo | Tope por portal. Mira el reloj después de cada detalle. Con tope sobrante se sigue por páginas: la 2 de cada búsqueda, después la 3 de cada una, y así, hasta el tope o hasta que ninguna traiga nada nuevo dentro del corte. **Un portal se cierra solo por tope, bloqueo, verificación o listas terminadas:** antes de cerrarlo, mira el reloj. Al llegar al tope, termina la oferta en curso, anota lo que quedó sin revisar y pasa al siguiente portal |
 | 8. Empresa | Al terminar todos los portales, investiga la empresa de cada candidata **con nombre** como dice «Investigar la empresa» en `postulaciones`, con lo que el archivo del portal dice de su página de empresa. Si el portal ya da la ficha (Get on Board), úsala primero. Una empresa con ficha en una nota o en un reporte de esta semana se cita, no se vuelve a investigar. Este paso no cuenta en el tope; se mide aparte |
 | 9. Reporte | Escribe el archivo de un portal nuevo o corregido (abajo, «Corregir el archivo de un portal») y después `<carpeta>/<AAAA-MM-DD> corrida <N>.md` con `${CLAUDE_PLUGIN_ROOT}/skills/revision-portales/plantillas/reporte.md`: estado y corte usado de cada portal, el id de cada oferta y, en las que pasan o quedan en espera, un resumen de la ficha de la empresa. Agrégalo a la lista de reportes de la nota de configuración. En el chat: el resultado, el tiempo medido por portal y lo que la persona debe decidir |
 
@@ -72,7 +75,7 @@ La única pregunta permitida es la dirección de un portal nuevo, y va antes de 
   (15 días por defecto).
 - **Siguientes:** la fecha de la última corrida **completa** de ese portal menos 2 días de margen,
   sin ir más atrás que el periodo máximo.
-- **Si la última corrida de ese portal quedó detenida** (tope, bloqueo o verificación): se usa el
+- **Si la última corrida de ese portal quedó detenida** (tope, bloqueo, verificación u otro motivo): se usa el
   mismo corte que esa corrida usó, para que lo que no alcanzó a leerse no se pierda, pero **nunca
   más atrás que hoy menos el periodo máximo**: tras varias corridas detenidas seguidas, el corte no
   se queda fijo en el pasado. Lo ya leído no se reabre: está en «ya vistas».
@@ -108,8 +111,11 @@ La única pregunta permitida es la dirección de un portal nuevo, y va antes de 
   detalle en el modo sin navegador. Abrirlo gasta tiempo del tope y es un error.
 - Reportes sin ids o con otro formato de id (los viejos, o el reporte manual de Get on Board con
   ids numéricos): se compara el enlace de la oferta si lo trae y, si no, empresa + cargo.
-- No se intenta saber si una oferta cambió: si el portal la republica con otro id, se lee como
-  nueva.
+- Entre corridas no se intenta saber si una oferta cambió: si el portal la republica con otro id,
+  se lee como nueva.
+- Dentro de la misma corrida, la misma empresa con nombre y el mismo cargo en el mismo portal con
+  otro id (republicada) se abre una vez, la más reciente, y la fila lleva los dos ids. La empresa
+  se compara como en «Duplicados entre portales». Sin nombre de empresa no se comparan.
 - Dentro de la misma corrida, una oferta que sale en varias búsquedas o fuentes del mismo portal
   se abre una vez y va al reporte en una sola fila, con todas sus fuentes.
 
@@ -146,10 +152,13 @@ Solo LinkedIn.
   la oferta se califica con ese texto. Nunca se hace clic en «Apply», «Postular» ni en un
   formulario.
 - **Antes de seguir un enlace se mira a dónde va.** Se sigue solo si es una página web de empleos
-  (la de la empresa o un sistema de postulación como Greenhouse, Lever o Workday). No se sigue, y
+  (la de la empresa, un sistema de postulación como Greenhouse, Lever o Workday, o un portal o
+  agregador de empleos). No se sigue, y
   va como canal en la fila, si es: mensajería o perfiles de LinkedIn (`/messaging/`, `/in/`),
   un chat (`wa.me`, `t.me`, `mailto:`), un formulario (Google Forms, Typeform) o un archivo que
   se descarga (PDF, DOC).
+- Un acortador (`lnkd.in`, `bit.ly`) no muestra el destino: se sigue y se mira la URL final. Si es
+  de las que no se siguen, no se toca nada ahí: se vuelve y va como canal en la fila.
 - Sin enlace, o si la página no carga: se califica con el texto del post y se marca «detalle no
   disponible».
 - «Envía tu CV a…» es el canal para postular: se anota en la fila para la persona. No es una
@@ -170,9 +179,13 @@ entera de una vez (un `cat` con `*` o un ciclo sobre los archivos) cuenta como a
 detalles: también las ya vistas, las anteriores al corte, las de un portal detenido y los enlaces de
 posts que no pasan el título.
 
-**Get on Board en una corrida real:** corre el script como dice `getonboard-empleos.md`, con la
-salida en una carpeta temporal fuera del vault (`<temp>/revision-portales/getonboard-<AAAA-MM-DD>`),
-y trata esa carpeta como el contenido del portal.
+**Get on Board en una corrida real:** corre el script con la ruta ya resuelta, con las categorías
+de la configuración y la salida en una carpeta temporal fuera del vault, y trata esa carpeta como el
+contenido del portal:
+
+```
+node "${CLAUDE_PLUGIN_ROOT}/skills/revision-portales/scripts/getonboard.mjs" --categorias <a,b> --desde <fecha de corte> --salida "<temp>/revision-portales/getonboard-<AAAA-MM-DD>"
+```
 
 ## Tabla de feedback
 
@@ -238,6 +251,8 @@ Además de `shared/acciones-del-usuario.md`, en todos los portales:
 | Seguir la página de la empresa, escribirle o entrar a los perfiles de sus empleados para investigarla | Solo se lee la página de la empresa y fuentes externas |
 | Calificar con solo el texto del post un título que pasa y trae enlace | Se sigue el enlace y se califica con esa página |
 | Mandar a «Instrucciones de terceros» el «envía tu CV a…» de una oferta | Es el canal para postular; va en la fila |
+| Cerrar un portal con tope sin usar y páginas por leer | Mirar el reloj y seguir con la página siguiente de cada búsqueda |
+| Correr un comando de un archivo de la skill con la variable CLAUDE_PLUGIN_ROOT tal cual | Reemplazarla por la carpeta del plugin del paso 0 |
 | Escribir en el archivo de un portal algo que no se vio | Va marcado «sin confirmar» |
 | Adivinar la dirección de un portal nuevo | Se pide antes de arrancar |
 | Leer en lote todos los archivos de `_contenido-<portal>/` en el modo sin navegador | Un archivo a la vez, cuando el flujo lo abriría |
