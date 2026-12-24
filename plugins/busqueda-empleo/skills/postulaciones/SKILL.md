@@ -32,7 +32,7 @@ Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el C
 | 3. Puntaje | Puntaje por bloques con la ponderación y los topes de la guía, y el porqué de cada nota | Pasó el filtro o quedó en espera |
 | 4. Nota | `<carpeta>/<Empresa>/<Empresa>.md` (o `<AAAA-MM-DD> <cargo>.md` si la empresa ya tiene otro proceso) con frontmatter de estado, veredicto, «Empresa» (la ficha), filtro, «Qué piden», puntaje, coincidencias, brechas y «Antes de postularte» | — (también se guarda si se descarta, salvo que la guía diga otra cosa) |
 | 5. CV | Texto adaptado en la nota y los archivos `.docx` y `.pdf` | La persona dijo que sí, o su guía dice que se arma sin preguntar desde cierto puntaje. Nunca si el veredicto es descartar o «en espera» |
-| 6. Revisión | CV revisado contra los riesgos de sobreventa; páginas contadas | El PDF cumple el máximo de páginas de la guía |
+| 6. Revisión final | El CV ya hecho, comparado con la oferta, la fuente, las reglas y lo que la persona ya decidió (ver «Revisión final del CV»); páginas contadas | Las cuatro comparaciones están hechas y corregidas, y el PDF cumple el máximo de páginas de la guía |
 | 7. Correo | Borrador en la nota, si la oferta pide aplicar por correo | — |
 
 ## Investigar la empresa
@@ -134,6 +134,29 @@ quedó sin encontrar.
 - Si la guía da un **objetivo** de páginas menor que el máximo (por ejemplo, objetivo 1 y máximo 2), se cuenta primero contra el objetivo. Solo se pasa al máximo si cumplir el objetivo obliga a quitar algo que la oferta pide y que está en la fuente de verdad; la nota dice qué no cupo en el objetivo.
 - Lo que no se pudo revisar se dice (por ejemplo, el `.docx` no se abrió en Word).
 
+## Revisión final del CV
+
+Va siempre después de armar el CV y antes de entregarlo, también si quedó solo en texto o si es un
+cambio a un CV ya hecho. Se lee el **resultado** (el texto del PDF o de la nota), no los datos con los que se
+armó, y se vuelven a abrir las fuentes: no se compara de memoria.
+
+| Se compara con | Qué se busca |
+|---|---|
+| **La oferta** | Cada requisito está en el CV o en «Brechas». El titular y el perfil responden a ese cargo. No sobra otro frente |
+| **La fuente de verdad** | Cada cargo, fecha, cifra, herramienta y logro está ahí y se le atribuye a la persona. Se revisan los riesgos de sobreventa |
+| **Las reglas** (la guía y las del CV maestro) | Se recorren una por una: idea de la apertura del perfil, nivel, idioma, certificaciones, formato, páginas |
+| **Lo que la persona ya decidió** | Sus correcciones en esta conversación, en la nota de la empresa y en el maestro. Se cumple la idea de cada una, no la frase al pie de la letra, y no volvió lo que ya había pedido cambiar |
+
+- Lo que falle se corrige, se genera de nuevo y se repite la revisión sobre el archivo nuevo.
+- Si dos reglas chocan, manda la más reciente de la persona; se le dice cuál se usó.
+- Al entregar, una línea por comparación con lo que se corrigió o lo que quedó abierto. No se dice
+  «revisado» sin haber abierto las cuatro.
+- **Una corrección de la persona no se queda en el chat.** Se anota en la nota de la empresa, con la idea y el
+  porqué. Una frase que propone suele ser un ejemplo: no se vuelve texto fijo salvo que lo diga. Si puede valer
+  para más ofertas («me gusta que empiece así»), se le pregunta si es solo para esta o para todas. Si es para
+  todas, se le propone el texto exacto para la guía o el maestro y en qué perfiles aplica: si queda en
+  un solo perfil, la frase vieja vuelve con el siguiente enfoque.
+
 ## Lo que escribe esta skill
 
 Solo la nota de la empresa y, con el sí de la persona, los archivos del CV. La guía, la fuente de verdad y las notas índice son de lectura (`shared/fuentes.md`). Postularse, enviar el correo y subir documentos lo hace la persona (`shared/acciones-del-usuario.md`).
@@ -151,6 +174,8 @@ Solo la nota de la empresa y, con el sí de la persona, los archivos del CV. La 
 | Inflar el puntaje porque el cargo es atractivo | Cada bloque con su porqué y su fuente |
 | Agregar al CV una herramienta que la oferta pide y la fuente no tiene | Va en «Brechas», no en el CV |
 | Dar el PDF por bueno sin contar páginas | Correr `paginas.mjs` |
+| Entregar el CV sin volver a compararlo, o decir «revisado» de memoria | Hacer la «Revisión final del CV» sobre el archivo generado |
+| Volver a una frase que la persona ya había cambiado | Buscar sus correcciones en la nota y en el maestro; si vale para todas, proponer la regla |
 | Poner en el CV lo que hace el producto como si lo hubiera hecho la persona («integré el HIS», «integré WhatsApp») | Solo lo que la fuente le atribuye; el resto es contexto |
 | Viñetas de volumen: «202 commits», «250 casos», «98 %» | Producto, problema, lo que hizo, qué cambió; la cifra va de apoyo o no va |
 | Recortar viñetas para llegar a una página y dejar 3 genéricas por cargo | Quitar primero secciones que la oferta no pide; lo que queda, con detalle |
