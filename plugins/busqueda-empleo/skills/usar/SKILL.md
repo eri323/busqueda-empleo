@@ -1,6 +1,6 @@
 ---
 name: usar
-allowed-tools: Read(${CLAUDE_PLUGIN_ROOT}/**), Read(~/.busqueda-empleo.md)
+allowed-tools: Read(${CLAUDE_PLUGIN_ROOT}/**), Read(~/.busqueda-empleo.md), Bash(node "${CLAUDE_PLUGIN_ROOT}/skills/usar/scripts/version.mjs")
 description: Use when someone wants to start using the busqueda-empleo job-search plugin, asks what it can do, how it works or where to begin, wants to set up or change their job-search configuration (experience file, rules, folder), or asks for help finding a job without saying which part. Not for a concrete request that another skill of the plugin already covers (a profile, a job offer, a portal sweep).
 ---
 
@@ -15,7 +15,7 @@ usa Obsidian.
 ## Flujo
 
 1. **Busca su configuración** como dice `${CLAUDE_PLUGIN_ROOT}/shared/configuracion.md`.
-2. **Si ya la tiene:** dile en una o dos líneas qué está listo y qué falta, muestra el menú y pregunta
+2. **Si ya la tiene:** revisa si hay versión nueva (ver «Versión nueva»), dile en una o dos líneas qué está listo y qué falta, muestra el menú y pregunta
    qué quiere hacer. Una ruta que ya no existe se dice y se corrige con ella.
 3. **Si no la tiene:** muestra la bienvenida de abajo y espera. Es lo primero que lee: no le antepongas nada,
    ni siquiera lo que revisaste o no pudiste leer. No crees nada hasta que responda.
@@ -72,6 +72,22 @@ Dila así, en el idioma de la persona, sin alargarla y sin el marco de cita (`>`
 
 Los pasos completos del navegador (`${CLAUDE_PLUGIN_ROOT}/shared/navegador.md`) se explican cuando vaya a abrir
 el primer portal, o si pregunta.
+
+## Versión nueva
+
+Solo con quien ya tiene configuración, una vez por conversación. Corre tal cual:
+
+`node "${CLAUDE_PLUGIN_ROOT}/skills/usar/scripts/version.mjs"`
+
+- **Si no imprime nada, falla, no hay Node o la persona niega el permiso:** sigue sin mencionarlo.
+- **Si imprime `NUEVA <x> INSTALADA <y>`:** agrega esto al comienzo de tu respuesta, en su idioma, y sigue con lo que
+  pidió. No la actualices tú ni esperes a que lo haga.
+
+> Hay una versión nueva del plugin: tienes la <y> y ya salió la <x>. Para actualizar, corre esto en una terminal
+> y después reinicia Claude Code:
+>
+> 1. `claude plugin marketplace update eri323`
+> 2. `claude plugin update busqueda-empleo@eri323`
 
 ## Cambiar datos
 

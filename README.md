@@ -46,7 +46,7 @@ commit y le llega a todos en la siguiente versión. Revisa el diff: ahí no van 
 plugins/busqueda-empleo/
   .claude-plugin/plugin.json
   shared/                              reglas comunes, configuración, entrevista, primeros pasos, puntaje y plantillas/
-  skills/usar/                         SKILL.md
+  skills/usar/                         SKILL.md, scripts/version.mjs
   skills/perfil-profesional/           SKILL.md, criterios, contenido, métricas, portales/
   skills/postulaciones/                SKILL.md, scripts/cv.mjs, scripts/paginas.mjs
   skills/revision-portales/            SKILL.md, portales/, plantillas/, scripts/getonboard.mjs
@@ -62,6 +62,24 @@ claude plugin install busqueda-empleo@eri323
 
 Después, en Claude Code: `/busqueda-empleo:usar`.
 
+## Actualizar
+
+Claude Code no actualiza solo los plugins de terceros. Hay dos formas:
+
+- **Automática (recomendada).** Se activa una sola vez: escribe `/plugin` en Claude Code, entra a **Marketplaces**,
+  elige `eri323` y activa la actualización automática.
+- **Manual.** En una terminal, en este orden:
+
+  ```
+  claude plugin marketplace update eri323
+  claude plugin update busqueda-empleo@eri323
+  ```
+
+Con cualquiera de las dos, la versión nueva carga al reiniciar Claude Code o con `/reload-plugins`.
+
+`/busqueda-empleo:usar` avisa cuando hay una versión nueva, si ya tienes tu configuración y Node instalado. Para
+saberlo lee el número de versión publicado en este repo; no envía tus datos.
+
 ## Desarrollar
 
 ```
@@ -76,6 +94,8 @@ Instalado así, el plugin se lee desde esta carpeta: los cambios se ven con
 
 Generar un CV (Node 22.2 o más nuevo, sin instalar nada): `node plugins/busqueda-empleo/skills/postulaciones/scripts/cv.mjs <datos.json> <carpeta>`.
 Sus pruebas: `node --test pruebas/postulaciones/cv.test.mjs`.
+
+Probar el aviso de versión nueva: `node --test pruebas/usar/version.test.mjs`.
 
 Contar páginas de un CV: `node plugins/busqueda-empleo/skills/postulaciones/scripts/paginas.mjs <pdf> 2`
 (sale con 0 si cabe, 1 si se pasa).
