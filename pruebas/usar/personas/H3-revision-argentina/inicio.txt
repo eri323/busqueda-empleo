@@ -1,0 +1,1 @@
+Ya tengo mis datos en esta carpeta. Revisa Computrabajo y dime qué me sirve. No tengo navegador aquí: el contenido del portal está en _contenido-computrabajo/ (lista.md y un detalle por oferta).
