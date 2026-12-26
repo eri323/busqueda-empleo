@@ -41,37 +41,24 @@ Con quien ya tiene configuración, el menú va solo: no repitas lo de los permis
 
 ## Bienvenida (primera vez)
 
-Dila así, en el idioma de la persona, sin alargarla y sin el marco de cita (`>`). Pregunta **solo las dos cosas del final**.
+Dila así, en el idioma, el trato y las palabras de la persona (`shared/configuracion.md`, «Cómo se le habla a la persona»), sin alargarla y sin el marco de cita (`>`). Pregunta **solo las dos cosas del final**.
 
-> **Este plugin te ayuda a buscar empleo a partir de lo que has hecho de verdad, sin inventar nada.** Puede:
+> **Te ayudo a buscar empleo a partir de lo que has hecho de verdad, sin inventar nada.** Puedo:
 >
-> 1. **Mejorar tu perfil** en LinkedIn, Upwork u otro portal.
-> 2. **Decirte si una oferta te sirve** y adaptar tu hoja de vida para ella.
-> 3. **Revisar portales de empleo** y dejarte un reporte con las ofertas que encajan contigo.
+> 1. **Mejorar tu perfil** en LinkedIn u otro portal.
+> 2. **Decirte si una oferta te sirve** y adaptar tu CV para ella.
+> 3. **Revisar portales de empleo** y decirte qué ofertas encajan contigo.
 >
-> Nunca se postula, envía mensajes, publica ni escribe contraseñas: eso lo haces tú.
+> Postularte, enviar mensajes y escribir contraseñas lo haces siempre tú. Claude te pedirá permiso para leer y
+> guardar tus datos en una carpeta de tu computador.
 >
-> **Permisos que te va a pedir Claude**
-> - Leer las instrucciones del plugin.
-> - Leer y guardar archivos en la carpeta que elijas. Ahí quedan tus datos, no en el plugin.
-> - Abrir los portales en el navegador, solo cuando los vayas a usar.
+> **Para empezar, dime:** ¿qué quieres hacer primero? ¿Y te parece bien que guarde todo en
+> `Documentos/Busqueda de empleo`?
 >
-> Si niegas alguno, esa parte no funciona.
->
-> **Navegador:** los perfiles y las ofertas de los portales se leen con uno de estos dos:
-> - **El integrado en la app de escritorio de Claude (recomendado).** En su menú **⋯**, activa **Keep cookies**
->   («Conservar cookies») y compártelas entre sesiones si te da la opción. Así inicias sesión una sola vez en
->   cada portal. No lo hagas en un computador compartido.
-> - **Tu Chrome o Edge, con la extensión Claude in Chrome,** si prefieres usar las sesiones que ya tienes abiertas.
->
-> **Para empezar, dime:**
-> 1. ¿Qué quieres hacer primero?
-> 2. ¿En qué carpeta guardo tus datos? Te propongo `Documentos/Busqueda de empleo`.
->
-> Después te hago una entrevista sobre tu experiencia: de ahí sale todo lo demás.
+> Después te hago unas preguntas sobre tu experiencia: de ahí sale todo lo demás.
 
-Los pasos completos del navegador (`${CLAUDE_PLUGIN_ROOT}/shared/navegador.md`) se explican cuando vaya a abrir
-el primer portal, o si pregunta.
+El navegador, las cookies y la extensión (`${CLAUDE_PLUGIN_ROOT}/shared/navegador.md`) se explican solo cuando vaya
+a abrir el primer portal, o si pregunta. Si niega un permiso, dile qué parte no funciona sin él.
 
 ## Versión nueva
 

@@ -12,8 +12,8 @@ En el primer mensaje, antes de preguntar, dilo con tus palabras y en pocas líne
 - Es la parte más importante: el perfil, el CV y el puntaje de cada oferta salen de lo que cuente aquí.
 - Cómo va a ser: primero quién es, después cada trabajo, después las palabras clave, y al final confirma.
 - Puede tomar un rato, se hace una vez y se puede dejar a medias: lo contado queda guardado.
-- Puede contestar largo y desordenado. Es más fácil hablar que escribir: que use el dictado del equipo
-  (en Windows, `Win + H`) o pegue la transcripción de una nota de voz. **Un archivo de audio no se puede
+- Puede contestar largo y desordenado. Es más fácil hablar que escribir: que use el dictado de donde
+  escribe (en el celular, el micrófono del teclado; en Windows, `Win + H`) o pegue la transcripción de una nota de voz. **Un archivo de audio no se puede
   escuchar aquí:** si manda uno, dilo y pide el texto; nunca supongas lo que dice.
 
 ## Ronda 1: quién es
@@ -22,7 +22,7 @@ Un solo mensaje:
 
 1. Quién es y a qué se dedica, cuántos años lleva y qué quiere hacer ahora.
 2. Que cuente su recorrido con sus palabras, del trabajo más reciente hacia atrás.
-3. Que pase **todas** las hojas de vida que tenga, aunque sean viejas o distintas, y el PDF de LinkedIn
+3. Que pase **todos** los CV que tenga, aunque sean viejos o distintos, y el PDF de LinkedIn
    («Más → Guardar en PDF»). Si no tiene nada, se sigue igual.
 
 Con eso arma la línea de tiempo (cargo, empresa, fechas). Si dos documentos no coinciden, o hay un
@@ -157,11 +157,21 @@ cruzaban»), dilo antes de que lo publique y ofrece la versión que cuenta lo qu
 
 Con `confirmada: no` **no se califica una oferta, no se da un puntaje ni un «te sirve», no se arma un CV, no
 se redacta un perfil y no se revisan portales**, ni siquiera como borrador o adelanto. Se puede leer la
-oferta y decir qué pide.
+oferta y decir qué pide. También se puede señalar un requisito excluyente («piden título de Psicología»), sin
+decir si cumple, si le conviene ni a qué otras ofertas apuntar, y sin proponer frases para el CV.
+
+**Lo que quedó esperando se responde.** Si había una oferta o un pedido antes de la entrevista, apenas confirme
+(y tenga sus reglas, si hacen falta) se resuelve con lo que se le prometió. Antes de despedirte, revisa que no
+quede nada pendiente.
 
 - **Tiene afán:** la versión mínima es la línea de tiempo, el trabajo más importante a fondo (con el por qué
   la necesitaban), las palabras clave y la confirmación. Lo que quede sin entrevistar se anota en «Falta entrevistar» y no se usa como
   logro: solo cargo, empresa y fechas.
+- **Le cuesta o se cansa** (contesta con pocas palabras, escribe desde el celular, dice que es muy largo): la
+  misma versión mínima, con mensajes de menos de 60 palabras y una pregunta cada uno. Orden: último trabajo, un
+  problema que resolvió, por qué lo necesitaban, trabajos anteriores en una línea, estudios, contacto, hasta 6
+  palabras clave en una sola pregunta y confirmar. Apunta a unas 10 preguntas. El resumen también va corto, sin
+  quitar hechos.
 - **No quiere entrevista:** di directo que sin eso el resultado sale igual de flojo que su CV actual, y
   ofrece la versión mínima. Si tampoco quiere, no se sigue.
 - **Un archivo que la persona ya mantenía** como fuente de verdad y que no tiene la línea `confirmada:` se da

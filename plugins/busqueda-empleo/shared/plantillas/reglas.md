@@ -17,6 +17,7 @@ Si una oferta cae en «Descarta», no se califica. «Si no lo dice» manda cuand
 | Salario | <mínimo, moneda, mensual o anual, bruto o neto> | <por debajo descarta, o «nunca: solo avisar»> | Alerta: preguntar |
 | Idiomas | <hasta qué nivel> | <nivel que no tengo> | Si la oferta está en otro idioma, en espera: preguntar |
 | Años de experiencia | <hasta cuántos> | <desde cuántos> | Sin mínimo |
+| Edad que pide la oferta | Cualquiera | Nunca: solo avisar | — |
 | Contrato | <los que acepto> | <los que no> | Alerta: preguntar |
 | Otros | — | <lo que me haría rechazarla siempre> | — |
 
@@ -37,6 +38,6 @@ El que trae el plugin. Para cambiarlo, escribo aquí mis pesos.
 | Ubicación que muestro | <ciudad y país, o solo país> |
 | Letra mínima | 10 pt |
 | Siempre va | <certificaciones, licencias…> |
-| Nunca va | <datos que no quiero mostrar> |
+| Nunca va | Edad, fecha de nacimiento, estado civil, <otros datos que no quiero mostrar> |
 
 El CV se arma solo cuando digo que sí.

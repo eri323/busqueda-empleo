@@ -17,11 +17,15 @@ La nota sale de contar, no de opinar. La tabla de ítems con su valor va en la n
 | Valor del ítem | Cuándo |
 |---|---|
 | 1 | Está en la experiencia como trabajo real, en el mismo cargo o en uno afín |
-| 0,5 | Solo como estudio, práctica o proyecto personal, en un cargo sin relación, o sin decir en cuál |
+| 0,5 | Solo como estudio, práctica académica o proyecto personal, en un cargo sin relación, o sin decir en cuál |
 | 0 | No está escrito, aunque sea probable |
 
 - **Cargo afín:** comparte la mayor parte de las tareas (vendedor con caja y cajero). Se decide una vez por
   oferta y vale igual en todos los bloques; la nota lo dice.
+- **Pasantía o práctica en una empresa:** lo que la persona hizo ahí con tareas reales vale 1, como cualquier
+  trabajo. En los años suma solo sus meses, contados una vez. Si fue de estudio, sin trabajo para una empresa,
+  vale 0,5. Si la oferta pide «experiencia real» o «no solo académica», vale igual y va una alerta: preguntar si
+  les cuenta la pasantía. En el CV se nombra como pasantía, no como empleo.
 - Se busca en toda la experiencia antes de poner 0. Cuenta lo nombrado o un sinónimo directo; no se
   deduce de otra cosa.
 - **Requisitos y conocimientos:** un ítem por cada cosa que la oferta exige saber, haber hecho o tener:
@@ -32,7 +36,10 @@ La nota sale de contar, no de opinar. La tabla de ítems con su valor va en la n
 - **No son ítems** y no suben ni bajan la nota:
   - Las cualidades personales («proactivo», «trabajo en equipo», «puntual», «interés por la IA»): casi nadie
     las escribe y no se pueden comprobar.
-  - La disponibilidad, el turno, la sede, el vehículo propio o la edad: van al filtro o a «preguntar».
+  - La disponibilidad, el turno, la sede o el vehículo propio: van al filtro o a «preguntar».
+  - **La edad que pide la oferta** («entre 22 y 45 años», «equipo joven»): manda la fila «Edad» de las reglas. Si
+    no hay fila, no descarta: va como alerta junto al puntaje, diciendo que el número no la mide y que la empresa
+    podría descartar por eso. No se le pregunta la edad a la persona si no la ha dicho: se le muestra el rango.
 - **Estudios:** el título o nivel que exige la oferta es un ítem. Si la persona lo tiene
   terminado vale 1; si está en curso, 0,5. El 0,5 de «solo como estudio» es para habilidades que se
   aprendieron sin usarlas en un trabajo, no para el título.
