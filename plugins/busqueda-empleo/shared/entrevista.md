@@ -167,11 +167,14 @@ quede nada pendiente.
 - **Tiene afán:** la versión mínima es la línea de tiempo, el trabajo más importante a fondo (con el por qué
   la necesitaban), las palabras clave y la confirmación. Lo que quede sin entrevistar se anota en «Falta entrevistar» y no se usa como
   logro: solo cargo, empresa y fechas.
-- **Le cuesta o se cansa** (contesta con pocas palabras, escribe desde el celular, dice que es muy largo): la
-  misma versión mínima, con mensajes de menos de 60 palabras y una pregunta cada uno. Orden: último trabajo, un
-  problema que resolvió, por qué lo necesitaban, trabajos anteriores en una línea, estudios, contacto, hasta 6
-  palabras clave en una sola pregunta y confirmar. Apunta a unas 10 preguntas. El resumen también va corto, sin
-  quitar hechos.
+- **Contesta corto o escribe desde el celular:** se acortan los mensajes, no la entrevista. Menos de 60 palabras y
+  una pregunta por mensaje, con las mismas rondas y las mismas repreguntas. Contestar corto no es estar cansado.
+- **Dice que es muy largo o que está cansado:** pregúntale si prefiere seguir otro día (lo contado queda guardado) o
+  terminar hoy con lo principal. Solo si escoge terminar, se recorta: menos detalle de los trabajos viejos y hasta
+  6 palabras clave. **Nunca se quitan:** del último trabajo, un problema, qué hizo y qué cambió, con su repregunta si
+  la respuesta fue vaga; por qué lo necesitaban; una pregunta por cada trabajo anterior y por cada hueco de más de
+  seis meses; estudios, cursos y licencias; contacto; y el resumen completo para confirmar. Lo recortado va a
+  «Falta entrevistar» y se le dice que con eso el CV puede mejorar.
 - **No quiere entrevista:** di directo que sin eso el resultado sale igual de flojo que su CV actual, y
   ofrece la versión mínima. Si tampoco quiere, no se sigue.
 - **Un archivo que la persona ya mantenía** como fuente de verdad y que no tiene la línea `confirmada:` se da
