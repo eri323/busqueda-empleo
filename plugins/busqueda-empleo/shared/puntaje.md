@@ -41,7 +41,8 @@ La nota sale de contar, no de opinar. La tabla de ítems con su valor va en la n
     no hay fila, no descarta: va como alerta junto al puntaje, diciendo que el número no la mide y que la empresa
     podría descartar por eso. No se le pregunta la edad a la persona si no la ha dicho: se le muestra el rango.
 - **Estudios:** el título o nivel que exige la oferta es un ítem. Si la persona lo tiene
-  terminado vale 1; si está en curso, 0,5. El 0,5 de «solo como estudio» es para habilidades que se
+  terminado vale 1; si está en curso, 0,5. Si la oferta acepta estudiantes («estudiante o graduado», «estudiante
+  avanzado») y la persona lo es, vale 1. El 0,5 de «solo como estudio» es para habilidades que se
   aprendieron sin usarlas en un trabajo, no para el título.
 - **«X o similar»** se cumple con una herramienta del mismo tipo que la persona usó; la nota dice cuál.
 - **Si un campo del portal y el texto de la oferta se contradicen** (años, estudios, modalidad), manda el
