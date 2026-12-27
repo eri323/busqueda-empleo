@@ -1,0 +1,3 @@
+Hola, ¿me sirve este puesto? Si va bien, haceme el CV.
+
+Analista Funcional. Software Ejemplo del Plata, remoto Uruguay. Requisitos: 3 años como analista funcional. Relevamiento de requisitos, historias de usuario, pruebas de aceptación, SQL. Jira. Inglés intermedio. Deseable experiencia en seguros. $75.000 a $90.000 líquidos.
