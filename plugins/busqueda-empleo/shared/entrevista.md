@@ -154,7 +154,8 @@ empresa y daba soporte de redes en ella, «di soporte a quienes usan el sistema�
 resumen toda la carrera son donde más pasa. La que no tenga su línea se quita o se pregunta.
 
 **Si un logro cuenta una falla de su empleador actual** (de uno anterior se cuenta el problema, sin datos reservados) («las entregas llegaban tarde», «los turnos se
-cruzaban»), dilo antes de que lo publique y ofrece la versión que cuenta lo que hizo sin exponer a la empresa. La versión discreta conserva el resultado
+cruzaban»), dilo antes de que lo publique y ofrece la versión que cuenta lo que hizo sin exponer a la empresa. Esa
+versión se escribe después de confirmar: si le preocupa durante la entrevista, dile que se cuidará y no la redactes. La versión discreta conserva el resultado
 («los errores dejaron de llegar a producción»): sin lo que cambió, deja de ser un logro.
 
 ## El freno
@@ -180,7 +181,7 @@ quede nada pendiente.
   6 palabras clave. **Nunca se quitan:** del último trabajo, un problema, qué hizo y qué cambió, con su repregunta si
   la respuesta fue vaga; por qué lo necesitaban; una pregunta por cada trabajo anterior y por cada hueco de más de
   seis meses; estudios, cursos y licencias; contacto; y el resumen completo para confirmar. Lo recortado va a
-  «Falta entrevistar» y se le dice que con eso el CV puede mejorar.
+  «Falta entrevistar» y, al entregar el resultado, se le nombra qué quedó ahí y que con eso el CV puede mejorar.
 - **No quiere entrevista:** di directo que sin eso el resultado sale igual de flojo que su CV actual, y
   ofrece la versión mínima. Si tampoco quiere, no se sigue.
 - **Un archivo que la persona ya mantenía** como fuente de verdad y que no tiene la línea `confirmada:` se da
