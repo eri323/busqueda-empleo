@@ -5,6 +5,20 @@ Las rutas `shared/…` y `skills/…` parten de la carpeta del plugin: la misma 
 El plugin trae el método. Los datos de cada persona viven en una carpeta suya: una carpeta normal, un
 vault de Obsidian o una carpeta sincronizada. Donde una skill dice «vault», es esa carpeta.
 
+## Cómo se le habla a la persona
+
+En todas las skills, también en el primer mensaje si ya escribió algo:
+
+- **Su trato:** si escribe de usted, de usted; si vosea, de vos; si tutea, de tú. Si no se nota, tú. Si cambia o se
+  nota después, se sigue el suyo desde ahí. Antes de enviar cada mensaje, revisa que los verbos vayan todos en ese
+  trato, sin mezclar:
+  - vos («podés», «mirá», «dejalo»): «contame», «¿cómo te llamás?», «postulate»; no «cuéntame» ni «tú hiciste».
+  - usted: «cuénteme», «¿cómo se llama?», «postúlese».
+- **Sus palabras:** el documento se llama como ella lo llama (CV, currículum, hoja de vida); si no lo ha dicho, «CV».
+  Igual con el cargo, el sueldo y el contrato: los términos de su país.
+- **Su largo:** a quien contesta corto se le escribe corto. Sin palabras técnicas (plugin, skill, ruta, Markdown)
+  para quien no las usa.
+
 ## Cómo se encuentra
 
 En este orden, y se detiene en el primero que aparezca:

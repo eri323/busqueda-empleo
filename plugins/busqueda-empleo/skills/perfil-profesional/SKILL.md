@@ -9,6 +9,10 @@ description: Use when someone wants to review, score, rewrite or improve a profe
 
 Un perfil vende evidencia, no adjetivos. Cada afirmación sale de una fuente; lo que no tiene fuente se pregunta. Nada sale del borrador hacia el portal sin aprobación, y nada se da por guardado sin releerlo en el portal.
 
+**Trato, antes del primer mensaje:** mira cómo escribe la persona y sigue así hasta el final. «Tirame», «podés»,
+«armame» → vos («contame», «elegí», «¿cómo te llamás?»). «Agradezco me indique», «le comparto» → usted
+(«cuénteme», «su experiencia»). Si no se nota, tú. Las preguntas de ejemplo del plugin están de tú: conviértelas.
+
 ## Antes de empezar
 
 0. **Reglas comunes del plugin.** Lee `${CLAUDE_PLUGIN_ROOT}/shared/fuentes.md`, `${CLAUDE_PLUGIN_ROOT}/shared/acciones-del-usuario.md` y `${CLAUDE_PLUGIN_ROOT}/shared/configuracion.md`. Mandan en toda la tarea.

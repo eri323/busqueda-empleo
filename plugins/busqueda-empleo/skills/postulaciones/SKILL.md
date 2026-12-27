@@ -9,6 +9,10 @@ description: Use when someone shares a job offer (pasted text or a link) and wan
 
 Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el CV adaptado cambia el énfasis, nunca los hechos. La skill trae el método; las reglas (salario, modalidad, inglés, años, lenguajes) y la fuente de verdad viven en la carpeta de la persona.
 
+**Trato, antes del primer mensaje:** mira cómo escribe la persona y sigue así hasta el final. «Tirame», «podés»,
+«armame» → vos («contame», «elegí», «¿cómo te llamás?»). «Agradezco me indique», «le comparto» → usted
+(«cuénteme», «su experiencia»). Si no se nota, tú. Las preguntas de ejemplo del plugin están de tú: conviértelas.
+
 ## Antes de empezar
 
 0. **Reglas comunes del plugin.** Lee `${CLAUDE_PLUGIN_ROOT}/shared/fuentes.md`, `${CLAUDE_PLUGIN_ROOT}/shared/acciones-del-usuario.md` y `${CLAUDE_PLUGIN_ROOT}/shared/configuracion.md`. Mandan en toda la tarea.
@@ -19,7 +23,7 @@ Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el C
    - el **CV maestro**, si lo hay (ver «El CV»);
    - la **carpeta de salida** y el **generador de CV**. Si no nombra uno propio, se usa el del plugin (`scripts/cv.mjs`, ver «El CV»).
 
-   Si no existe o le falta algo obligatorio, prepáralo con la persona siguiendo `${CLAUDE_PLUGIN_ROOT}/shared/primeros-pasos.md` y retoma la oferta. **Sin experiencia y reglas confirmadas no se califica:** ni puntaje, ni «te sirve», ni adelanto, ni nota de la empresa (`${CLAUDE_PLUGIN_ROOT}/shared/entrevista.md`, «El freno»). La oferta espera; contar los datos no es confirmarlos.
+   Si no existe o le falta algo obligatorio, prepáralo con la persona siguiendo `${CLAUDE_PLUGIN_ROOT}/shared/primeros-pasos.md` y retoma la oferta. **Sin experiencia y reglas confirmadas no se califica:** ni puntaje, ni «te sirve», ni adelanto, ni nota de la empresa (`${CLAUDE_PLUGIN_ROOT}/shared/entrevista.md`, «El freno»). La oferta espera y se retoma sola apenas confirme: no se cierra la conversación sin su resultado; contar los datos no es confirmarlos.
 2. **La oferta completa.** Léela entera, desde el texto pegado o la página. La modalidad, el salario, el inglés y los años salen del detalle de la oferta, no de la etiqueta de una lista. Si solo hay un título o una etiqueta, no se califica: se pide el detalle.
 3. **Notas previas.** Si ya hay una nota de esa empresa, léela: puede ser la misma vacante u otra. Si es **otra vacante**, no se toca `<Empresa>.md` (su frontmatter guarda el estado de otro proceso): la nueva va en la misma carpeta como `<AAAA-MM-DD> <cargo>.md`, con su propio frontmatter, y se enlaza desde `<Empresa>.md` solo si la persona lo aprueba. Una oferta **sin nombre de empresa** va siempre como `Sin nombre/<AAAA-MM-DD> <cargo> (<portal>-<id>).md`: dos «Confidencial» son empresas distintas. Si es la misma vacante, se actualiza su nota y se dice qué cambió.
 
@@ -108,6 +112,7 @@ quedó sin encontrar.
 ## El CV
 
 - **Antes de generarlo,** mira que la fuente tenga teléfono, correo, ciudad y estudios. Lo que falte se pide en un solo mensaje: un CV sin contacto no se puede enviar. Si la persona no quiere poner un dato, se deja fuera y se le dice.
+- Sin edad, fecha de nacimiento ni estado civil, aunque estén en su CV viejo, salvo que la persona o su guía pidan ponerlos.
 - Sigue las reglas de CV de la guía: formato, colores, ubicación, idioma, máximo de páginas.
 - Sale de la fuente de verdad: keywords de la oferta solo si están respaldadas; cifras solo las de la fuente.
 - **Solo lo que la fuente atribuye a la persona.** La fuente suele describir también los productos, el equipo y el entorno (qué hace cada sistema, con qué se integra, qué usa la empresa). Eso es contexto, no experiencia: al CV va solo lo que la fuente dice que hizo la persona. Si un producto «lee del sistema X» o «notifica por WhatsApp», no se escribe «integré X» ni «integré WhatsApp» salvo que la fuente diga que esa parte fue suya. En la duda, se pregunta o se deja fuera.

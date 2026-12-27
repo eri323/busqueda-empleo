@@ -1,0 +1,3 @@
+hola, terminé una pasantía hace poco y vi esto, me sirve? me podés armar el cv?
+
+Programador Jr. Consultora Ejemplo Norte, para una empresa en Saavedra, CABA. Desarrollo y mantenimiento de sistemas internos en .NET / C#, consultas SQL, procedimientos almacenados, resolución de incidentes y documentación. Requisitos: estudiante o graduado de Sistemas o afines. Experiencia en programación real (no solo proyectos académicos). SQL Server (consultas, joins, procedimientos simples). .NET / C# o similar. Presencial en Saavedra. Deseable: PHP, Visual Basic, soporte técnico. Jornada completa, tiempo indeterminado. Sueldo a convenir.

@@ -9,7 +9,7 @@ por salario ni por portales. Se pregunta por partes cortas, y lo que ya dijo no 
 
 - Si no la ha dicho, propón `Documentos/Busqueda de empleo` y espera su respuesta.
 - Mira si ya existe y qué tiene. Nunca sobrescribas un archivo: si ya hay una nota de experiencia que la
-  persona mantiene, se usa esa y la configuración apunta a ella. Una hoja de vida sirve para empezar la
+  persona mantiene, se usa esa y la configuración apunta a ella. Un CV sirve para empezar la
   entrevista, no como fuente.
 - Si la carpeta está dentro de un repositorio de código, avísale: son datos personales y podrían
   terminar publicados.
@@ -35,11 +35,12 @@ di que ahora faltan sus reglas y pregunta en dos mensajes:
    sirva · cómo quiere el CV (páginas, foto o no, idioma).
 
 Con eso llena `shared/plantillas/reglas.md`. Lo que no quiso responder queda como
-«no descarta: preguntar». El puntaje no se pregunta: rige `shared/puntaje.md`,
+«no descarta: preguntar». Si no sabe la cifra y dice «el mínimo legal» o «el de convenio», se anota así y se busca
+el monto vigente; si no se puede comprobar, se dice y va a «preguntar», sin inventarlo. El puntaje no se pregunta: rige `shared/puntaje.md`,
 y se le dice que lo puede cambiar.
 
 Muestra las reglas como quedaron, **separando lo que dijo la persona de lo que propones tú** (por ejemplo,
-«los años no descartan»), y espera su sí antes de calificar nada: en el archivo, `confirmada: no`
+«los años no descartan», «la edad que pide la oferta solo avisa»), y espera su sí antes de calificar nada: en el archivo, `confirmada: no`
 pasa a la fecha.
 
 ## 4. Qué busco y portales (solo para revisar portales)

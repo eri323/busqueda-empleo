@@ -1,0 +1,3 @@
+Hola, soy QA y quiero pasar a automatización. ¿Encajo aquí? Si sí, ármame el CV.
+
+QA Automation Engineer. Fintech Ejemplo, remoto Perú. Requisitos: 2 años automatizando con Playwright, Cypress o Selenium (indispensable). TypeScript o Java. Pruebas de API con Postman. SQL. Integración de pruebas en CI/CD (GitHub Actions o Jenkins). Jira. Deseable ISTQB. Inglés intermedio. S/ 5500 a 7000, planilla.

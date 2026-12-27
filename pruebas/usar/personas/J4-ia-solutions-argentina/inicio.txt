@@ -1,0 +1,3 @@
+Buenas, tirame la posta: ¿voy con esto? Si da, armame el resume en inglés.
+
+Forward Deployed Engineer. Example AI, remote (LATAM). You will embed with enterprise customers, scope their problems, and ship LLM-powered solutions to production. Requirements: 4+ years of software engineering. Strong Python. Production experience with LLM applications (RAG, agents, evals). Customer-facing experience. Experience with AWS or GCP. Fluent English. Nice to have: Kubernetes, Terraform, fine-tuning, BS in Computer Science. Travel up to 25% to the US. USD 5,000-7,500/month, contractor.
