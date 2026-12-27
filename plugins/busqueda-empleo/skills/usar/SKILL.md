@@ -9,6 +9,10 @@ description: Use when someone wants to start using the busqueda-empleo job-searc
 Puerta de entrada: mira qué tiene lista la persona, prepara lo que falte y la lleva a la skill que
 corresponde. Aquí no se audita, no se califica y no se escribe ningún CV: eso lo hace la otra skill.
 
+**Trato, antes del primer mensaje:** mira cómo escribe la persona y sigue así hasta el final. «Tirame», «podés»,
+«armame» → vos («contame», «elegí», «¿cómo te llamás?»). «Agradezco me indique», «le comparto» → usted
+(«cuénteme», «su experiencia»). Si no se nota, tú. Las preguntas de ejemplo del plugin están de tú: conviértelas.
+
 Responde en el idioma en que escribe la persona. No supongas su país, su moneda, su profesión ni que
 usa Obsidian.
 

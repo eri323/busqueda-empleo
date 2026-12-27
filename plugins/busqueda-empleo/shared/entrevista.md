@@ -154,7 +154,8 @@ empresa y daba soporte de redes en ella, «di soporte a quienes usan el sistema�
 resumen toda la carrera son donde más pasa. La que no tenga su línea se quita o se pregunta.
 
 **Si un logro cuenta una falla de su empleador actual** (de uno anterior se cuenta el problema, sin datos reservados) («las entregas llegaban tarde», «los turnos se
-cruzaban»), dilo antes de que lo publique y ofrece la versión que cuenta lo que hizo sin exponer a la empresa.
+cruzaban»), dilo antes de que lo publique y ofrece la versión que cuenta lo que hizo sin exponer a la empresa. La versión discreta conserva el resultado
+(«los errores dejaron de llegar a producción»): sin lo que cambió, deja de ser un logro.
 
 ## El freno
 

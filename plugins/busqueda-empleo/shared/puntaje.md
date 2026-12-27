@@ -21,7 +21,7 @@ La nota sale de contar, no de opinar. La tabla de ítems con su valor va en la n
 | 0 | No está escrito, aunque sea probable |
 
 - **Cargo afín:** comparte la mayor parte de las tareas (vendedor con caja y cajero). Se decide una vez por
-  oferta y vale igual en todos los bloques; la nota lo dice.
+  oferta y vale igual en todos los bloques, también para contar los años; la nota lo dice.
 - **Pasantía o práctica en una empresa:** lo que la persona hizo ahí con tareas reales vale 1, como cualquier
   trabajo. En los años suma solo sus meses, contados una vez. Si fue de estudio, sin trabajo para una empresa,
   vale 0,5. Si la oferta pide «experiencia real» o «no solo académica», vale igual y va una alerta: preguntar si
@@ -47,7 +47,7 @@ La nota sale de contar, no de opinar. La tabla de ítems con su valor va en la n
 - **«X o similar»** se cumple con una herramienta del mismo tipo que la persona usó; la nota dice cuál.
 - **Si un campo del portal y el texto de la oferta se contradicen** (años, estudios, modalidad), manda el
   texto y la nota lo dice.
-- **Años:** se cuentan los que la persona lleva en ese cargo o uno afín. Alcanza, 1; falta 1 año o menos, 0,6; falta más, 0,2. **Sector o tipo de cargo en que piden la
+- **Años:** se cuentan los que la persona lleva en ese cargo o uno afín. Alcanza, 1; falta 1 año o menos, 0,6; falta más, 0,2; no tiene ninguno, 0. **Sector o tipo de cargo en que piden la
   experiencia:** el mismo, 1; afín, 0,6; otro, 0,2. Lo que la oferta no pide de estos dos no es ítem; «sin
   experiencia» o «de 0 a 1 años» es no pedir años.
 - **Idiomas y certificaciones:** solo lo obligatorio. Cumplido, 1; en preparación, 0,5; no, 0.
@@ -63,7 +63,9 @@ Nota de cada bloque = 10 × promedio de sus ítems. Total = suma ponderada con d
 es el entero más cercano, y un ,50 exacto baja. Se muestran los dos.
 
 **Tope:** si falta un requisito excluyente que no está en la experiencia, el máximo es 5. Es excluyente el que
-la oferta llama así («excluyente», «indispensable», «imprescindible»), no cualquier requisito. Los años, el
+la oferta llama así («excluyente», «indispensable», «imprescindible»), no cualquier requisito. Si lo excluyente son años con algo («2 años con
+Playwright, indispensable»), lo excluyente es haberlo usado trabajando: quien nunca lo hizo tiene el tope de 5, y a
+quien le faltan años no. Los años solos, el
 sector y el título no activan el tope, salvo que un título o una licencia sea obligatorio por ley para
 ejercer (medicina, derecho, conducción).
 
