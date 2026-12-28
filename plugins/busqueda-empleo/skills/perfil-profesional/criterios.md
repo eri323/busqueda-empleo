@@ -32,8 +32,18 @@ Además:
 - Por sección: qué cambia, qué se queda, qué se quita y por qué.
 - Lo que falta va entre [corchetes] como pregunta dentro del borrador.
 - Preguntas solo de lo que no está en las fuentes. Las contradicciones, en tabla: dato · fuente A · fuente B · cuál usar.
-- Una estrategia de más de una sección va en un documento aparte (artifact o nota) y se aprueba por sección.
-- **Un solo paquete.** Tras el barrido del portal, todas las secciones con cambios van juntas en una lista numerada (también campos sueltos: niveles, tipos de empleo, idiomas, enlaces, tech stack). La persona aprueba todo o veta números en un mensaje. «Aprobar por sección» significa que puede vetar una sección, no que se pregunte una por turno. En el mismo paquete van las preguntas de datos que solo ella tiene (salario, acuerdos de confidencialidad). Errores reales: en Himalayas (2026-12-17) se hicieron unas diez rondas de «¿aplico X?» y la persona lo reclamó.
+- Una estrategia de más de una sección va en un documento aparte (artifact o nota) y se aprueba completa, en un solo mensaje.
+- **Barrido completo antes de hablar.** Se lee todo el perfil y todos sus formularios (campos, límites, catálogos), se compara cada dato con la fuente de verdad y solo entonces se propone. Así no aparecen preguntas nuevas al aplicar.
+- **Sección vacía con respaldo en la fuente: se propone.** Aunque el portal la llame opcional (reconocimientos, idiomas, enlaces). Si el logro es del equipo, se propone diciendo que es del equipo; no se descarta por eso. Lo que se deja fuera va en el mensaje a la persona con su motivo, no solo en la nota.
+- **Cobertura, con script y antes de proponer.** Que «se leyó todo» no se afirma: se comprueba.
+  1. (Los scripts están en `scripts/` de esta skill.) Despliega todo el perfil, corre `scripts/secciones.js` en la página y guarda lo que devuelve, tal cual, en una captura `.txt`.
+  2. `node scripts/cobertura.mjs lista --portal <captura> --guia <portal.md> --fuente <experiencia> [--fuente <certificaciones>] --tabla <carpeta de la persona>/<Portal> - cobertura.md`. Crea una fila por cada sección y cada dato.
+  3. Llena cada fila: `entra`, `se queda`, `duda`, `queda fuera`, `sin abrir` o `no aplica`, y dónde entra o por qué. Si no es seguro que algo cuente como experiencia, es `duda` y se le pregunta. `queda fuera` es solo lo que una regla suya prohíbe o lo que no tiene fuente.
+  4. El mismo comando con `revisar`. Si sale INCOMPLETO, no se propone nada. Si pasa, **lo que imprime va en el mensaje, junto al paquete**.
+  5. Con el sí de la persona y antes de aplicar, `revisar --aplicar`: no pasa si queda una duda o algo sin abrir.
+
+  No se quitan filas ni se recorta la captura para que pase. El script ve que falta una fila, no que una decisión esté mal. Si no se puede correr Node, se dice y se arma la tabla a mano. Error real (2026-12-28): se descartó un reconocimiento de equipo y no se abrió un formulario, y las dos cosas quedaron solo en la nota.
+- **Un solo paquete.** Tras el barrido del portal, todas las secciones con cambios van juntas en una lista numerada (también campos sueltos: niveles, tipos de empleo, idiomas, enlaces, tech stack). La persona aprueba todo o veta números en un mensaje. Con ese sí se aplica todo de corrido, sin volver a preguntar entre secciones. En el mismo paquete van las preguntas de datos que solo ella tiene (salario, acuerdos de confidencialidad). Errores reales: en Himalayas (2026-12-17) se hicieron unas diez rondas de «¿aplico X?» y la persona lo reclamó.
 
 ## Cómo valida
 
