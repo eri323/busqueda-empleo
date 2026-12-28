@@ -30,9 +30,9 @@ Responde en el idioma en que te escribe el usuario; los textos del perfil van en
 | Fase | Qué produce | Requisito para pasar |
 |---|---|---|
 | 1. Fuentes | Datos con su origen; contradicciones listadas con cada fuente | El usuario resolvió las contradicciones que se van a usar |
-| 2. Auditoría | Nota por sección con la escala de `criterios.md` y el porqué | Leído el perfil real en el portal |
-| 3. Estrategia | Textos completos listos para copiar, qué cambia, qué se queda, qué se quita y por qué | Aprobación del usuario, por sección |
-| 4. Aplicar | Cambios en el portal, uno por sección | Releer cada sección en el portal tras guardar |
+| 2. Auditoría | Nota por sección con la escala de `criterios.md` y el porqué, más la **cobertura** (`criterios.md`, «Cómo propone») | Leído el perfil real en el portal y `scripts/cobertura.mjs revisar` sin fallas |
+| 3. Estrategia | Textos completos listos para copiar, qué cambia, qué se queda, qué se quita y por qué. Todas las secciones en un solo paquete | Un solo sí de la persona para todo el paquete (puede vetar números) |
+| 4. Aplicar | Todos los cambios aprobados, de corrido y sin volver a preguntar | Antes, `cobertura.mjs revisar --aplicar` sin fallas. Después, releer cada sección en el portal tras guardar |
 | 5. Registrar | Nota `<persona>/<Portal>.md` con textos aplicados, fecha, pendientes y decisiones | — |
 | 6. Medir | Propuesta del panel de `metricas.md` si la persona no lo tiene | Lo crea solo si la persona acepta |
 
@@ -43,7 +43,7 @@ Responde en el idioma en que te escribe el usuario; los textos del perfil van en
 2. el texto no tiene [corchetes] pendientes: lo que no tiene fuente se quita, no se pregunta;
 3. el portal se leyó antes de escribir.
 
-Si falta alguna, aplicas solo lo que la cumple y dices qué quedó esperando y por qué. Siempre muestras el texto final aplicado y registras. «Me gusta», «se ve bien» o un elogio a la estrategia no es aprobación: pides el sí por sección.
+Si falta alguna, aplicas solo lo que la cumple y dices qué quedó esperando y por qué. Siempre muestras el texto final aplicado y registras. «Me gusta», «se ve bien» o un elogio a la estrategia no es aprobación: pides un solo sí para todo el paquete, nunca uno por sección.
 
 Con afán, se recorta la estrategia, no las fuentes ni la verificación.
 
@@ -61,4 +61,5 @@ Las de `shared/acciones-del-usuario.md`: publicar, comentar, enviar invitaciones
 | Usar los datos de un ticket o un cliente | Solo lo que la persona puede contar en público |
 | Calificar sin haber visto el perfil | «No puedo calificar lo que no he leído» |
 | Escribir la rúbrica de un portal de memoria | Levantarla del portal real (`_portal-nuevo.md`) |
+| Decir «leí todo» sin comprobarlo, o dejar una omisión solo en la nota | `cobertura.mjs revisar`, y su resultado en el mensaje |
 | Terminar sin registrar | Fase 5 siempre |

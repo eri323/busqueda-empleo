@@ -6,8 +6,9 @@ empieza con `/busqueda-empleo:usar`. Trae cuatro skills:
 - `usar`: punto de entrada. Dice qué hace el plugin, entrevista a la persona sobre lo que ha hecho,
   prepara lo que falte (carpeta, experiencia y reglas) y lleva a la skill que corresponde.
 - `perfil-profesional`: audita, puntúa y reescribe perfiles en portales de empleo y plataformas
-  freelance (LinkedIn, Upwork, Ticjob, elempleo, Buscojobs, Genoma, Mappa y portales nuevos), y
-  propone contenido para que reclutadores y clientes encuentren el perfil.
+  freelance (LinkedIn, Upwork, Ticjob, elempleo, Magneto, Buscojobs, Genoma, Mappa y portales nuevos).
+  Propone todos los cambios juntos y pide un solo sí; antes, `cobertura.mjs` comprueba que ninguna sección
+  del portal ni dato de la experiencia quede sin decisión. También propone contenido para que reclutadores y clientes encuentren el perfil.
 - `postulaciones`: investiga la empresa que publica (qué es, para quién contrata, sede, sector,
   reputación y señales de alerta), evalúa la oferta con la guía de la persona (filtro, puntaje, «en espera»),
   deja la nota de la empresa y, con su sí, adapta el CV sin inventar hechos y cuenta sus páginas.
@@ -47,7 +48,7 @@ plugins/busqueda-empleo/
   .claude-plugin/plugin.json
   shared/                              reglas comunes, configuración, entrevista, primeros pasos, puntaje y plantillas/
   skills/usar/                         SKILL.md, scripts/version.mjs
-  skills/perfil-profesional/           SKILL.md, criterios, contenido, métricas, portales/
+  skills/perfil-profesional/           SKILL.md, criterios, contenido, métricas, portales/, scripts/cobertura.mjs y secciones.js
   skills/postulaciones/                SKILL.md, scripts/cv.mjs, scripts/paginas.mjs
   skills/revision-portales/            SKILL.md, portales/, plantillas/, scripts/getonboard.mjs
 pruebas/<skill>/                       casos, vaults ficticios y arneses (no se instalan con el plugin)
