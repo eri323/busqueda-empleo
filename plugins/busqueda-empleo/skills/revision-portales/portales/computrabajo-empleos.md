@@ -29,6 +29,8 @@ marcado «sin confirmar».
   - «analista qa» se comporta igual: la segunda lista empezó en la página 8 de 14. Con un corte
     reciente basta leer el comienzo de cada una de las dos listas, hasta que las tarjetas pasen el
     corte. (2026-12-22)
+  - El 2026-12-27 «qa» fueron tres listas: páginas 1 a 34, 35 a 36 y desde la 37. La tercera era de laboratorio,
+    inspectores y conductores.
 - **«pruebas de software» fue la búsqueda con más ofertas nuevas de software;** «tester» mezcla
   «verificador» de otras áreas. (2026-12-21)
 - **Las páginas son `?p=<N>`, con 20 tarjetas cada una.** El total sale en el título de la lista.
@@ -38,6 +40,11 @@ marcado «sin confirmar».
   (2026-12-17)
 - **La búsqueda «inteligencia artificial» no devolvió nada;** las ofertas de IA salieron en búsquedas
   de desarrollo y de pruebas. (2026-12-14, una sola prueba)
+  - Con otra frase sí: «agentes de inteligencia artificial» dio 112 ofertas. Las de IA están en las páginas 1 y 2;
+    desde la 3 son cargos comerciales. (2026-12-27)
+- **«desarrollador» sin filtro trae ofertas que «desarrollador en remoto» no muestra:** 667, con la lista fuerte en
+  las páginas 1 a 9. Mezcla «desarrollador comercial» y programadores de rutas o de mantenimiento. (2026-12-27)
+- **«react» es corta y casi toda de software:** 26 ofertas en 2 páginas. (2026-12-27)
 - Un perfil de búsqueda se traduce a 2 o 3 frases cortas con el cargo en las palabras que usa el
   portal («analista qa», «tester», «desarrollador»), con `-en-remoto` si el perfil es remoto. Si la
   configuración trae «búsquedas propias» para Computrabajo, se usan esas.
@@ -94,6 +101,8 @@ marcado «sin confirmar».
 - En «Ofertas similares» salen ofertas que ninguna de las búsquedas de la corrida trajo: una
   «Analista AQ», con el cargo mal escrito, no salió buscando «analista qa» (2026-12-17). Sin
   confirmar si pasa seguido.
+  - Volvió a pasar varias veces el 2026-12-27. Cada similar es un elemento con `data-id` (el id de 32 caracteres), así
+    que se puede separar lo ya visto sin abrirla.
 - **«Ya aplicaste a esta oferta» está en el HTML de todas las ofertas como texto oculto.** El
   estado real es el botón visible: «Aplicar» o «Postulado». (2026-12-14)
   - En una oferta ya postulada, la frase sí sale en el texto visible (`innerText`), junto con
@@ -105,6 +114,16 @@ marcado «sin confirmar».
   sirve la visible; la original va en la fila. Visto en Perú; otros países, sin confirmar. (2026-12-23) El 2026-12-17 el detalle
   la daba en relativo («Ayer», «Hace 2 días») o con día y mes sin año («9 de diciembre»), siempre
   con «(actualizada)».
+
+## CV adjunto y postulación
+
+Según la ayuda oficial (`supportcenter.computrabajo.com`, leída el 2026-12-27; la de `soporte.` ya no abre):
+- El archivo marcado en «Documentos adjuntos» se envía solo. Cambiarlo después **no actualiza** lo ya enviado; el perfil
+  del portal, en cambio, la empresa lo ve siempre actualizado.
+- Solo se puede postular una vez por aviso, aunque se elimine la candidatura. No se debe proponer eliminarla para corregir el CV.
+- El orden es: subir el PDF de esa oferta, marcarlo y postularse. El portal no muestra qué archivo recibió cada empresa.
+- Al postularse, la última pantalla pregunta con qué CV aplicar y viene marcado el anterior: se puede cambiar ahí
+  (contado por un usuario, 2026-12-27). Sin confirmar si la candidatura queda registrada antes de esa pantalla.
 
 ## Empresa
 
@@ -129,3 +148,4 @@ marcado «sin confirmar».
 - El 2026-12-21, 30 detalles (uno a la vez) y 95 páginas de lista en 8 min 47 s tampoco dieron
   ninguna señal de bloqueo.
 - El 2026-12-22, 5 detalles y unas 76 páginas de lista en 3 min 40 s, navegando, tampoco.
+- El 2026-12-27, 40 detalles y unas 90 páginas de lista en 8 min 51 s, navegando, tampoco.
