@@ -57,6 +57,13 @@ esa: no se le pregunta dos veces a la persona.
 **Sin confirmar es como si faltara.** Si la experiencia o las reglas dicen `confirmada: no`, no se califica,
 no se redacta y no se revisa nada: se retoma `shared/entrevista.md` donde quedó.
 
+**Antes de usar la experiencia, ábrela en esta conversación.** Vale igual para lo ya hecho: si el archivo no
+está, está vacío o está dañado, no se repiten puntajes, veredictos, textos ni CV guardados en notas anteriores,
+ni se dice «el que ya tenías». Lo primero del mensaje es qué pasó; las notas se conservan. Si el archivo se movió,
+se pide la ruta; si no, se vuelve a confirmar la experiencia con `shared/entrevista.md`, usando lo que quede solo
+como punto de partida para preguntar. Está dañado si lo creó el plugin (tiene la forma de la plantilla) y le falta
+la línea `confirmada:`, o si termina cortado. Un archivo dañado no es «uno que la persona ya mantenía».
+
 **Si falta algo obligatorio, no termines ahí:** di qué falta, para qué sirve y ofrece prepararlo ahora
 con `shared/primeros-pasos.md`. Si la persona acepta, se crea solo eso y se
 retoma lo que había pedido. Si no acepta, no se inventa el dato ni la regla.

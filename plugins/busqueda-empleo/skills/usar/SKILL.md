@@ -39,6 +39,7 @@ Si el mensaje ya trae el pedido (pega una oferta, dice qué portal), no muestres
 | Mejorar mi perfil en LinkedIn, Upwork u otro portal, o ideas de publicaciones | `busqueda-empleo:perfil-profesional` | Experiencia |
 | Saber si una oferta me sirve y armar el CV para esa oferta | `busqueda-empleo:postulaciones` | Experiencia y reglas |
 | Que revises portales y me digas qué ofertas me sirven | `busqueda-empleo:revision-portales` | Experiencia, reglas, qué busco y un navegador: el integrado de la app de escritorio o el del computador con la extensión |
+| Anotar que me postulé o ver cómo van mis postulaciones | `busqueda-empleo:postulaciones` | Las notas de las vacantes |
 | Ver o cambiar mis datos, reglas o carpeta | Esta | — |
 
 Con quien ya tiene configuración, el menú va solo: no repitas lo de los permisos ni lo del navegador.

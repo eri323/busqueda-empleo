@@ -1,6 +1,6 @@
 ---
 name: postulaciones
-description: Use when someone shares a job offer (pasted text or a link) and wants to know if it fits them, whether to apply, how well it matches their experience, or wants their CV or cover email adapted for that offer. Also use for questions about an application they already evaluated (its score, its CV, what to ask the recruiter).
+description: Use when someone shares a job offer (pasted text or a link) and wants to know if it fits them, whether to apply, how well it matches their experience, or wants their CV or cover email adapted for that offer. Also use for questions about an application they already evaluated (its score, its CV, what to ask the recruiter), and to track applications: they say they applied, got a call, interview or rejection, or ask how their applications are going.
 ---
 
 # Postulaciones
@@ -24,6 +24,11 @@ Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el C
    - la **carpeta de salida** y el **generador de CV**. Si no nombra uno propio, se usa el del plugin (`scripts/cv.mjs`, ver «El CV»).
 
    Si no existe o le falta algo obligatorio, prepáralo con la persona siguiendo `${CLAUDE_PLUGIN_ROOT}/shared/primeros-pasos.md` y retoma la oferta. **Sin experiencia y reglas confirmadas no se califica:** ni puntaje, ni «te sirve», ni adelanto, ni nota de la empresa (`${CLAUDE_PLUGIN_ROOT}/shared/entrevista.md`, «El freno»). La oferta espera y se retoma sola apenas confirme: no se cierra la conversación sin su resultado; contar los datos no es confirmarlos.
+   Antes de repetir un puntaje, veredicto o CV ya guardado, abre la fuente de verdad: si falta o está dañada, rige
+   `shared/configuracion.md`, «Sin confirmar es como si faltara».
+
+   **Si el pedido es de seguimiento** (se postuló, la llamaron, la rechazaron, cómo van), sigue
+   `${CLAUDE_PLUGIN_ROOT}/shared/seguimiento.md`; no hace falta nada de lo que sigue.
 2. **La oferta completa.** Léela entera, desde el texto pegado o la página. La modalidad, el salario, el inglés y los años salen del detalle de la oferta, no de la etiqueta de una lista. Si solo hay un título o una etiqueta, no se califica: se pide el detalle.
 3. **Notas previas.** Si ya hay una nota de esa empresa, léela: puede ser la misma vacante u otra. Si es **otra vacante**, no se toca `<Empresa>.md` (su frontmatter guarda el estado de otro proceso): la nueva va en la misma carpeta como `<AAAA-MM-DD> <cargo>.md`, con su propio frontmatter, y se enlaza desde `<Empresa>.md` solo si la persona lo aprueba. Una oferta **sin nombre de empresa** va siempre como `Sin nombre/<AAAA-MM-DD> <cargo> (<portal>-<id>).md`: dos «Confidencial» son empresas distintas. Si es la misma vacante, se actualiza su nota y se dice qué cambió.
 
@@ -34,7 +39,7 @@ Una oferta se evalúa con las reglas de la persona, no con las de Claude, y el C
 | 1. Empresa | Ficha de la empresa (ver «Investigar la empresa») | La oferta se leyó completa y no la descarta su propio texto |
 | 2. Filtro | Cada criterio de la guía con lo que dice la oferta **y lo que dijo la ficha**, y el resultado (pasa, descarta, en espera, alerta) | La oferta se leyó completa |
 | 3. Puntaje | Puntaje por bloques con la ponderación y los topes de la guía, y el porqué de cada nota | Pasó el filtro o quedó en espera |
-| 4. Nota | `<carpeta>/<Empresa>/<Empresa>.md` (o `<AAAA-MM-DD> <cargo>.md` si la empresa ya tiene otro proceso) con frontmatter de estado, veredicto, «Empresa» (la ficha), filtro, «Qué piden», puntaje, coincidencias, brechas y «Antes de postularte» | — (también se guarda si se descarta, salvo que la guía diga otra cosa) |
+| 4. Nota | `<carpeta>/<Empresa>/<Empresa>.md` (o `<AAAA-MM-DD> <cargo>.md` si la empresa ya tiene otro proceso) con frontmatter de estado (`shared/seguimiento.md`), veredicto, «Empresa» (la ficha), filtro, «Qué piden», puntaje, coincidencias, brechas y «Antes de postularte» | — (también se guarda si se descarta, salvo que la guía diga otra cosa) |
 | 5. CV | Texto adaptado en la nota y los archivos `.docx` y `.pdf` | La persona dijo que sí, o su guía dice que se arma sin preguntar desde cierto puntaje. Nunca si el veredicto es descartar o «en espera» |
 | 6. Revisión final | El CV ya hecho, comparado con la oferta, la fuente, las reglas y lo que la persona ya decidió (ver «Revisión final del CV»); páginas contadas | Las cuatro comparaciones están hechas y corregidas, y el PDF cumple el máximo de páginas de la guía |
 | 7. Correo | Borrador en la nota, si la oferta pide aplicar por correo | — |
