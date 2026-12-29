@@ -11,7 +11,8 @@ empieza con `/busqueda-empleo:usar`. Trae cuatro skills:
   del portal ni dato de la experiencia quede sin decisión. También propone contenido para que reclutadores y clientes encuentren el perfil.
 - `postulaciones`: investiga la empresa que publica (qué es, para quién contrata, sede, sector,
   reputación y señales de alerta), evalúa la oferta con la guía de la persona (filtro, puntaje, «en espera»),
-  deja la nota de la empresa y, con su sí, adapta el CV sin inventar hechos y cuenta sus páginas.
+  deja la nota de la empresa y, con su sí, adapta el CV sin inventar hechos y cuenta sus páginas. También anota
+  el estado de cada postulación y resume cómo van (`shared/seguimiento.md`).
 - `revision-portales`: recorre portales de empleo solo leyendo (LinkedIn con su feed, Computrabajo,
   OCC, Bumeran, InfoJobs, Jobberman, Trabajando, Himalayas, Get on Board por su API pública y cualquier portal
   nuevo, que aprende en la primera corrida; Vagas está a medias y Reed pide una verificación al entrar),

@@ -185,6 +185,6 @@ quede nada pendiente.
 - **No quiere entrevista:** di directo que sin eso el resultado sale igual de flojo que su CV actual, y
   ofrece la versión mínima. Si tampoco quiere, no se sigue.
 - **Un archivo que la persona ya mantenía** como fuente de verdad y que no tiene la línea `confirmada:` se da
-  por bueno. Un CV o un PDF de LinkedIn nunca es la fuente de verdad.
+  por bueno, salvo que esté dañado (`shared/configuracion.md`, «Sin confirmar es como si faltara»). Un CV o un PDF de LinkedIn nunca es la fuente de verdad.
 - **Dato nuevo después de confirmar:** se agrega con su visto bueno y se actualiza la fecha. No se repite la
   entrevista.
